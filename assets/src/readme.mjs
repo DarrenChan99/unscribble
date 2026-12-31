@@ -5,6 +5,9 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 import { launch, render } from '../../engine/draw.mjs'; import { measure } from '../../engine/kit.mjs'; import { paper, slate, ink, chalk } from './marks.mjs';
 import heart from '../../examples/heart.mjs'; import espresso from '../../examples/espresso-machine.mjs'; import dog from '../../examples/robot-dog.mjs';
 
+// Every speed and size in the drawings. The first two come from `node bench/engine.mjs`. bench/README.md lists where the words repeat them.
+const { rustLines, wasmBytes } = JSON.parse(fs.readFileSync(new URL('../../bench/engine.json', import.meta.url))).middle, NUM = { kb: Math.round(wasmBytes / 1000), lines: rustLines, fast: .34, slow: 2.2 };
+
 /** An example's 3D without its title and notes. drop: what else to leave out. paint: { part: color }. */
 const only = (d, example, vars, scene, { drop = ['label', 'tag', 'path', 'arrow', 'spin'], paint = {} } = {}) => {
   const tidy = v => v && typeof v === 'object' && !Array.isArray(v) ? { ...v, ...(drop.includes('label') && v.label ? { label: undefined, note: undefined } : {}), ...(paint[v.name] ? { fill: paint[v.name] } : {}) } : v;
@@ -48,10 +51,10 @@ const DRAW = {
   light: (phone, dark) => d => {
     const { C, T } = kit(d, dark), z = phone ? 27 : 23, big = phone ? 74 : 84;
     d.scene3({ yaw: 32, pitch: 24, fit: [0, 6, 120, 120] }, s => s.box(-1, -1, -1, 2, 2, 2, { name: 'core', fill: dark ? '#b3541a' : '#ffb27a' }));
-    T(146, 0, '94 KB', big, { color: C.hot }); T(146, big * 1.28, 'is the whole 3D core', z);
-    T(0, phone ? 176 : 190, '457 lines of Rust.\nNo libraries inside.', z + 2, { color: C.soft });
-    const [x, y] = phone ? [0, 300] : [560, 4], full = phone ? 545 : 600, row = (i, t, name) => { const Y = y + 52 + i * 92, w = full * t / 2.2 * .8; T(x, Y, name, z - 2, { color: C.soft }); d.poly(d.h.roundRect(x, Y + 34, w, 30, 6), { fill: i ? 'gray' : C.hot, stroke: C.ink, width: 1.8 }); T(x + w + 14, Y + 32, t + ' s', z + 3, { color: i ? C.ink : C.hot }); };
-    T(x, y, 'A jet engine, from file to finished picture', z); row(0, .34, 'A fast Mac (M1 Max)'); row(1, 2.2, 'The same Mac, held to its slow cores');
+    T(146, 0, NUM.kb + ' KB', big, { color: C.hot }); T(146, big * 1.28, 'is the whole 3D core', z);
+    T(0, phone ? 176 : 190, NUM.lines + ' lines of Rust.\nNo libraries inside.', z + 2, { color: C.soft });
+    const [x, y] = phone ? [0, 300] : [560, 4], full = phone ? 545 : 600, row = (i, t, name) => { const Y = y + 52 + i * 92, w = full * t / NUM.slow * .8; T(x, Y, name, z - 2, { color: C.soft }); d.poly(d.h.roundRect(x, Y + 34, w, 30, 6), { fill: i ? 'gray' : C.hot, stroke: C.ink, width: 1.8 }); T(x + w + 14, Y + 32, t + ' s', z + 3, { color: i ? C.ink : C.hot }); };
+    T(x, y, 'A jet engine, from file to finished picture', z); row(0, NUM.fast, 'A fast Mac (M1 Max)'); row(1, NUM.slow, 'The same Mac, held to its slow cores');
     const Y = phone ? 590 : 318, step = phone ? 280 : 300; [['cloud', 'No image model'], ['chip', 'No graphics card'], ['key', 'No extra API key'], ['browser', 'No browser']].forEach(([n, t], i) => {
       const X = phone ? (i % 2) * step : i * step, V = Y + (phone ? Math.floor(i / 2) * 150 : 0); d.icon(n, X + 44, V + 40, 74, { fill: 'gray' }); d.line([[X + 4, V + 80], [X + 86, V + 2]], { color: 'red', width: 3.5 }); T(X, V + 96, t, z);
     });

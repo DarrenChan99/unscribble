@@ -11,7 +11,7 @@ const pack = async entry => (await req('esbuild').build({ entryPoints: [path.joi
 fs.writeFileSync(path.join(docs, 'site.js'), await pack('site.mjs')); fs.writeFileSync(path.join(docs, 'engine.js'), `window.DRAW=function(){${await pack('worker.mjs')}}`); // a function, so it can become a worker even from file://
 
 for (const f of ['favicon.svg', 'mark-light.svg', 'mark-dark.svg', 'wordmark-light.svg', 'wordmark-dark.svg', 'social.png']) fs.copyFileSync(path.join(repo, 'assets/brand', f), path.join(docs, f));
-for (const t of ['light', 'dark']) for (const f of [`lesson-${t}`, ...['rust', 'light', 'yours', 'moat'].flatMap(n => [`${n}-${t}`, `${n}-phone-${t}`])]) fs.copyFileSync(path.join(repo, `assets/${f}.webp`), path.join(docs, `${f}.webp`));
+for (const t of ['light', 'dark']) for (const f of [`lesson-${t}`, `small-model-${t}`, ...['rust', 'light', 'yours', 'moat'].flatMap(n => [`${n}-${t}`, `${n}-phone-${t}`])]) fs.copyFileSync(path.join(repo, `assets/${f}.webp`), path.join(docs, `${f}.webp`));
 const site = JSON.parse(fs.readFileSync(path.join(repo, 'package.json'))).homepage; // the public address, set by scripts/address.mjs. Only link previews need it
 const cap = s => s[0].toUpperCase() + s.slice(1), still = (n, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="stills/${n}-dark.webp"><img src="stills/${n}-light.webp" width="1000" height="640" loading="lazy" alt="${alt}"></picture>`;
 const gallery = `<div class="off gallery">${DRAWINGS.map(d => `<a href="demos/${d.name}.html">${still(d.name, `${cap(d.ask)}, drawn by hand.`)}</a>`).join('')}</div>`;

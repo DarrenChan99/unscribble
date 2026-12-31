@@ -51,7 +51,7 @@
 <section id="core" style="--len:130"><div class="say">
   <h2>The pen is written in Rust</h2>
   <p>9,000 surfaces go in and 750 pen lines come out. A 94 KB core works out which lines to keep.</p>
-  <p class="on">Your computer has drawn this engine <b id="views">0</b> times since you got here.</p>
+  <p class="on">Your own device has drawn this engine <b id="views">0</b> times since you got here.</p>
 </div></section>
 
 <section id="turn" style="--len:130"><div class="say">
@@ -115,7 +115,11 @@
   <p>Your agent writes a short text file. The engine does the rest.</p>
   <p class="small">Times are for one quick picture. JavaScript does the layout, the words and the files around the core. Your agent also needs time to write. <a href="https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md">How we measured</a>.</p></div>
   <div><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="light-phone-dark.webp" width="1000" height="1559"><source media="(max-width: 600px)" srcset="light-phone-light.webp" width="1000" height="1559"><source media="(prefers-color-scheme: dark)" srcset="light-dark.webp"><img class="fig" src="light-light.webp" width="2000" height="870" loading="lazy" alt="The whole 3D core is 94 KB: 457 lines of Rust, with no libraries inside. A jet engine goes from file to finished picture in 0.34 seconds on a fast Mac, an M1 Max, and in 2.2 seconds when the same Mac is held to its slow cores. It needs no image model, no graphics card, no extra API key and no browser."></picture></div></section>
-<!-- SMALL MODELS: one more section goes here ("small models can draw too"). Nothing is claimed until the lead has looked at the three Claude Haiku tests. -->
+
+<section><div><h2>Small AI models can use it too</h2>
+  <p>The engine does the hard geometry, so the model only has to describe the parts. Claude Haiku 5.5, a small and cheap model, wrote the file for this motor.</p>
+  <p class="small">This was the best of the five subjects we gave it. Small models don't always manage it.</p></div>
+  <div><picture><source media="(prefers-color-scheme: dark)" srcset="small-model-dark.webp"><img class="fig" src="small-model-light.webp" width="1600" height="786" loading="lazy" alt="An electric motor pulled apart along one axis: end cap, bearing, shaft, rotor with 14 magnets, stator with 12 copper coils, and housing. Drawn by Claude Haiku 5.5."></picture></div></section>
 
 <section id="yours"><div><h2>Make a drawing that's yours to change</h2>
   <p>Ask with <b class="c">/draw</b>. What you get is a file on your computer that you can keep, share and change.</p>

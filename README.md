@@ -63,9 +63,16 @@ So it doesn't need a strong computer. Your agent writes a short text file, and t
 
 <p align="center"><sub>Times are for one picture with <code>--quick</code>. Your agent's writing time is extra. <a href="bench/README.md">How we measured</a>.</sub></p>
 
-<!-- SMALL MODELS: one picture and one or two sentences go here ("small models can draw too").
-     Three Claude Haiku tests are in gtm/small-model/. Nothing is claimed until the lead has looked at them.
-     Picture: assets/small-model-light.webp, -dark, -phone-light, -phone-dark. Use the same <picture> block as above. -->
+**Small AI models can draw with it too.** The engine does the hard geometry, so the model only has to describe the parts. Claude Haiku 5.5, a small and cheap model, wrote [the file for this motor](assets/src/models/haiku-motor.mjs):
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/small-model-dark.webp">
+    <img src="assets/small-model-light.webp" alt="An electric motor pulled apart along one axis: end cap, bearing, shaft, rotor with 14 magnets, stator with 12 copper coils, and housing. Drawn by Claude Haiku 5.5." width="100%">
+  </picture>
+</p>
+
+<p align="center"><sub>This was the best of the five subjects we gave it. Small models don't always manage it.</sub></p>
 
 <details>
 <summary>What those 457 lines do</summary>

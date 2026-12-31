@@ -40,3 +40,7 @@ For a plain flowchart, use what suits you. Measured on the same Mac (Apple M1 Ma
 | [Mermaid CLI](https://github.com/mermaid-js/mermaid-cli) 12.2.0 | 0.88 s |
 
 The reason to use Unscribble is 3D you can turn, cut open and pull apart.
+
+## Where these numbers are printed
+
+After a change to the core, run `node bench/engine.mjs`, set the two times in `NUM` in `assets/src/readme.mjs`, then redraw: `node assets/src/readme.mjs light`, `node assets/src/rust.mjs` and `node docs/src/build.mjs`. The words are typed by hand in three files. This finds them: `rg -n "48|94 KB|457|9,000|750|0\.34|2\.2 s" README.md bench/README.md docs/src/page.html`
