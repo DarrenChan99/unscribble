@@ -11,7 +11,7 @@ export const EDIT = json('compare').edit;
 export const NUM = {
   quick: json('compare').quick,
   kb: Math.round(middle.wasmBytes / 1000),
-  lines: middle.rustLines,
+  lines: middle.rustLines.toLocaleString('en'),
   ms: Math.round(jet.rust),
   surfaces: Math.round(jet.faces / 1000) + ',000',
   pixels: (jet.pixels / 1e6).toFixed(1) + ' million',

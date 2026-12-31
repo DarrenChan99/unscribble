@@ -46,7 +46,7 @@ The drawing engine is small, with no image model behind it.
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/light-phone-dark.webp">
     <source media="(max-width: 600px)" srcset="assets/light-phone-light.webp">
     <source media="(prefers-color-scheme: dark)" srcset="assets/light-dark.webp">
-    <img src="assets/light-light.webp" alt="The whole 3D engine is 185 KB: 2188 lines, with no libraries inside. A quick picture of a jet engine takes 0.3 seconds. It needs no image model, no graphics card and no extra API key, and quick pictures need no browser." width="100%">
+    <img src="assets/light-light.webp" alt="The whole 3D engine is 185 KB: 2,188 lines, with no libraries inside. A quick picture of a jet engine takes 0.3 seconds. It needs no image model, no graphics card and no extra API key, and quick pictures need no browser." width="100%">
   </picture>
 </p>
 

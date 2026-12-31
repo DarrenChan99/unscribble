@@ -12,10 +12,10 @@ On a Mac doing nothing else, `node bench/run.mjs` draws every example from a col
 
 | | |
 | --- | --- |
-| Size | 2,183 lines of Rust, no dependencies, 180 KB as WebAssembly |
-| The jet engine | 9,000 surfaces in, 750 pen lines out, 52 ms |
-| A typical drawing | 11,000 surfaces in, 137 pen lines out, 36 ms |
-| The slowest, a human heart | 58,000 surfaces in, 92 ms |
+| Size | 2,188 lines of Rust, no dependencies, 185 KB as WebAssembly |
+| The jet engine | 9,000 surfaces in, 750 pen lines out, 54 ms |
+| A typical drawing | 11,000 surfaces in, 137 pen lines out, 39 ms |
+| The slowest, a human heart | 58,000 surfaces in, 93 ms |
 | File to finished picture | 0.62 s for every file, or 0.27 s with `--quick` |
 
 Middle of 28 3D examples, or all 31 for the last row.
