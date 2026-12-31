@@ -7,8 +7,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="We taught your agent to draw. Now it can teach you.">
 <meta property="og:description" content="Ask how anything works. Instead of a wall of text, get a hand-drawn picture you can take apart, or a short lesson that asks you questions back.">
-<meta property="og:url" content="https://DarrenChan99.github.io/unscribble/">
-<meta property="og:image" content="https://DarrenChan99.github.io/unscribble/social.png">
+<meta property="og:url" content="{{SITE}}">
+<meta property="og:image" content="{{SITE}}social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Unscribble. A hand-drawn jet engine with its parts pulled apart. We taught your agent to draw. Now it can teach you.">
@@ -20,7 +20,7 @@
 <script>if (window.Worker && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'live'</script>
 
 <a class="skip" href="#install">Skip to install</a>
-<header><a class="name" href="#top"><picture><source media="(prefers-color-scheme: dark)" srcset="mark-dark.svg"><img class="mark" src="mark-light.svg" width="28" height="38" alt=""></picture><picture><source media="(prefers-color-scheme: dark)" srcset="wordmark-dark.svg"><img src="wordmark-light.svg" width="118" height="26" alt="Unscribble"></picture></a><nav aria-label="Main"><a href="#why">Draw</a><a href="#teach">Teach</a><a href="https://github.com/DarrenChan99/unscribble">GitHub</a><a class="go" href="#install">Install</a></nav></header>
+<header><a class="name" href="#top"><picture><source media="(prefers-color-scheme: dark)" srcset="mark-dark.svg"><img class="mark" src="mark-light.svg" width="28" height="38" alt=""></picture><picture><source media="(prefers-color-scheme: dark)" srcset="wordmark-dark.svg"><img src="wordmark-light.svg" width="118" height="26" alt="Unscribble"></picture></a><nav aria-label="Main"><a href="#rust">Rust</a><a href="#yours">Draw</a><a href="#teach">Teach</a><a href="https://github.com/DarrenChan99/unscribble">GitHub</a><a class="go" href="#install">Install</a></nav></header>
 
 <main id="top">
 <div class="world">
@@ -28,10 +28,11 @@
 
 <section id="hero" style="--len:125"><div class="pitch">
   <h1><span id="line">We taught your agent to draw.</span> <span class="then">Now it can teach you.</span></h1>
-  <p class="lead">Ask how anything works. Instead of a wall of text, you get something to look at.</p>
+  <p class="lead">Ask how anything works. Get a picture or a lesson, not a wall of text.</p>
   <dl class="two"><div><dt>/draw</dt><dd>a 3D picture you can take apart</dd></div><div><dt>/explain</dt><dd>a short lesson that asks you first</dd></div></dl>
   <div class="cmd"><code>npx skills add DarrenChan99/unscribble</code><button data-copy="npx skills add DarrenChan99/unscribble"><span aria-live="polite">Copy</span></button></div>
-  <a class="send" href="mailto:?subject=Try%20Unscribble%20on%20my%20computer&amp;body=https%3A%2F%2FDarrenChan99.github.io%2Funscribble%2F">Send this to my computer</a>
+  <a class="send" href="mailto:?subject=Try%20Unscribble%20on%20my%20computer&amp;body={{SITE_ENCODED}}">Send this to my computer</a>
+  <p class="fast"><b>Fast, because the 3D core is Rust.</b> 94&nbsp;KB. No graphics card, no image model.</p>
   <p class="free">Free and open source. Works in Claude Code, Codex and other agents.</p>
 </div></section>
 
@@ -42,10 +43,16 @@
 </div></section>
 
 <section id="sketch" style="--len:130"><div class="say">
-  <h2>Now it can draw</h2>
+  <h2>Watch it draw the answer</h2>
   <p class="ask" data-type>how a jet engine works</p>
   <p class="on">Your scroll is moving the pen.</p>
 </div><!--still:jet:The engine from outside: a round pod with the fan at the front.--></section>
+
+<section id="core" style="--len:130"><div class="say">
+  <h2>The pen is written in Rust</h2>
+  <p>9,000 surfaces go in and 750 pen lines come out. A 94 KB core works out which lines to keep.</p>
+  <p class="on">Your computer has drawn this engine <b id="views">0</b> times since you got here.</p>
+</div></section>
 
 <section id="turn" style="--len:130"><div class="say">
   <h2>Walk around it</h2>
@@ -69,12 +76,12 @@
 </div><!--still:apart:The engine pulled apart, with six numbered parts.--></section>
 
 <section id="together" style="--len:120"><div class="say">
-  <h2>So that is how</h2>
+  <h2>How it all works together</h2>
   <p>A small fire spins the turbines. The turbines spin the fan. The fan throws cold air backward, and that push is most of the thrust.</p>
 </div></section>
 
 <section id="you" style="--len:110"><div class="say">
-  <h2>Now you</h2>
+  <h2>Turn it yourself</h2>
   <p class="on">Grab the engine and throw it. Keep scrolling when you are done. It picks up from wherever you left it.</p>
   <p class="off"><a href="demos/jet-engine.html">Turn the engine yourself</a></p>
 </div></section>
@@ -93,17 +100,35 @@
 </div><!--still:apart--></section>
 
 <section id="sheet" style="--len:200"><div class="say">
-  <h2>Ask it anything</h2>
+  <h2>Draw anything you can ask about</h2>
   <p>Each of these started as a question. Pick one and turn it.</p>
 </div><!--gallery--><nav class="pins" aria-label="Drawings"><div><!--pins--></div></nav></section>
 </div>
 
+<div class="notes front">
+<section id="rust"><div><h2>A Rust core that draws in 48&nbsp;milliseconds</h2>
+  <p>A 3D model is a tangle of thousands of surfaces. The hard part of drawing it by hand is knowing which lines to leave out. We wrote a small engine in Rust, from scratch, that does only that.</p>
+  <p>It runs on your computer, and in this page. It drew what you just turned.</p></div>
+  <div><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="rust-phone-dark.webp" width="1280" height="1508"><source media="(max-width: 600px)" srcset="rust-phone-light.webp" width="1280" height="1508"><source media="(prefers-color-scheme: dark)" srcset="rust-dark.webp"><img class="fig" src="rust-light.webp" width="2400" height="804" loading="lazy" alt="The same jet engine three times. 9,000 surfaces go in, 1.1 million pixels settle what hides what, and 750 pen lines are left, 48 milliseconds later."></picture></div></section>
+
+<section><div><h2>Fast even on slow cores</h2>
+  <p>Your agent writes a short text file. The engine does the rest.</p>
+  <p class="small">Times are for one quick picture. JavaScript does the layout, the words and the files around the core. Your agent also needs time to write. <a href="https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md">How we measured</a>.</p></div>
+  <div><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="light-phone-dark.webp" width="1000" height="1559"><source media="(max-width: 600px)" srcset="light-phone-light.webp" width="1000" height="1559"><source media="(prefers-color-scheme: dark)" srcset="light-dark.webp"><img class="fig" src="light-light.webp" width="2000" height="870" loading="lazy" alt="The whole 3D core is 94 KB: 457 lines of Rust, with no libraries inside. A jet engine goes from file to finished picture in 0.34 seconds on a fast Mac, an M1 Max, and in 2.2 seconds when the same Mac is held to its slow cores. It needs no image model, no graphics card, no extra API key and no browser."></picture></div></section>
+<!-- SMALL MODELS: one more section goes here ("small models can draw too"). Nothing is claimed until the lead has looked at the three Claude Haiku tests. -->
+
+<section id="yours"><div><h2>Make a drawing that's yours to change</h2>
+  <p>Ask with <b class="c">/draw</b>. What you get is a file on your computer that you can keep, share and change.</p>
+  <p>It also opens in Excalidraw. <a href="jet-engine.excalidraw" download>Download the jet engine</a> and drop it on excalidraw.com.</p></div>
+  <div><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="yours-phone-dark.webp" width="1000" height="2992"><source media="(max-width: 600px)" srcset="yours-phone-light.webp" width="1000" height="2992"><source media="(prefers-color-scheme: dark)" srcset="yours-dark.webp"><img class="fig" src="yours-light.webp" width="2000" height="867" loading="lazy" alt="Three ways a drawing is yours. Every part has a name, like boiler, piston and lever. Change it by asking: make the boiler green, and one line changes while the rest stays put. Or change it by hand: the file opens in Excalidraw."></picture></div></section>
+</div>
+
 <div class="teach" id="teach">
-<section class="big"><h2>And it can teach&nbsp;you.</h2>
+<section class="big"><h2>Learn anything by guessing&nbsp;first</h2>
   <p class="lead">Think of the last thing you asked an AI to explain. You read the whole answer. Did you get it?</p></section>
 
 <section class="stuck">
-  <div><h2>“Hope this helps!”</h2><p>A definition you can't use, and a diagram made of slashes. So you nod, and move on.</p></div>
+  <div><h2>What you get today</h2><p>A definition you can't use, and a diagram made of slashes. So you nod, and move on.</p></div>
   <div class="chat" role="img" aria-label="A chat. Someone asks for help with gradient descent and gets a definition and a broken diagram made of slashes."><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>your agent</span></div><div class="log" aria-hidden="true"><div class="roll"><p class="me">explain gradient descent to me, I don't get it</p><div class="bot"><p>Sure! Gradient descent is a first-order iterative optimization algorithm for finding a local minimum of a differentiable function. Here's a diagram to help you visualize it:</p><pre>loss
  |*
  | \          /
@@ -113,8 +138,8 @@
 </section>
 
 <section class="lesson">
-  <div class="same"><h2>Same question. Now it teaches.</h2><p class="ask">gradient descent</p></div>
-  <div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>a real lesson, made with /explain. Try it here</span></div><a href="demos/explain-gradient-descent.html"><picture><source media="(prefers-color-scheme: dark)" srcset="lesson-dark.webp"><img src="lesson-light.webp" width="960" height="760" loading="lazy" alt="A gradient descent lesson in 3D: a question, a guess, and a reason for the answer"></picture></a></div>
+  <div class="same"><h2>Same question, as a lesson</h2><p class="ask">gradient descent</p></div>
+  <div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>made with <b class="c">/explain</b>. Try it</span></div><a href="demos/explain-gradient-descent.html"><picture><source media="(prefers-color-scheme: dark)" srcset="lesson-dark.webp"><img src="lesson-light.webp" width="960" height="760" loading="lazy" alt="A gradient descent lesson in 3D: a question, a guess, and a reason for the answer"></picture></a></div>
   <ol class="four">
     <li><h3>It asks first</h3><p>You guess before it tells you. Being a little wrong is what makes you want the answer.</p></li>
     <li><h3>It shows you</h3><p>The picture moves, in 3D. You see why the rule is true before you see the formula.</p></li>
@@ -127,7 +152,7 @@
   <p>The teaching style is inspired by 3Blue1Brown and Veritasium. Start with a puzzle. Let you be wrong. Build the picture before the formula. The difference is that nobody has to make the video first, and you can reach in and touch it.</p>
   <p class="small">We're fans. We aren't connected to either of them.</p></div></section>
 
-<section id="lessons"><h2>Go on, pick one</h2><div>
+<section id="lessons"><h2>Try a lesson</h2><div>
   <ul class="lessons">
     <li><a href="demos/explain-gradient-descent.html">How does a machine learn from its mistakes?</a></li>
     <li><a href="demos/explain-chain-rule.html">Why do rates multiply?</a></li>
@@ -141,10 +166,6 @@
   </ul>
   <p>Or bring your own: the lecture you missed, the chapter you read twice, the thing everyone else seems to get.</p></div></section>
 
-<section id="reels"><h2>And it makes the video</h2><div>
-  <p>Ask for a 30-second Reel and you get one, drawn on paper. The little network is real: it trains when the file loads, and the red lines are its real mistakes going backward.</p>
-  <div class="reels"><img src="reel-ai.webp" width="440" height="570" loading="lazy" alt="Red pen lines run back through a small neural network, then its answer rises into a mountain under the gold dots"><img src="reel-rocks.webp" width="440" height="570" loading="lazy" alt="A pebble hits the air above Earth and bursts into hand-drawn flames"></div>
-</div></section>
 <section><h2>Why it sticks</h2><div>
   <p><b>Pictures beat paragraphs.</b> A <a href="https://par.nsf.gov/biblio/10637927">review of 181 studies</a> found large, consistent gains when text came with diagrams, both for remembering facts and for using them somewhere new.</p>
   <p><b>Questions beat rereading.</b> In a <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">well-known experiment</a>, students who were tested on a passage remembered far more of it a week later than students who read it again.</p>
@@ -152,29 +173,32 @@
 </div>
 
 <div class="notes">
-<section><h2>More to turn</h2><div><ul class="lessons"><!--more--></ul></div></section>
+<section id="different"><div><h2>Why not use an image model?</h2>
+  <p>An image model paints pixels that look right. Unscribble builds the thing in 3D, then draws it.</p>
+  <p>Words are typed, not painted, so they're spelled the way they were written.</p>
+  <p class="small">The checker finds messy, not wrong. Have someone who knows the subject look before you teach with a drawing.</p></div>
+  <div><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="moat-phone-dark.webp" width="1000" height="3350"><source media="(max-width: 600px)" srcset="moat-phone-light.webp" width="1000" height="3350"><source media="(prefers-color-scheme: dark)" srcset="moat-dark.webp"><img class="fig" src="moat-light.webp" width="2000" height="1276" loading="lazy" alt="Five differences. Worked out, not guessed: gear teeth fit and hidden lines are hidden. There is a back to it: it is solid, so you can walk around it. It checks its own work: it finds overlapping words before you do. It teaches by asking: you guess, drag and try, then it explains. It stays yours: one small text file that works in Claude Code, Codex, Cursor and more."></picture></div></section>
 
-<section><h2>Bring your own agent</h2><div>
+<section><h2>More drawings to turn</h2><div><ul class="lessons"><!--more--></ul></div></section>
+
+<section><h2>Use the agent you already have</h2><div>
   <ul class="agents"><!--agents--></ul>
   <p>It installs in all of these. So far we have tested drawings in Claude Code and Codex.</p></div></section>
 
-<section><h2>Keep the drawing</h2><div>
-  <p>Each one is also a normal Excalidraw file. Open it, then move, recolor or retype anything. <a href="jet-engine.excalidraw" download>Download the jet engine</a> and drop it on excalidraw.com.</p></div></section>
 
-<section><h2>Under a second</h2><div>
-  <p>We timed <!--count--> examples on an Apple M1 Max. Each went from file to finished picture in less than one second. Your agent also needs time to write the file. <a href="https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md">How we measured it</a>.</p>
-  <p>The 3D core is written in Rust. It runs on your computer and, as WebAssembly, in this page: it is drawing what you turn right now.</p></div></section>
 
-<section id="install"><h2>Give yours a pen</h2><div>
+
+
+<section id="install"><h2>Install</h2><div>
   <h3><i>1</i> Install it once</h3>
   <div class="cmd"><code>npx skills add DarrenChan99/unscribble</code><button data-copy="npx skills add DarrenChan99/unscribble"><span aria-live="polite">Copy</span></button></div>
   <h3><i>2</i> Ask</h3>
-  <p class="asks"><span class="ask"><b>/draw</b> how a zipper works</span> <span class="ask"><b>/explain</b> gradient descent</span></p>
+  <p class="asks"><span class="ask"><b class="c">/draw</b> how a zipper works</span> <span class="ask"><b class="c">/explain</b> gradient descent</span></p>
   <h3><i>3</i> Turn it, or say what to change</h3>
   <p class="asks"><span class="ask">make the slider red</span></p>
   <p class="small">You need Node 22.20 or newer. The first drawing downloads Excalidraw, and Chromium if you don't have it.</p></div></section>
 
-<section id="no-agent"><h2>No agent? Still works</h2><div>
+<section id="no-agent"><h2>Draw without an agent</h2><div>
   <h3><i>1</i> Copy an example</h3>
   <div class="cmd"><code>npx unscribble examples jet-engine</code><button data-copy="npx unscribble examples jet-engine"><span aria-live="polite">Copy</span></button></div>
   <h3><i>2</i> Change a word</h3>
@@ -183,6 +207,11 @@
   <div class="cmd"><code>npx unscribble draw jet-engine.mjs --quick</code><button data-copy="npx unscribble draw jet-engine.mjs --quick"><span aria-live="polite">Copy</span></button></div>
   <p>Open <code>jet-engine.view.png</code>. The fan is green now.</p>
   <p class="small">The first time, this downloads about 16 MB, measured on a Mac. It needs no browser and no AI, just Node 22.15 or newer.</p></div></section>
+
+<section id="reels"><h2>Make vertical videos</h2><div>
+  <p>Ask <b class="c">/explain</b> for a 30-second Reel and you get one, drawn on paper, with a cover and a caption. The little network is real: it trains when the file loads, and the red lines are its real mistakes going backward.</p>
+  <div class="reels"><img src="reel-ai.webp" width="440" height="570" loading="lazy" alt="Red pen lines run back through a small neural network, then its answer rises into a mountain under the gold dots"><img src="reel-rocks.webp" width="440" height="570" loading="lazy" alt="A pebble hits the air above Earth and bursts into hand-drawn flames"></div>
+</div></section>
 </div>
 </main>
 

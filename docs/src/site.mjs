@@ -44,7 +44,7 @@ function camera() {
 function look(T) { let i = 0; while (i < shots.length && shots[i][0] <= T) i++; const a = shots[max(0, i - 1)], b = shots[min(shots.length - 1, i)]; if (a === b) return { x: a[1][0], y: a[1][1], z: exp(a[1][2]) }; const u = smooth((T - a[0]) / (b[0] - a[0])), [p, q] = [a[1], b[1]], far = hypot(q[0] - p[0], q[1] - p[1]) * exp(min(p[2], q[2])) / max(W, H); return { x: lerp(p[0], q[0], u), y: lerp(p[1], q[1], u), z: exp(lerp(p[2], q[2], u) - min(.55, far * .3) * sin(PI * u)) }; }
 
 // ---- frames: pen strokes for one pose, worked out by the engine on other threads and kept
-const frames = new Map(), busy = new Map(), workers = []; let ms = 30;
+const frames = new Map(), busy = new Map(), workers = []; let ms = 30, views = 0;
 const step = (v, q) => round(v / q) * q, turnOf = a => ((a % 360) + 360) % 360;
 /** What a drawing looks like at T, plus what the reader's hand added. Rounded, so nearby moments share a frame. */
 function pose(s, T, hand = true) {
@@ -60,7 +60,7 @@ function want(list) { // give every free worker the first thing nobody has done
 }
 function hire() {
   const src = URL.createObjectURL(new Blob([`(${window.DRAW})()`], { type: 'text/javascript' })), n = clamp((navigator.hardwareConcurrency || 4) >> 1, 1, 4);
-  for (let i = 0; i < n; i++) { const w = new Worker(src); w.onmessage = ({ data }) => { w.job = null; busy.delete(data.id); ms = lerp(ms, data.ms, .1); if (data.frame) { frames.set(data.id, data.frame); if (frames.size > (tall ? 300 : 520)) frames.delete(frames.keys().next().value); } if (!asleep || todo.some(([, , k]) => k === data.id)) wake(); else want(ahead(timeAt(y), dir)); }; workers.push(w); }
+  for (let i = 0; i < n; i++) { const w = new Worker(src); w.onmessage = ({ data }) => { w.job = null; busy.delete(data.id); ms = lerp(ms, data.ms, .1); $('#views').textContent = ++views; if (data.frame) { frames.set(data.id, data.frame); if (frames.size > (tall ? 300 : 520)) frames.delete(frames.keys().next().value); } if (!asleep || todo.some(([, , k]) => k === data.id)) wake(); else want(ahead(timeAt(y), dir)); }; workers.push(w); }
 }
 
 // ---- drawing strokes
@@ -193,7 +193,7 @@ for (const b of document.querySelectorAll('.picks button')) b.onclick = () => an
 for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => { const s = b.firstElementChild; try { await navigator.clipboard.writeText(b.dataset.copy); s.textContent = 'Copied'; } catch { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); s.textContent = 'Selected'; } setTimeout(() => { s.textContent = 'Copy'; }, 1800); };
 
 // ---- on a phone: the share sheet if there is one. Without it the link opens an email
-const send = $('.send'); if (navigator.share) send.onclick = async e => { e.preventDefault(); try { await navigator.share({ title: document.title, url: $('meta[property="og:url"]').content }); } catch (x) { if (x.name !== 'AbortError') location.href = send.href; } };
+const send = $('.send'), here = /^http/.test(location.protocol) ? location.origin + location.pathname : $('meta[property="og:url"]').content; send.href = send.href.replace(/body=.*/, 'body=' + encodeURIComponent(here)); if (navigator.share) send.onclick = async e => { e.preventDefault(); try { await navigator.share({ title: document.title, url: here }); } catch (x) { if (x.name !== 'AbortError') location.href = send.href; } };
 
 // ---- the lesson. On a big enough screen the picture of it becomes the real thing, just before it is needed
 const frame = $('.window a'); if (frame && innerWidth >= 820 && !matchMedia('(pointer: coarse)').matches) new IntersectionObserver((E, o) => { if (!E.some(e => e.isIntersecting)) return; o.disconnect(); const f = document.createElement('iframe'); f.src = frame.href; f.title = 'A lesson about gradient descent'; frame.replaceWith(f); }, { rootMargin: '900px' }).observe(frame);

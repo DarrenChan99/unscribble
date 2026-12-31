@@ -14,3 +14,9 @@ node docs/src/check.mjs                    # everything that can break, in a rea
 ```
 
 It works from `file://` and under any path. Without scripts, or with reduced motion, readers get the same words with finished drawings.
+
+## Put it online
+
+It is a static site with no build step. On Vercel, set the root directory to `docs`. `vercel.json` there turns the build off and sets caching, and `.vercelignore` keeps this folder out.
+
+The public address is set once, as `homepage` in `package.json`. Change it everywhere with `node scripts/address.mjs https://your-site.vercel.app`. The site itself works at any address. Only link previews and the README need the real one.
