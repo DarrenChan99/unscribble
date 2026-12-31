@@ -22,6 +22,7 @@ export function banner(theme, jetSvg, word, social = false) {
     <g transform="translate(-2 24)">${word.mark}</g>
     <svg x="109" y="48" width="430" height="98" viewBox="0 0 ${word.width} ${word.height}" preserveAspectRatio="xMinYMin meet">${word.svg}</svg>
     ${lines.map((line, i) => `<text x="0" y="${228 + i * 70 + (i > 1 ? 14 : 0)}" font-size="66" fill="${i > 1 ? blue : color}">${line}</text>`).join('')}
+    <path d="M2 469C38 462 92 460 150 463C112 466 72 470 40 476" fill="none" stroke="${dark ? '#ff9d5c' : '#e8590c'}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>`;
   const jetWidth = social ? 615 : 590;
   return svg(

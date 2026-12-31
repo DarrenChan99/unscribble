@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-**Unscribble gives your AI the skill to draw.** You get great 3D drawings and diagrams, edits in seconds, short videos, and lessons that ask you questions to help you learn. The drawing engine is small, runs on your own computer and is written in <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tag-rust-dark.svg"><img src="assets/tag-rust-light.svg" alt="Rust" height="22" align="absmiddle"></picture>
+**Unscribble gives your AI <ins>the skill to draw</ins>.** You get great 3D drawings and diagrams, edits in seconds, short videos, and lessons that ask you questions to help you learn. The drawing engine is small, runs on your own computer and is written in <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tag-rust-dark.svg"><img src="assets/tag-rust-light.svg" alt="Rust" height="22" align="absmiddle"></picture>
 
 ```bash
 npx skills add DarrenChan99/unscribble
