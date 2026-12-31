@@ -192,6 +192,9 @@ function answer(part) { if (!SAID[part]) return; picked = part; dim = live ? 0 :
 for (const b of document.querySelectorAll('.picks button')) b.onclick = () => answer(b.dataset.part);
 for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => { const s = b.firstElementChild; try { await navigator.clipboard.writeText(b.dataset.copy); s.textContent = 'Copied'; } catch { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); s.textContent = 'Selected'; } setTimeout(() => { s.textContent = 'Copy'; }, 1800); };
 
+// ---- on a phone: the share sheet if there is one. Without it the link opens an email
+const send = $('.send'); if (navigator.share) send.onclick = async e => { e.preventDefault(); try { await navigator.share({ title: document.title, url: $('meta[property="og:url"]').content }); } catch (x) { if (x.name !== 'AbortError') location.href = send.href; } };
+
 // ---- the lesson. On a big enough screen the picture of it becomes the real thing, just before it is needed
 const frame = $('.window a'); if (frame && innerWidth >= 820 && !matchMedia('(pointer: coarse)').matches) new IntersectionObserver((E, o) => { if (!E.some(e => e.isIntersecting)) return; o.disconnect(); const f = document.createElement('iframe'); f.src = frame.href; f.title = 'A lesson about gradient descent'; frame.replaceWith(f); }, { rootMargin: '900px' }).observe(frame);
 

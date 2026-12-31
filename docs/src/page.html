@@ -31,6 +31,7 @@
   <p class="lead">Ask how anything works. Instead of a wall of text, you get something to look at.</p>
   <dl class="two"><div><dt>/draw</dt><dd>a 3D picture you can take apart</dd></div><div><dt>/explain</dt><dd>a short lesson that asks you first</dd></div></dl>
   <div class="cmd"><code>npx skills add DarrenChan99/unscribble</code><button data-copy="npx skills add DarrenChan99/unscribble"><span aria-live="polite">Copy</span></button></div>
+  <a class="send" href="mailto:?subject=Try%20Unscribble%20on%20my%20computer&amp;body=https%3A%2F%2FDarrenChan99.github.io%2Funscribble%2F">Send this to my computer</a>
   <p class="free">Free and open source. Works in Claude Code, Codex and other agents.</p>
 </div></section>
 
@@ -172,9 +173,19 @@
   <h3><i>3</i> Turn it, or say what to change</h3>
   <p class="asks"><span class="ask">make the slider red</span></p>
   <p class="small">You need Node 22.20 or newer. The first drawing downloads Excalidraw, and Chromium if you don't have it.</p></div></section>
+
+<section id="no-agent"><h2>No agent? Still works</h2><div>
+  <h3><i>1</i> Copy an example</h3>
+  <div class="cmd"><code>npx unscribble examples jet-engine</code><button data-copy="npx unscribble examples jet-engine"><span aria-live="polite">Copy</span></button></div>
+  <h3><i>2</i> Change a word</h3>
+  <p>Open <code>jet-engine.mjs</code> in any text editor. Change the first <code>'blue'</code> to <code>'green'</code> and save.</p>
+  <h3><i>3</i> Draw it</h3>
+  <div class="cmd"><code>npx unscribble draw jet-engine.mjs --quick</code><button data-copy="npx unscribble draw jet-engine.mjs --quick"><span aria-live="polite">Copy</span></button></div>
+  <p>Open <code>jet-engine.view.png</code>. The fan is green now.</p>
+  <p class="small">The first time, this downloads about 16 MB, measured on a Mac. It needs no browser and no AI, just Node 22.15 or newer.</p></div></section>
 </div>
 </main>
 
-<footer><p>Free and open source, MIT. <a href="https://github.com/DarrenChan99/unscribble">Code on GitHub</a>. Uses Excalidraw to render and export. Not made by or affiliated with Excalidraw, Anthropic or the other companies named here.</p></footer>
+<footer><p>Like it? <a href="https://github.com/DarrenChan99/unscribble">A star on GitHub</a> helps other people find it.</p><p>Free and open source, MIT. <a href="https://github.com/DarrenChan99/unscribble">Code on GitHub</a>. Uses Excalidraw to render and export. Not made by or affiliated with Excalidraw, Anthropic or the other companies named here.</p></footer>
 <script src="site.js" defer></script>
 </html>
