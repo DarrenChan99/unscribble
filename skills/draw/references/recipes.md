@@ -1,6 +1,13 @@
 # 2D recipes
 
-**Control loop.** The forward path is one straight row, left to right. Sum points are circles with Σ. Put + and − beside the arrowhead they belong to, outside the circle. Feedback leaves the bottom of the plant, runs below the row and comes up into the sum. An inner loop nests inside the outer one and never crosses it. Name what each wire carries. Put the equation above its block.
+**Control loop.** The forward path is one straight row, left to right. Sum points are circles with Σ. Put + and − beside the arrowhead they belong to, outside the circle. Feedback leaves the bottom of the plant, runs below the row and comes up into the sum. An inner loop nests inside the outer one and never crosses it. Strictly mathematical, no icons unless the user asks (copy `examples/control-loop.mjs`):
+
+- A block holds its gain or transfer function (`k_p + k_i/s`, `K/(τs + 1)`, `1/s`), with its name under it: position controller, speed controller, motor.
+- Put the math in with `d.math('block id', tex)`: it lands exactly in the middle. Same for Σ in a sum circle.
+- Every line carries a named signal: target, error, command, state. A dot marks where a signal splits.
+- Draw every term in the equations. If u has a k_V v* term, v* must visibly reach that sum through k_V.
+- Check it: follow the arrows, write the equation each sum gives, and compare it with the equations on the page. Signs and units must agree.
+- State the plant's equations, and what the model leaves out (gravity, friction, limits, sampling). Never drop a term to look simpler.
 
 **State machine.** States in a ring or a row, with the start marked. The arrow's label is what causes the change. Draw the time-out or fault path in red. A state with no way out is a bug: find it on the drawing.
 

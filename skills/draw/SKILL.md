@@ -1,13 +1,35 @@
 ---
 name: draw
-description: Draw one hand-drawn diagram in the real Excalidraw look, and save it as editable .excalidraw, SVG and PNG, or as a page where the reader turns it in 3D. Covers flowcharts, control loops, state machines, timing, forces, math surfaces, anatomy, molecules, buildings, robots, mechanisms, machines, 3D, exploded and cutaway views, math labels and connectors. Also changes a drawing made this way. Use when asked for an Excalidraw drawing, a hand-drawn or sketch style diagram, or any single diagram that explains how something works. For step by step explanations, lessons, quizzes and videos, use `explain`.
+description: Draw one hand-drawn diagram in the real Excalidraw look, and save it as editable .excalidraw, SVG and PNG, or as a page where the reader turns it in 3D. Covers how an app, codebase or full stack fits together (with the real product logos), flowcharts, control loops, state machines, timing, forces, math surfaces, anatomy, molecules, buildings, robots, mechanisms, machines, 3D, exploded and cutaway views, math labels and connectors. Also changes a drawing made this way. Use when asked for an Excalidraw drawing, a hand-drawn or sketch style diagram, or to visualize, map or explain how something works in one picture. For step by step explanations, lessons, quizzes and videos, use `explain`.
 ---
 
 # Draw
 
+**The style:** a picture beside every name. Logos, icons and small drawings next to the words, never only words in boxes. Control loops, math and physics are the exception: strictly mathematical, no icons unless the user asks.
+
 `<root>` is two folders above this file. No `engine/` there? Run `npx -y unscribble root` once and use the folder it prints.
 
-**New drawing.** In the user's folder, run this first, with what they asked for:
+**A machine whose parts sit along one line** (a pump, a hub, a clutch, a motor, a piston engine): name the parts and the engine draws them, in one command. Not for a subject in the library, which `start` below hands over finished: ball bearing, cycloidal or harmonic drive, planetary gears, gear reduction, jet engine, turbocharger, Stirling engine, watch, espresso machine, wheel on a frame.
+
+```
+node <root>/cli.mjs build pump <<'END'
+A pump: the spinning wheel throws water outward
+shaft "Shaft"
+housing "Housing"
+bearing
+disc "Seal plate"
+impeller "Impeller" - throws the water out
+nozzle flip "Inlet"
+END
+```
+
+First line: the point, not the topic. `| cut` after it slices the machine open, `| up` stands it upright, first part on top. Then a part per line, in the order they slide on: `kind color r40 w10 n18 flip "Label" - what it does`, where all but the kind is optional (radius, width, number of teeth, blades or holes; the shaft's radius is 8). `+kind` goes around the part before it. `> Head: words` adds a note.
+Kinds: shaft bearing hub freehub cap cone tail fan compressor turbine combustor impeller nozzle pod gear ring disc spring bolts housing, and head gasket cylinder piston rod crank.
+Show the picture it names at once. Then look at it: is a part missing, wrong or in the wrong order? If a key part has no kind here, draw the machine the full way instead. For the files, `node <root>/cli.mjs draw pump.mjs --out out --turn`.
+
+**How this app works** (its stack, a feature, a request, a pipeline): read the project first: its package file, config, names of environment variables, folders and routes. Draw only what is really there, never a service you guess, and never a secret's value. Then follow `start` below, and use `d.card` with logos.
+
+**Any other new drawing.** In the user's folder, run this first, with what they asked for:
 
 ```
 node <root>/cli.mjs start draw "how a jet engine works"
