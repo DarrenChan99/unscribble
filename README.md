@@ -135,7 +135,11 @@ Say what to change. Only that part changes.
   </picture>
 </p>
 
-<p align="center"><sub>The same AI made both edits, with its own image tool and with Unscribble. Its thinking time is left out. Ours is a quick picture. <a href="bench/README.md#changing-one-part">The test</a>.</sub></p>
+<p align="center"><sub>Same AI, same edit. Its thinking time is left out of both, and ours is a quick picture. <a href="bench/README.md#changing-one-part">The test</a>.</sub></p>
+
+## Every drawing is editable
+
+Ask for a change, or open it in Excalidraw and move things yourself. Export it as a PNG, an SVG or an editable file.
 
 <p align="center">
   <picture>
@@ -181,7 +185,7 @@ A few words are enough, because the style is built in.
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/moat-phone-dark.webp">
     <source media="(max-width: 600px)" srcset="assets/moat-phone-light.webp">
     <source media="(prefers-color-scheme: dark)" srcset="assets/moat-dark.webp">
-    <img src="assets/moat-light.webp" alt="Four improvements. Change one part and only that part changes. You can turn it, because it is a real 3D model. It teaches too: you guess, drag and try, then it explains. The file is yours: small, plain text, and it works in Claude Code, Codex, Cursor and more." width="100%">
+    <img src="assets/moat-light.webp" alt="Four improvements. Change one part and only that part changes. You can turn it, because it is a real 3D model. It teaches too: you guess, drag and try, then it explains. You can edit it by asking, by hand or in Excalidraw, and it works in Claude Code, Codex, Cursor and more." width="100%">
   </picture>
 </p>
 
