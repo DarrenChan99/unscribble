@@ -67,3 +67,8 @@ export async function doctor({ name, version, root, fix }) {
   const spots = ['.claude', '.codex', '.agents', '.cursor'].flatMap(d => [os.homedir(), process.cwd()].map(h => path.join(h, d, 'skills/draw/SKILL.md'))).filter((f, i, a) => a.indexOf(f) === i && fs.existsSync(f)); if (spots.length) line(true, `Skill found in ${spots.map(f => path.dirname(f)).join(', ')}`);
   console.log(bad ? `\n${bad} thing${bad > 1 ? 's' : ''} to fix.` : `\nAll good. To remove everything it downloaded, delete ${RT}. The browser is in Playwright's own folder, which other tools may use too: npx playwright uninstall`); return bad ? 1 : 0;
 }
+/** Ask for a star after the first drawing that worked, once per computer. Only a person at a terminal sees it: not an agent, a pipe or CI. */
+export function askStar(RT) {
+  if (!process.stdout.isTTY || process.env.CI) return; try { fs.writeFileSync(path.join(RT, 'asked-star.txt'), '', { flag: 'wx' }); } catch { return; } // already asked, or nowhere to remember it
+  console.log('Like it? A star helps other people find it: https://github.com/DarrenChan99/unscribble');
+}
