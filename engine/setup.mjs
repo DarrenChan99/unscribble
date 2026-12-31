@@ -31,14 +31,14 @@ export function npmTrouble(text, RT) {
 export async function install(RT, small) {
   for (let told; ;) try { fs.writeFileSync(lock(RT), String(process.pid), { flag: 'wx' }); break; } catch (e) { // two drawings at once on a first run: the second waits for the first
     if (e.code !== 'EEXIST') throw Error(npmTrouble(e.code, RT)); let pid; try { pid = +fs.readFileSync(lock(RT), 'utf8'); } catch { continue; }
-    if (pid && !alive(pid)) { fs.rmSync(lock(RT), { force: true }); continue; } if (!told) console.error('Another drawing is doing the first-run setup. Waiting for it.'); told = true; await wait(500); if (installed(RT) || small && installedSmall(RT)) return;
+    if (pid && !alive(pid)) { fs.rmSync(lock(RT), { force: true }); continue; } if (!told) console.error('Another drawing is doing the first-run setup. Waiting for it.'); told = true; await wait(500); if (small ? installedSmall(RT) : installed(RT)) return;
   }
-  const t0 = Date.now(), tty = process.stderr.isTTY, state = { Excalidraw: 'starting', Browser: 'waiting' }; let last = '';
+  const full = has(RT, '@excalidraw/excalidraw'), t0 = Date.now(), tty = process.stderr.isTTY, state = { Excalidraw: 'starting', Browser: 'waiting' }; let last = '';
   const show = () => { if (!tty) return; const s = `  ${small ? '' : `Excalidraw: ${state.Excalidraw}   Small browser: ${state.Browser}   `}${Math.round((Date.now() - t0) / 1000)} s`; process.stderr.write('\r' + s.padEnd(last.length)); last = s; }, tick = setInterval(show, 250), drop = () => fs.rmSync(lock(RT), { force: true }), end = () => process.exit(1); process.once('exit', drop); process.once('SIGINT', end); process.once('SIGTERM', end);
-  if (small) console.error('First quick picture on this computer: downloading about 15 MB. Later ones skip this.'); else console.error(`First drawing on this computer: getting Excalidraw and a small browser (about 450 MB on disk, usually under a minute).\n  They go in ${RT} and Playwright's browser folder. Later drawings skip this.`);
+  if (small) console.error(`${full ? 'Adding what quick pictures need:' : 'First quick picture on this computer: downloading'} about 15 MB. Later ones skip this.`); else console.error(`First drawing on this computer: getting Excalidraw and a small browser (about 450 MB on disk, usually under a minute).\n  They go in ${RT} and Playwright's browser folder. Later drawings skip this.`);
   const npm = async deps => { fs.writeFileSync(path.join(RT, 'package.json'), JSON.stringify({ name: 'excalidraw-skill-runtime', private: true, dependencies: deps })); const r = await run('npm install --no-audit --no-fund', RT); if (r.code) throw Error(npmTrouble(r.text, RT)); };
   try {
-    if (small) return await npm(SMALL);
+    if (small) return await npm(full ? { ...DEPS, ...SMALL } : SMALL); // npm removes whatever is not listed, so a full setup lists it all
     state.Excalidraw = 'installing'; if (!has(RT, 'playwright')) await npm(BROWSER); // the browser's downloader first, so both downloads can run side by side
     let half = 0; const get = run(`"${process.execPath}" "${path.join(RT, 'node_modules/playwright/cli.js')}" install --only-shell chromium`, RT, s => { const p = s.match(/(\d+)% of/g)?.at(-1); if (p) { const n = parseInt(p); state.Browser = `${n}%`; if (!tty && n >= 50 && !half++) console.error('  Browser half downloaded.'); } }).then(r => { state.Browser = r.code ? 'not downloaded' : 'ready'; if (!tty) console.error(`  Browser ${r.code ? 'could not be downloaded, so one that is already here will be used' : 'ready'}.`); return r.code ? r : run(`"${process.execPath}" -e "require('playwright').chromium.launch().then(b => b.close())"`, RT); }); // its very first start takes 2 s while the computer checks it, so do that while npm works
     state.Browser = 'downloading'; await npm(DEPS); state.Excalidraw = 'ready'; if (!tty) console.error('  Excalidraw ready.');
@@ -61,6 +61,7 @@ export async function doctor({ name, version, root, fix }) {
   else if (!installed(RT)) line(false, 'The first-run setup did not finish', 'Run doctor again with --fix');
   else {
     line(true, `Excalidraw ${createRequire(path.join(RT, 'x.js'))('./node_modules/@excalidraw/excalidraw/package.json').version}, ${Math.round(size(RT) / 1e6)} MB`);
+    if (!installedSmall(RT)) line(null, 'This setup is from an older version, without the fast way to draw', 'The next --quick picture adds it (about 15 MB).');
     try { const t = Date.now(), b = await launch(); const v = b.version(); await b.close(); line(true, `Browser ${v}, starts in ${Date.now() - t} ms`); } catch (e) { line(false, 'No browser starts', /Executable doesn't exist/.test(e.message) ? 'Run doctor again with --fix, or install Google Chrome.' : e.message.split('\n')[0]); }
   }
   const film = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' }); line(film.error ? null : true, film.error ? 'ffmpeg is not here' : `ffmpeg ${film.stdout.split(' ')[2]}`, film.error ? 'Only videos need it. On a Mac: brew install ffmpeg. Elsewhere: https://ffmpeg.org/download.html' : '');
