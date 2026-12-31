@@ -236,7 +236,10 @@ if (process.argv.includes('--demos')) {
 const home = `<!--home-->${fs.readFileSync(path.join(here, 'home.html'), 'utf8')}<!--/home-->`;
 for (const f of fs.readdirSync(path.join(docs, 'demos')).filter(f => f.endsWith('.html'))) {
   const file = path.join(docs, 'demos', f),
-    page = fs.readFileSync(file, 'utf8').replace(/<!--home-->[^]*?<!--\/home-->/, ''),
+    page = fs
+      .readFileSync(file, 'utf8')
+      .replace(/<!--home-->[^]*?<!--\/home-->/, '')
+      .replace(/default-src 'none'; (img-src 'self' file:; )?/, "default-src 'none'; img-src 'self' file:; "),
     end = page.lastIndexOf('</body>');
   fs.writeFileSync(file, page.slice(0, end) + home + page.slice(end));
 }

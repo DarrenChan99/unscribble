@@ -26,9 +26,12 @@ const PATHS = {
   sheet: '<path d="M4 4h10v10H4zM18 4h10v10H18zM4 18h10v10H4zM18 18h10v10H18z"/>',
   star: '<path d="m16 3 4 9 9 1-7 6 2 10-8-5-8 5 2-10-7-6 9-1z"/>',
 };
+// the narrow ones: where their ink starts, and how wide it is. The rest fill the square
+const TRIM = { bulb: [7.8, 16.4], bolt: [4.8, 20.4], install: [2.8, 26.4], pencil: [2.8, 25.4], star: [1.8, 28.4] };
 export const icon = n => {
   if (n === 'github')
     return `<svg class="icon solid" viewBox="0 0 16 16" aria-hidden="true"><path d="${GITHUB}"/></svg>`;
   if (!PATHS[n]) throw new Error(`There is no icon called ${n}.`);
-  return `<svg class="icon" viewBox="0 0 32 32" aria-hidden="true">${PATHS[n]}</svg>`;
+  const [x, w] = TRIM[n] || [2, 28];
+  return `<svg class="icon" viewBox="${x} 2 ${w} 28" aria-hidden="true">${PATHS[n]}</svg>`;
 };

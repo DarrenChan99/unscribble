@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The README's own drawings, all made by the engine: node assets/src/readme.mjs [commands light swap yours teach words moat]   Needs cwebp.
+// The README's own drawings, all made by the engine: node assets/src/readme.mjs [commands light swap yours teach words star moat]   Needs cwebp.
 // Wide ones are 1200 across, phone ones 600, so words stay readable when GitHub shrinks them.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -435,6 +435,30 @@ const DRAW = {
       },
     },
   ),
+  star: Object.assign((phone, dark) => d => {
+    const { C, T } = kit(d, dark),
+      star = (x, y, r, turn = 0) =>
+        d.poly(
+          Array.from({ length: 10 }, (_, i) => {
+            const a = ((i * 36 - 90 + turn) * Math.PI) / 180,
+              q = i % 2 ? r * 0.5 : r;
+            return [x + q * Math.cos(a), y + q * Math.sin(a)];
+          }),
+          { fill: dark ? '#d9a520' : '#ffd43b', stroke: C.ink, width: 2.6 },
+        ),
+      x = phone ? 62 : 84,
+      y = phone ? 74 : 70;
+    star(x, y, phone ? 48 : 58, -7);
+    star(x + (phone ? 52 : 70), y - 44, 13, 12);
+    star(x - (phone ? 48 : 64), y + 40, 10, 20);
+    if (phone) {
+      T(140, 6, 'If you like Unscribble,\nplease consider\nleaving a star', 31);
+      T(140, 134, 'It means a lot, and it helps\nother people find it.', 23, { color: C.soft });
+    } else {
+      T(186, 24, 'If you like Unscribble, please consider leaving a star', 36);
+      T(186, 80, 'It means a lot, and it helps other people find it.', 27, { color: C.soft });
+    }
+  }),
   moat: Object.assign((phone, dark) => d => {
     const { C, T, head } = kit(d, dark),
       z = phone ? 27 : 23,

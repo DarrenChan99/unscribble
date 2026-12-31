@@ -13,7 +13,16 @@ npx skills add DarrenChan99/unscribble
 
 [Try it in your browser](https://darrenchan99.github.io/unscribble/) · [Gallery](#gallery) · [Install](#install) · [For AI agents](AGENTS.md)
 
-⭐ **Like it? [Star it on GitHub](https://github.com/DarrenChan99/unscribble).** It helps other people find it.
+<p align="center">
+  <a href="https://github.com/DarrenChan99/unscribble">
+    <picture>
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/star-phone-dark.webp">
+      <source media="(max-width: 600px)" srcset="assets/star-phone-light.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/star-dark.webp">
+      <img src="assets/star-light.webp" alt="If you like Unscribble, please consider leaving a star. It means a lot, and it helps other people find it." width="100%">
+    </picture>
+  </a>
+</p>
 
 <p align="center">
   <picture>

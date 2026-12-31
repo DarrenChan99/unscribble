@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks the built site in a real browser: node docs/src/check.mjs   Name parts to run only those: story first question sizes plain links heart. Exit 1 if something is wrong.
+// Checks the built site in a real browser: node docs/src/check.mjs   Name parts to run only those: story first question sizes plain links center heart. Exit 1 if something is wrong.
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -36,6 +36,63 @@ const URLS = {
     file: 'file://' + path.join(docs, 'index.html'),
   },
   b = await launch();
+/** Runs in the page. Says what isn't centered, and by how much. */
+const measure = async () => {
+  await document.fonts.ready;
+  const out = [],
+    pen = document.createElement('canvas').getContext('2d'),
+    /** the ink of the capitals: the first line of words in e */
+    caps = e => {
+      const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      let t;
+      while ((t = walk.nextNode()) && !t.data.trim());
+      if (!t) return;
+      const probe = document.createElement('i'),
+        r = document.createRange();
+      probe.style.cssText = 'display:inline-block;width:0;height:0';
+      const line = document.createElement('span'); // so that the probe and the words share a line, in a flex row too
+      t.replaceWith(line);
+      line.append(probe, t);
+      const base = probe.getBoundingClientRect().bottom;
+      r.selectNodeContents(t);
+      const box = r.getClientRects()[0];
+      line.replaceWith(t);
+      if (!box) return;
+      const { left, right } = box,
+        c = getComputedStyle(t.parentElement);
+      pen.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+      const high = pen.measureText('H').actualBoundingBoxAscent;
+      return { left, right, mid: base - high / 2, high };
+    },
+    ink = svg => {
+      const m = svg.getScreenCTM(),
+        B = [...svg.children].map(e => e.getBBox()),
+        lo = Math.min(...B.map(b => b.y)),
+        hi = Math.max(...B.map(b => b.y + b.height)),
+        left = Math.min(...B.map(b => b.x)),
+        w = (parseFloat(getComputedStyle(svg).strokeWidth) || 0) / 2;
+      return { mid: m.d * ((lo + hi) / 2) + m.f, left: m.a * (left - w) + m.e };
+    },
+    name = e => e.innerText.trim().slice(0, 30) || e.className;
+  for (const e of document.querySelectorAll('.star, .cmd button, .send')) {
+    const b = e.getBoundingClientRect(),
+      t = b.width && caps(e);
+    if (!t) continue;
+    const up = t.mid - (b.top + b.bottom) / 2,
+      svg = e.querySelector('svg'),
+      side = (svg ? ink(svg).left : t.left) - b.left - (b.right - t.right);
+    if (Math.abs(up) > 1) out.push(`"${name(e)}" is ${up.toFixed(1)}px off the middle of its button`);
+    if (Math.abs(side) > 2) out.push(`"${name(e)}" has ${side.toFixed(1)}px more room on one side`);
+  }
+  for (const svg of document.querySelectorAll('h2 > .icon, nav .icon, .star .icon')) {
+    const t = svg.getBoundingClientRect().width && caps(svg.parentElement);
+    if (!t || (svg.nextElementSibling && !svg.nextElementSibling.offsetWidth)) continue;
+    const off = ink(svg).mid - t.mid;
+    if (Math.abs(off) > Math.max(1, t.high * 0.07))
+      out.push(`the icon of "${name(svg.parentElement)}" is ${off.toFixed(1)}px off its words`);
+  }
+  return out;
+};
 const open = async (name, o = {}, from = 'web') => {
   const c = await b.newContext({ viewport: { width: 1440, height: 900 }, ...o }),
     p = await c.newPage();
@@ -250,6 +307,21 @@ try {
             h => !/^(https?:|#|data:|mailto:)/.test(h) && !fs.existsSync(path.join(docs, h)),
           );
         ok(!dead.length, `links to nothing: ${[...new Set(dead)].join(', ')}`);
+        // a drawing, a lesson and the last list: the logo there brings you back to the same spot
+        for (const s of ['.pins a', '#lessons a', '#more a']) {
+          await p.goto(URLS.web);
+          await p.waitForFunction(() => window.site?.stats().workers);
+          const at = await p.evaluate(s => {
+            const a = document.querySelector(s);
+            scrollTo(0, a.getBoundingClientRect().top + scrollY - 300);
+            return new Promise(go => setTimeout(() => go(scrollY), 300));
+          }, s);
+          await Promise.all([p.waitForURL(/demos/), p.evaluate(s => document.querySelector(s).click(), s)]);
+          await Promise.all([p.waitForURL(/path\/(index\.html)?$/), p.click('#home')]);
+          await p.waitForTimeout(700);
+          const now = await p.evaluate(() => scrollY);
+          ok(Math.abs(now - at) < 5, `${s}: the way back lands ${Math.round(now - at)}px off`);
+        }
         for (const f of fs.readdirSync(path.join(docs, 'demos'))) {
           await p.goto(URLS.web + 'demos/' + f);
           await p.waitForTimeout(150);
@@ -262,6 +334,16 @@ try {
             }),
             `demos/${f} has no way back to the main page`,
           );
+        }
+      },
+    ],
+    [
+      'center',
+      async () => {
+        // words sit in the middle of their button, and an icon sits level with the words beside it. By the ink, not by the boxes
+        for (const width of [1440, 390]) {
+          const p = await open(`center ${width}`, { viewport: { width, height: 900 } });
+          for (const what of await p.evaluate(measure)) bad.push(`${width}: ${what}`);
         }
       },
     ],
