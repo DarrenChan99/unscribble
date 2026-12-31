@@ -1,12 +1,17 @@
 //! 3D solids in, pen strokes out.
 //!
-//! 1. `raster` draws every face into a depth buffer, so what hides what is settled per pixel.
-//! 2. `regions` traces areas of one color back into outlines, to fill and hatch.
-//! 3. `edges` walks the cracks between areas and joins them into the lines a person would ink.
+//! 1. `solids` builds gears, tubes, balls and the rest as faces, finds how big the drawing is, and casts its shadow.
+//! 2. `raster` draws every face into a depth buffer, so what hides what is settled per pixel.
+//! 3. `regions` traces areas of one color back into outlines, to fill and hatch.
+//! 4. `edges` walks the cracks between areas and joins them into the lines a person would ink.
+//! 5. `strokes` cuts those lines into the few strokes a hand would make.
 //!
 //! JavaScript talks to it through two flat buffers: it writes to `input`, and reads `output`.
 #![allow(static_mut_refs)]
 use std::collections::HashMap;
+mod solids;
+mod strokes;
+use solids::{next_face, Face};
 
 type P2 = [f64; 2];
 /// x, y, and 1 when the point is a sharp corner.
@@ -24,14 +29,15 @@ const GROUP_KEY: i32 = 1 << 24;
 struct Info { part: i32, group: i32, back: bool, sec: bool }
 
 #[derive(Default)]
-struct Core { w: usize, h: usize, at: P2, span: f64, z: Vec<f32>, lab: Vec<i32>, tone: Vec<u8>, info: Vec<Info>, flags: Vec<u8>, input: Vec<f64>, out: Vec<f64>, boxes: Vec<[usize; 4]> }
+struct Core { w: usize, h: usize, at: P2, span: f64, z: Vec<f32>, lab: Vec<i32>, tone: Vec<u8>, info: Vec<Info>, flags: Vec<u8>, input: Vec<f64>, out: Vec<f64>, boxes: Vec<[usize; 4]>, mesh: Vec<f64>, faces: usize, shadow: Vec<f64>, shadows: usize, lines: Vec<Line> }
+/// k: 1 fold, 2 outline.
+struct Line { k: u8, part: i32, p: Vec<P3> }
 
 static mut CORE: Option<Core> = None;
 fn core() -> &'static mut Core { unsafe { CORE.get_or_insert_with(Core::default) } }
 
 #[no_mangle] pub extern "C" fn input(n: usize) -> *mut f64 { let c = core(); c.input.resize(n, 0.0); c.input.as_mut_ptr() }
 #[no_mangle] pub extern "C" fn output() -> *const f64 { core().out.as_ptr() }
-#[no_mangle] pub extern "C" fn depth_ptr() -> *const f32 { core().z.as_ptr() }
 #[no_mangle] pub extern "C" fn label_ptr() -> *const i32 { core().lab.as_ptr() }
 
 fn hyp(x: f64, y: f64) -> f64 { (x * x + y * y).sqrt() }
@@ -62,9 +68,9 @@ impl Ids {
 #[inline]
 fn band(q: f64) -> u8 { if q > 0.22 { 0 } else if q > -0.02 { 1 } else { 2 } }
 
-/// Returns how many (part, group, side) kinds there are. They are in `output` as part, group, back, section.
+/// Draws `mesh`, on top of the shadow if one is asked for. Returns how many (part, group, side) kinds there are. They are in `output` as part, group, back, section.
 #[no_mangle]
-pub extern "C" fn raster() -> usize {
+pub extern "C" fn raster(shadow: i32) -> usize {
     let c = core();
     let input = std::mem::take(&mut c.input);
     let mut r = Reader { d: &input, i: 0 };
@@ -90,16 +96,10 @@ pub extern "C" fn raster() -> usize {
     let mut ends: Vec<usize> = Vec::new();
     let mut xs: Vec<f64> = Vec::new();
 
-    for _ in 0..r.n() {
-        let (part, group, fl) = (r.n() as i32, r.n() as i32, r.n());
+    for (data, count) in [(&c.shadow, if shadow != 0 { c.shadows } else { 0 }), (&c.mesh, c.faces)] { let mut r = Reader { d: data, i: 0 }; for _ in 0..count {
+        let Face { part, group, flags: fl, n, lens, world, normals } = next_face(&mut r);
         let (two, flat, cut_me) = (fl & 1 != 0, fl & 2 != 0, fl & 4 != 0 && cut.is_some());
-        let n = r.s(3);
-        let nl = r.n();
-        let lens = r.s(nl);
-        let total = lens.iter().sum::<f64>() as usize;
-        let world = r.s(total * 3);
         let first = lens[0] as usize;
-        let normals = if flat { &[][..] } else { r.s(first * 3) };
         let facing = if flat { dot(n, view) } else { 0.0 };
         if flat && !two && facing > 1e-7 && !cut_me { continue; }
         // a smooth face that points away at every corner. The margin leaves the ones near the outline to the test per pixel
@@ -158,7 +158,7 @@ pub extern "C" fn raster() -> usize {
                 }
             }
         }
-    }
+    } }
     c.info = ids.info;
     c.input = input;
     c.out.clear();
@@ -338,9 +338,9 @@ impl Cracks {
 /// An outline with nothing behind it. It is written out as an outline (2), but its pieces always join.
 const RIM: u8 = 3;
 /// Every line a person would ink: outlines, folds, and where parts meet.
-/// Output per line: kind (1 fold, 2 outline), part, number of points, then x, y, corner each. Returns how many lines.
+/// s: samples per pixel. They are kept for `strokes`, which hands them over. Returns how many lines.
 #[no_mangle]
-pub extern "C" fn edges() -> usize {
+pub extern "C" fn edges(s: f64) -> usize {
     let c = core();
     let (w, h) = (c.w as i32, c.h as i32);
     let (z, lab, info) = (&c.z, &c.lab, &c.info);
@@ -402,8 +402,7 @@ pub extern "C" fn edges() -> usize {
         for (_, i, j) in pairs { if !done[i] && !done[j] { done[i] = true; done[j] = true; let (a, b) = (&list[i], &list[j]); link[a.0][a.1] = Some((b.0, b.1)); link[b.0][b.1] = Some((a.0, a.1)); } }
     }
     let mut taken = vec![false; chains.len()];
-    let mut count = 0;
-    c.out.clear();
+    let mut lines = Vec::new();
     for pass in 0..2 { for i in 0..chains.len() {
         let (l0, l1) = (link[i][0].is_some(), link[i][1].is_some());
         if taken[i] || (pass == 0 && l0 && l1) { continue; }
@@ -420,11 +419,10 @@ pub extern "C" fn edges() -> usize {
         if p.len() <= if k == 1 { 12 } else { 9 } { continue; }
         let q = if p[0] == p[p.len() - 1] { let mut q = smooth_chain(&p[..p.len() - 1], true); q.push(q[0]); q } else { smooth_chain(&p, false) };
         let q = simplify(&q, 0.4);
-        count += 1;
-        c.out.extend([k as f64, chains[i].part as f64, q.len() as f64]);
-        for v in q { c.out.extend(v); }
+        lines.push(Line { k, part: chains[i].part, p: q });
     } }
-    count
+    c.lines = strokes::tidy(lines, s);
+    c.lines.len()
 }
 
 /// The spot of a part that is farthest from its visible edges. side: 0 none, 1 left, 2 right. Returns its pixel, or -1.
