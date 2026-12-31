@@ -194,9 +194,7 @@ function script() {
     ]),
     green: track([
       [k('color', 0.4), 0],
-      [k('color', 0.64), 1],
-      [k('color', 0.9), 1],
-      [k('learn', 0.1), 0],
+      [k('color', 0.64), 1], // and it stays: a change you asked for doesn't undo itself
     ]),
   };
 }
@@ -631,19 +629,22 @@ function frameFor(s, T, tint) {
   const key = keyOf(s, p),
     f = have(key);
   todo.push([s, p, key]);
+  const last = tint ? 'lastTint' : 'last';
   if (f) {
-    s.last = f;
+    s[last] = f;
     s.key = key;
     return f;
   }
-  if (tint) return null;
+  if (tint && J.green(T) < 1) return null; // halfway, the two frames have to match
   if (!s.yaw && !s.pitch)
     for (let i = 1; i < 26; i++)
       for (const d of [1, -1]) {
-        const q = have(keyOf(s, pose(s, T + d * i * 0.012)));
-        if (q) return (s.last = q);
+        const p = pose(s, T + d * i * 0.012);
+        if (tint) p.tint = { fan: 'green' };
+        const q = have(keyOf(s, p));
+        if (q) return (s[last] = q);
       }
-  return s.last;
+  return s[last];
 }
 let todo = [];
 function ahead(T, dir) {
@@ -706,10 +707,10 @@ function paint(T) {
     if (u <= 0 || !seen) continue;
     const when = home ? min(T, at.learn + 0.999) : T,
       tinted = home && J.green(T) > 0;
-    const f = frameFor(s, when);
+    const full = tinted && frameFor(s, when, true),
+      f = (J.green(T) >= 1 && full) || frameFor(s, when);
     if (!f) continue;
     lookedAt.push([s, f]);
-    const full = tinted && frameFor(s, when, true);
     g.setTransform(D, 0, 0, D, 0, 0);
     if (far && !home && T > at.sheet + 0.3 && !s.yaw && !s.pitch) {
       // from high up, a small copy will do
@@ -1086,9 +1087,9 @@ canvas.onkeydown = e => {
 const SAID = {
   compressor: 'Not that one. The compressor squeezes the air, and something else has to turn it.',
   combustor: 'Not quite. The fire makes the hot gas, but nothing in there turns.',
-  'high turbine': 'Close. This turbine turns the compressor. Same color, same shaft. What else is blue?',
+  'high turbine': 'Close. This turbine turns the compressor. Look at the ones behind it.',
   'low turbine':
-    'Yes. Hot gas spins the last turbines, and they turn the fan through a shaft that runs down the middle. Same color, same shaft.',
+    'Yes. Hot gas spins the last turbines, and they turn the fan through a shaft that runs down the middle.',
   nozzle: 'No. The nozzle holds still. It only speeds up the gas on its way out.',
   fan: 'That is the fan. What is on the other end of its shaft?',
   nacelle: 'That is the outer pod. It holds still and guides the air.',
@@ -1168,7 +1169,7 @@ const ink = () => {
   colors = Object.fromEntries(
     ['paper', 'rule', 'ink', 'soft', 'pen'].map(k => [k, c.getPropertyValue('--' + k).trim()]),
   );
-  for (const s of all) s.last = s.small = null;
+  for (const s of all) s.last = s.lastTint = s.small = null;
 };
 if (live) {
   ink();
@@ -1233,7 +1234,7 @@ function still(words, name) {
     k = 1.4,
     T = timeAt(y),
     s = name ? all.find(s => s.name === name) : jet,
-    f = s.last,
+    f = (s === jet && J.green(T) >= 1 && s.lastTint) || s.last,
     box = s === jet && J.open(T) < 1 ? REACH.shut : s.reach,
     [a, b, r, d] = box,
     z = min(940 / (r - a), (words ? 520 : 610) / (d - b)),
