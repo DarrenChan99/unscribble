@@ -369,7 +369,9 @@ async function faults(f) {
         t = q ? Math.max(1.2, q.t) : 1.2;
       await seek(pg, t);
       if (q?.predict) await pg.keyboard.press('1');
-      await pg.waitForTimeout(q?.predict ? 80 : 400);
+      // after a guess the lesson goes on by itself, 0.9 s later. Pause it once it has
+      if (q?.predict) await soon(async () => (await state(pg)).playing);
+      else await pg.waitForTimeout(400);
       await pg.evaluate(() => {
         lesson.player.pause();
       });
