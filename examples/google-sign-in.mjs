@@ -9,7 +9,7 @@ export default d => {
   });
   d.title('The app gets a signed note from Google, never your password');
   d.text(40, 66, 'Follow the numbers. An arrow has the color of whoever sends it:', { size: 20, color: 'mute' });
-  let kx = 672;
+  let kx = 690;
   for (const [w, col, dx] of [
     ['your browser', YOU, 142],
     ['the app', APP, 92],

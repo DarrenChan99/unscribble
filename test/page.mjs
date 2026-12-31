@@ -192,6 +192,8 @@ export default (d, v) => { d.setup({ message: 'm' }); d.title('Two things'); d.s
     });
     const zoomed = await p.waitForFunction(() => visualViewport.scale > 1.5, null, { timeout: 5000 }).catch(() => 0);
     ok('two fingers zoom the page', zoomed && !p.bad.length);
+    if (!zoomed)
+      console.log(await p.evaluate(() => [visualViewport.scale, document.querySelector('svg').style.touchAction]));
     await p.close();
     const wide = await see(br, pair),
       w = await box(wide).catch(() => null),

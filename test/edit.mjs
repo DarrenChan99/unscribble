@@ -1,6 +1,7 @@
 // Edits: a name finds its part, the change is saved in the file and drawn, and nothing made by hand is lost.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { names, find, edit, parts } from '../engine/edit.mjs';
 import { newKit } from '../engine/draw.mjs';
@@ -25,7 +26,7 @@ export default async function (ok, tmp) {
       await edit(f, words);
       const at = path.join(tmp, `thing-${n++}.mjs`);
       fs.copyFileSync(f, at);
-      const m = await import(at),
+      const m = await import(pathToFileURL(at)),
         { fn, vars } = opened(m),
         d = newKit();
       fn(d, valuesOf(vars));

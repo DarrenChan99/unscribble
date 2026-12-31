@@ -1,6 +1,7 @@
 // Nothing a person made is ever lost: the drawing file, a folder that isn't ours, a file changed by hand.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { spawnSync, spawn } from 'node:child_process';
 import { edit } from '../engine/edit.mjs';
 import { draw } from '../engine/draw.mjs';
@@ -29,7 +30,7 @@ export default async function (ok, tmp) {
     fs.writeFileSync(f, `// It's mine\n${block}${BODY}`);
     await edit(f, ['box', 'color=green']);
     const s = fs.readFileSync(f, 'utf8'),
-      m = await import(`${f}?${name.length}`).catch(() => ({}));
+      m = await import(`${pathToFileURL(f)}?${name.length}`).catch(() => ({}));
     ok(
       `edit with ${name} keeps the drawing`,
       s.startsWith("// It's mine\n") &&
@@ -157,5 +158,5 @@ export default async function (ok, tmp) {
         ),
     ),
   );
-  ok('three edits at once are all kept', Object.keys((await import(g)).edits || {}).length === 3);
+  ok('three edits at once are all kept', Object.keys((await import(pathToFileURL(g))).edits || {}).length === 3);
 }
