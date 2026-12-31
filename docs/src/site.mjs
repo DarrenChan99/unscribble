@@ -196,7 +196,10 @@ for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () =
 const send = $('.send'), here = /^http/.test(location.protocol) ? location.origin + location.pathname : $('meta[property="og:url"]').content; send.href = send.href.replace(/body=.*/, 'body=' + encodeURIComponent(here)); if (navigator.share) send.onclick = async e => { e.preventDefault(); try { await navigator.share({ title: document.title, url: here }); } catch (x) { if (x.name !== 'AbortError') location.href = send.href; } };
 
 // ---- the lesson. On a big enough screen the picture of it becomes the real thing, just before it is needed
-const frame = $('.window a'); if (frame && innerWidth >= 820 && !matchMedia('(pointer: coarse)').matches) new IntersectionObserver((E, o) => { if (!E.some(e => e.isIntersecting)) return; o.disconnect(); const f = document.createElement('iframe'); f.src = frame.href; f.title = 'A lesson about gradient descent'; frame.replaceWith(f); }, { rootMargin: '900px' }).observe(frame);
+/** Swap a picture for the real page when it comes near. */
+const putLive = (at, src, title) => at && new IntersectionObserver((E, o) => { if (!E.some(e => e.isIntersecting)) return; o.disconnect(); const f = document.createElement('iframe'); f.src = src; f.title = title; at.replaceWith(f); }, { rootMargin: '900px' }).observe(at);
+if (innerWidth >= 820 && !matchMedia('(pointer: coarse)').matches) putLive($('.window a'), $('.window a')?.href, 'A lesson about gradient descent');
+putLive($('.turner a'), 'demos/heart-live.html', 'A heart to turn'); // on phones too: up and down still scrolls the page
 
 addEventListener('scroll', reading, { passive: true }); reading();
 

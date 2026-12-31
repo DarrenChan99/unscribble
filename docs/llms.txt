@@ -1,0 +1,24 @@
+# Unscribble
+
+> Lets an AI agent draw hand-drawn 3D pictures and build short lessons. You write one small .mjs file, and the engine draws it on the user's computer. Free, open source (MIT). It needs Node 22.20 or newer, and no image model or extra API key.
+
+To make something, run one of these in the user's folder, with their own words:
+
+- `npx -y unscribble start draw "how a jet engine works"`
+- `npx -y unscribble start explain "why the moon has phases"`
+
+If it prints DONE, give the user the files it lists. If not, it prints the one page you need. Follow that page.
+
+To install the skills for later: `npx skills add DarrenChan99/unscribble`
+
+## Read these
+
+- [AGENTS.md](https://github.com/DarrenChan99/unscribble/blob/main/AGENTS.md): what to read and what to run
+- [Draw skill](https://github.com/DarrenChan99/unscribble/blob/main/skills/draw/SKILL.md): make or change one drawing
+- [Explain skill](https://github.com/DarrenChan99/unscribble/blob/main/skills/explain/SKILL.md): make a lesson
+- [Examples](https://github.com/DarrenChan99/unscribble/tree/main/examples): finished drawings to start from
+
+## See it
+
+- [Website](https://darrenchan99.github.io/unscribble/): a jet engine and a heart to turn
+- [How speed was measured](https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md)

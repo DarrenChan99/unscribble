@@ -1,7 +1,7 @@
 @font-face { font-family: Excalifont; src: url(excalifont.woff2) format('woff2'); font-display: swap }
 @font-face { font-family: 'STIX Two Text'; src: url(stix-two-text.woff2) format('woff2'); font-weight: 400 700; font-display: swap }
-:root { color-scheme: light dark; --paper: #fffaf0; --rule: #f3ebdb; --ink: #202124; --soft: #5b5a55; --pen: #1864ab; --on-pen: #fff; --me: #d9ecfb; --card: #fffdf8; --line: #ddd3bf; --hand: Excalifont, 'Comic Sans MS', cursive; --read: 'STIX Two Text', 'Times New Roman', serif; --side: clamp(20px, 4.5vw, 72px); --col: clamp(250px, 24vw, 380px) }
-@media (prefers-color-scheme: dark) { :root { --paper: #191b20; --rule: #24272e; --ink: #f1eee4; --soft: #aaaaa6; --pen: #7cc8ff; --on-pen: #0d2230; --me: #1f3a4f; --card: #1f2127; --line: #3a3d45 } }
+:root { color-scheme: light dark; --paper: #fffaf0; --rule: #f3ebdb; --ink: #202124; --soft: #5b5a55; --pen: #1864ab; --on-pen: #fff; --me: #d9ecfb; --me-line: transparent; --card: #fffdf8; --line: #ddd3bf; --hand: Excalifont, 'Comic Sans MS', cursive; --read: 'STIX Two Text', 'Times New Roman', serif; --side: clamp(20px, 4.5vw, 72px); --col: clamp(250px, 24vw, 380px) }
+@media (prefers-color-scheme: dark) { :root { --paper: #191b20; --rule: #24272e; --ink: #f1eee4; --soft: #aaaaa6; --pen: #7cc8ff; --on-pen: #0d2230; --me: #2b2c2f; --me-line: var(--pen); --card: #1f2127; --line: #3a3d45 } }
 * { box-sizing: border-box }
 html { background: var(--paper); -webkit-text-size-adjust: 100% }
 body { margin: 0; color: var(--ink); font: 19px/1.5 var(--read); background: linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 40px 40px var(--paper) }
@@ -18,10 +18,10 @@ section { padding: 0 var(--side) }
 h1 { font-size: clamp(38px, 5vw, 88px); line-height: 1.04; letter-spacing: -.02em } h1 span { display: block; text-wrap: balance } .then { color: var(--pen); margin-top: .1em }
 .pitch { max-width: 43vw } .pitch .cmd { margin: 30px 0 14px; max-width: 540px } .free { font-size: 18px; color: var(--soft) }
 .lead { max-width: 25em; margin-top: 24px; font-size: clamp(20px, 1.55vw, 24px); line-height: 1.42 }
-.ask { display: inline-block; font-size: clamp(21px, 1.75vw, 28px); line-height: 1.2; margin-bottom: 12px; padding: 10px 17px 11px; border-radius: 19px 17px 5px 18px; background: var(--me) } .ask::before { content: '/draw '; color: var(--pen) } #color .ask::before { content: none } .lesson .ask::before { content: '/explain ' }
+.ask { display: inline-block; font-size: clamp(21px, 1.75vw, 28px); line-height: 1.2; margin-bottom: 12px; padding: 10px 17px 11px; border-radius: 19px 17px 5px 18px; border: 1.6px solid var(--me-line); background: var(--me) } .ask::before { content: '/draw '; color: var(--pen) } #color .ask::before { content: none } .lesson .ask::before { content: '/explain ' }
 /* a chat window, like the one the reader has open right now */
 .chat, .window { border: 2px solid var(--ink); border-radius: 17px 14px 19px 13px / 14px 18px 13px 17px; background: var(--card); overflow: hidden } .bar { display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px; border-bottom: 1.5px solid var(--line); font: 16px var(--hand); color: var(--soft) } .bar i { width: 11px; height: 11px; border-radius: 50%; border: 1.6px solid var(--soft) } .bar span { margin-left: 9px }
-.log { height: min(54vh, 520px); overflow: hidden; padding: 20px 22px 0; font: 18px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif } .log p, .log h4, .log pre { max-width: none !important; margin: 0 0 12px !important; font-size: inherit !important; line-height: 1.5 !important } .log h4 { margin-bottom: 3px !important } .log .me { width: fit-content; max-width: 84% !important; margin: 0 0 20px auto !important; padding: 10px 16px; border-radius: 19px 17px 5px 18px; background: var(--me); font-size: 20px !important } .log pre { font: 16px/1.3 ui-monospace, Menlo, Consolas, monospace !important; padding: 12px 16px; border-radius: 8px; background: var(--rule); overflow: hidden } .bot { color: var(--soft) } .bot .w { visibility: hidden }
+.log { height: min(54vh, 520px); overflow: hidden; padding: 20px 22px 0; font: 18px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif } .log p, .log h4, .log pre { max-width: none !important; margin: 0 0 12px !important; font-size: inherit !important; line-height: 1.5 !important } .log h4 { margin-bottom: 3px !important } .log .me { width: fit-content; max-width: 84% !important; margin: 0 0 20px auto !important; padding: 10px 16px; border-radius: 19px 17px 5px 18px; border: 1.6px solid var(--me-line); background: var(--me); font-size: 20px !important } .log pre { font: 16px/1.3 ui-monospace, Menlo, Consolas, monospace !important; padding: 12px 16px; border-radius: 8px; background: var(--rule); overflow: hidden } .bot { color: var(--soft) } .bot .w { visibility: hidden }
 .box { margin: 12px 16px 16px; padding: 11px 16px; border: 1.5px solid var(--line); border-radius: 13px; color: var(--soft); font: 17px var(--hand); position: relative }
 .say p:not(.ask) { max-width: 23em; font-size: clamp(18px, 1.18vw, 24px); line-height: 1.45 } .say p + p { margin-top: 12px }
 .parts { padding-left: 1.3em; margin-top: 14px }
@@ -61,11 +61,11 @@ html:not(.live) .pins div { display: flex; flex-wrap: wrap; gap: 10px 28px; font
   html:not(.live) #why .say, .notes section, .teach > section { grid-template-columns: minmax(0, 1fr) } .notes { padding-top: 72px } .picks { gap: 8px } .picks { margin: 10px 0 } .picks button { font-size: 17px } body { font-size: 18px } .notes p { font-size: 19px } .live #learn .say p { font-size: 17px; line-height: 1.4 }
 }
 @media (max-width: 819px) { .teach { padding: 84px 0 60px } .teach > section { margin-bottom: 84px } .teach .big { margin-bottom: 64px } .teach p { font-size: 19px } .four { grid-template-columns: 1fr 1fr; gap: 24px 20px } .four p { font-size: 17px } .log { font-size: 16px; padding: 16px 15px 0 } .live #why .log { height: 46vh } .log .me { font-size: 17px !important } .log pre { font-size: 13px !important } .stuck .log { height: 400px } }
-@media (max-width: 480px) { header nav a:nth-child(n+3):nth-child(-n+4) { display: none } .cmd { flex-direction: column; align-items: stretch; padding: 14px 12px 12px } .cmd code { font-size: 15px; padding: 0 4px } }
+@media (max-width: 480px) { header nav a:nth-child(n+2):nth-child(-n+4) { display: none } .cmd { flex-direction: column; align-items: stretch; padding: 14px 12px 12px } .cmd code { font-size: 15px; padding: 0 4px } }
 @media print { .live canvas { display: none } }
 .two { display: grid; gap: 6px; margin: 16px 0 24px } .two div { display: grid; grid-template-columns: 5.2em 1fr; align-items: baseline } .two dt { font-family: var(--hand); font-size: clamp(22px, 1.7vw, 28px); line-height: 1.2; color: var(--pen) } .two dd { margin: 0; font-size: clamp(17px, 1.15vw, 21px); line-height: 1.4 }
 :is(#install, #no-agent) h3 { margin: 26px 0 10px; font-size: clamp(19px, 1.3vw, 23px); font-weight: 600 } :is(#install, #no-agent) h3:first-child { margin-top: 0 } :is(#install, #no-agent) h3 i { margin-right: .45em; font: 400 1.25em/1 var(--hand); color: var(--pen) }
-.asks { display: flex; flex-wrap: wrap; gap: 10px 12px } .asks .ask { margin: 0 } .asks .ask::before { content: none } .c, .fast b { font: 400 1.04em var(--hand) !important; color: var(--pen) } .c { white-space: nowrap }
+.asks { display: flex; flex-wrap: wrap; gap: 10px 12px } .asks .ask { margin: 0 } .asks .ask::before { content: none } .c { font: 400 1.04em var(--hand) !important; color: var(--pen) } .c { white-space: nowrap }
 
 p code { font: .84em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere }
 /* a phone can't run the command, so it can pass the page on */
@@ -74,3 +74,14 @@ p code { font: .84em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: an
 .fig { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 17px 14px 19px 13px / 14px 18px 13px 17px } .front section { padding-bottom: 96px } .front { padding-bottom: 0 }
 .fast { margin-bottom: 8px; font-size: clamp(17px, 1.15vw, 21px); line-height: 1.4 } #views { font-weight: 400; color: var(--pen) }
 @media (max-width: 600px) { #hero .free { display: none } }
+
+/* a logo and its name, inside a line of text. The room under the tag is in the file, so "middle" means the middle of the capitals */
+.tag { display: inline-block !important; width: auto; height: 1.42em; vertical-align: middle } h2 .tag { height: 1.2em }
+.full { display: block !important } .full > div { max-width: none !important } .full .fig { margin-top: 26px } .big .fig { margin-top: 44px }
+.turner { height: clamp(360px, 46vw, 640px) } .turner iframe { color-scheme: light dark; display: block; width: 100%; height: 100%; border: 0 } .turner img { width: 100%; height: 100%; object-fit: contain }
+#engine .four { margin-top: 30px } .notes .four p { font-size: 18px } .notes .wide { grid-column: 1 / -1; max-width: none; margin-top: 22px } .wide p { margin-top: 18px }
+@media (max-width: 1100px) { #engine .four { grid-template-columns: 1fr 1fr } }
+picture:has(> .tag) { display: inline !important } #install .cmd { margin-top: 12px }
+@media (pointer: coarse) { .keys { display: none } }
+.pair { display: grid; grid-template-columns: 1.18fr 1fr; gap: 26px; align-items: center } .pair .fig { background: var(--card) } @media (max-width: 819px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 0 } } .full > .small { margin-top: 16px }
+.notes .wide img { max-width: none }
