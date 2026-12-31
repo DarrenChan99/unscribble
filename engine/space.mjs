@@ -125,10 +125,7 @@ export class Space extends Camera {
     this.lines.forEach(l => this.inkOf({ ...l.tag, pen: 1 }, () => l.dot ? l.tag.pen > .5 && this.inkDot(l) : this.inkLine(l))); this.inkLabels(); return this;
   }
   /** Is this point behind a solid? */
-  covered(P) {
-    if (!this.solid) return false; const [x, y] = this.p(P), [W, H] = this.size, X = Math.floor((x - this.box[0]) * this.S), Y = Math.floor((y - this.box[1]) * this.S); if (X < 1 || Y < 1 || X >= W - 1 || Y >= H - 1) return false;
-    const Z = core.depth(W * H), z = -this.depth(P) + 5 / this.scale, i = Y * W + X; return z < Z[i] && z < Z[i + 1] && z < Z[i - 1] && z < Z[i + W] && z < Z[i - W];
-  }
+  covered(P) { if (!this.solid) return false; const [x, y] = this.p(P); return core.behind((x - this.box[0]) * this.S, (y - this.box[1]) * this.S, -this.depth(P) + 5 / this.scale); }
   inkLine({ pts, tag, seed, color = this.k.c.ink, width = 2.2, dash, arrow, both, hidden = 'dash', label, math }) {
     if (tag.pen <= .01) return; const k = this.k, two = pts.length === 2, Q = []; for (let i = 0; i + 1 < pts.length; i++) { const a = this.p(pts[i]), b = this.p(pts[i + 1]), n = Math.max(1, Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1]) / 9)); for (let j = 0; j < n; j++) Q.push(add(pts[i], sub(pts[i + 1], pts[i]), j / n)); } Q.push(pts.at(-1));
     const D = [0]; for (let i = 1; i < Q.length; i++) D.push(D[i - 1] + len(sub(Q[i], Q[i - 1]))); if (tag.pen < 1) { const L = D.at(-1) * tag.pen, m = D.findIndex(d => d >= L), i = Math.max(1, m); Q.splice(i, Infinity, add(Q[i - 1], sub(Q[i], Q[i - 1]), (L - D[i - 1]) / (D[i] - D[i - 1] || 1))); }
