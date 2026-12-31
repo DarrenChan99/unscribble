@@ -50,7 +50,7 @@ export async function open(br, html, theme, width, height, title) {
   const pg = await br.newPage({ viewport: { width, height }, reducedMotion: 'reduce', colorScheme: theme });
   pg.on('pageerror', e => console.error(e.message));
   await pg.setContent(html);
-  await pg.waitForSelector('html[data-ready]', { timeout: 8000 });
+  await pg.waitForSelector('html[data-ready]', { timeout: 60000 });
   await pg.addStyleTag({ content: `body{transition:none;padding:16px 20px}body>:not(svg){display:none!important}
     body>svg{height:380px!important;width:600px!important;flex:none}
     body:after{content:${JSON.stringify(title)};font:38px/1.3 Excalifont;text-align:center;margin-top:10px}` });
@@ -84,16 +84,16 @@ const shots = {
   'neural-network': [44, e => [0, 0, { signal: n(60 * e) / 20 }]],
   'chain-rule': [40, e => [0, 0, { x: n(50 + 100 * e) / 100 }]],
   'robot-dog': [32, e => [-14 + 63 * e, 4 * e]],
-  heart: [30, e => [-12 + 64 * e, -7 * e]],
+  heart: [72, u => [360 * u, -4], true, { ms: 5400, max: 1600000, title: '' }], // all the way round, back and all
   watch: [32, e => [-10 + 30 * e, 0, { open: n(100 * e), time: n(60 * e) }]],
   'vector-space': [44, e => [0, 0, { shift: n(40 - 30 * e) / 10 }]],
 };
 async function record(br, dir, name) {
-  const [count, pose, cyclic] = shots[name], end = cyclic ? count - 1 : count / 2;
+  const [count, pose, cyclic, { ms = 3000, max = 500000, title = name[0].toUpperCase() + name.slice(1).replaceAll('-', ' ') } = {}] = shots[name], end = cyclic ? count - 1 : count / 2;
   const poses = Array.from({ length: end + 1 }, (_, i) => pose(cyclic ? i / count : (1 - Math.cos(2 * Math.PI * i / count)) / 2));
   const html = await picture('examples/' + name + '.mjs');
   for (const theme of ['light', 'dark']) {
-    const pg = await open(br, html, theme, 640, 480, name[0].toUpperCase() + name.slice(1).replaceAll('-', ' '));
+    const pg = await open(br, html, theme, 640, 480, title);
     await frame(pg, poses);
     const saved = new Map(), files = [];
     for (const p of poses) {
@@ -110,8 +110,8 @@ async function record(br, dir, name) {
     if (!cyclic) files.push(...files.slice(1, -1).reverse());
     const to = 'assets/' + name + '-' + theme + '.webp';
     for (const q of [72, 52, 36, 24]) {
-      execFileSync('img2webp', ['-loop', '0', '-lossy', '-q', String(q), '-m', '4', '-d', String(n(3000 / count)), ...files, '-o', to], { stdio: 'ignore' });
-      if (fs.statSync(to).size <= 500000) break;
+      execFileSync('img2webp', ['-loop', '0', '-lossy', '-q', String(q), '-m', '4', '-d', String(n(ms / count)), ...files, '-o', to], { stdio: 'ignore' });
+      if (fs.statSync(to).size <= max) break;
     }
     console.log(to, fs.statSync(to).size);
   }
