@@ -30,7 +30,7 @@ async function examples([want, ...more]) {
   if (!e) { const { like } = await load('plain.mjs'), n = like(key, E.map(e => e.name)); console.error(`There is no example "${want}".${n.length ? ` Did you mean ${n.join(' or ')}?` : ''} ${name} examples lists them all.`); return 2; }
   const put = (file, first) => { const to = path.resolve(path.basename(file)); if (fs.existsSync(to)) { if (first) { console.error(`${path.basename(file)} is already here, so nothing was copied. Rename yours, or go to another folder.`); return 2; } if (!fs.readFileSync(to).equals(Buffer.from(moved(file)))) console.log(`Kept your own ${path.basename(file)}. This example uses a file of that name too, so copy it into an empty folder if it doesn't draw.`); return 0; }
     const s = fs.readFileSync(file, 'utf8'); fs.writeFileSync(to, moved(file), { flag: 'wx' }); console.log(`Copied ${path.basename(file)}`); for (const m of s.matchAll(/from '\.\/([\w.-]+)'/g)) put(path.join(path.dirname(file), m[1])); return 0; };
-  const c = put(e.file, true); if (!c) console.log(`Next: ${name} ${e.lesson ? 'explain' : e.reel ? 'reel' : 'draw'} ${e.f}${e.lesson || e.reel || /mmd$/.test(e.f) ? '' : ' --turn'}`); return c;
+  const c = put(e.file, true); if (!c) console.log(`Next: ${name} ${e.lesson ? 'explain' : e.reel ? 'reel' : 'draw'} ${e.f}${e.lesson || e.reel || /mmd$/.test(e.f) ? '' : ' --quick'}`); return c;
 }
 /** Other words people use for an example. A request matches only if nothing but filler is left over, so "a jet engine for my robot" is a new drawing. */
 const ALSO = {
