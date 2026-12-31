@@ -213,6 +213,7 @@ if (process.argv.includes('--demos')) {
       for (const x of list) await fn(x); // one at a time, so it stays light on the computer
     };
   await each([...names, ...MORE.map(m => m[0])], async n => {
+    fs.rmSync(path.join(docs, `demos/${n}.html`), { force: true }); // made here, so there is no hand edit to keep
     await turnPage(path.join(repo, `examples/${n}.mjs`), path.join(docs, 'demos'));
   });
   await render(path.join(repo, 'examples/jet-engine.mjs'), { out: tmp, set: { open: 100 } });
