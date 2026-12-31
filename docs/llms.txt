@@ -4,8 +4,8 @@
 
 To make something, run one of these in the user's folder, with their own words:
 
-- `npx -y unscribble start draw "how a jet engine works"`
-- `npx -y unscribble start explain "why the moon has phases"`
+- `npx -y github:DarrenChan99/unscribble start draw "how a jet engine works"`
+- `npx -y github:DarrenChan99/unscribble start explain "why the moon has phases"`
 
 If it prints DONE, give the user the files it lists. If not, it prints the one page you need. Follow that page.
 

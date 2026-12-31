@@ -5,7 +5,7 @@ description: 'Teach any idea with a short interactive lesson made of hand-drawn 
 
 # Explain
 
-`<root>` is two folders above this file. No `engine/` there? Run `npx -y unscribble root` once and use the folder it prints.
+`<root>` is two folders above this file. No `engine/` there? Run `npx -y github:DarrenChan99/unscribble root` once and use the folder it prints.
 
 Don't ask the person anything first. In their folder (not the skill's), run this with what they asked:
 

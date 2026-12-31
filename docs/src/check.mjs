@@ -88,6 +88,16 @@ const measure = async () => {
     const t = svg.getBoundingClientRect().width && caps(svg.parentElement);
     if (!t || (svg.nextElementSibling && !svg.nextElementSibling.offsetWidth)) continue;
     const off = ink(svg).mid - t.mid;
+    // and nothing of the icon is cut off at its edge
+    const V = svg.viewBox.baseVal,
+      look = getComputedStyle(svg),
+      half = look.stroke === 'none' ? 0 : parseFloat(look.strokeWidth) / 2;
+    for (const e of svg.children) {
+      const b = e.getBBox(),
+        over = Math.max(V.x - b.x, b.x + b.width - V.x - V.width, V.y - b.y, b.y + b.height - V.y - V.height) + half;
+      if (over > 0.7)
+        out.push(`the icon of "${name(svg.parentElement)}" sticks out of its frame by ${over.toFixed(1)}`);
+    }
     if (Math.abs(off) > Math.max(1, t.high * 0.07))
       out.push(`the icon of "${name(svg.parentElement)}" is ${off.toFixed(1)}px off its words`);
   }
@@ -338,18 +348,30 @@ try {
           ok(Math.abs(now - at) < 5, `${s}: the way back lands ${Math.round(now - at)}px off`);
         }
         // a click on a drawing opens it, not only a click on its name
-        for (const n of ['heart', 'watch']) {
+        for (const u of [0.6, 0.95]) {
+          // the second is at the end, where the sheet slides away with the page
           await p.goto(URLS.web);
           await p.waitForFunction(() => window.site?.stats().workers);
-          await p.evaluate(() => {
+          await p.evaluate(u => {
             const [t, h] = site.at('sheet');
-            scrollTo(0, t - 0.45 * innerHeight + 0.7 * h);
-          });
+            scrollTo(0, t - 0.45 * innerHeight + u * h);
+          }, u);
           await p.waitForTimeout(1500);
-          const r = await p.locator(`.pins a[data-name="${n}"]`).boundingBox();
-          await p.mouse.click(r.x + r.width / 2, r.y - 90);
+          const wrong = await p.evaluate(() =>
+            [...document.querySelectorAll('.pins a')].flatMap(a => {
+              const r = a.getBoundingClientRect(),
+                [x, y] = [r.x + r.width / 2, r.y - 70],
+                got = y > 70 && y < innerHeight && x > 0 && x < innerWidth ? site.opens(x, y) : a.dataset.name;
+              return got === a.dataset.name ? [] : `${a.dataset.name} opens ${got}`;
+            }),
+          );
+          ok(!wrong.length, `clicking a drawing at ${u}: ${wrong.join(', ')}`);
+        }
+        {
+          const r = await p.locator('.pins a[data-name="tesseract"]').boundingBox();
+          await p.mouse.click(r.x + r.width / 2, r.y - 70);
           await p.waitForTimeout(500);
-          ok(p.url().endsWith(`demos/${n}.html`), `a click on the ${n} does not open it`);
+          ok(p.url().endsWith('demos/tesseract.html'), 'a click on the 4D cube does not open it');
         }
         for (const f of fs.readdirSync(path.join(docs, 'demos'))) {
           await p.goto(URLS.web + 'demos/' + f);

@@ -185,7 +185,7 @@ A few words are enough, because the style is built in.
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/words-phone-dark.webp">
     <source media="(max-width: 600px)" srcset="assets/words-phone-light.webp">
     <source media="(prefers-color-scheme: dark)" srcset="assets/words-dark.webp">
-    <img src="assets/words-light.webp" alt="The same look, from 4 words or 64. With Unscribble you type /draw a jet engine, and get one cut open, with a title and labels. GPT Astra’s image tool gets close to that look with a 64-word prompt that spells out the outlines, colors, shading, labels and spacing." width="100%">
+    <img src="assets/words-light.webp" alt="The same look: 4 words vs 64 words. With Unscribble you type /draw a jet engine, and get one cut open, with a title and labels. GPT Astra’s image tool gets close to that look with a 64-word prompt that spells out the outlines, colors, shading, labels and spacing." width="100%">
   </picture>
 </p>
 
@@ -231,8 +231,8 @@ Ask **`/explain`** for a 30-second video, and you get one with a cover and a cap
 It needs `ffmpeg` (on a Mac, `brew install ffmpeg`).
 
 ```bash
-npx unscribble examples reels/ai-learns
-npx unscribble reel ai-learns.mjs
+npx -y github:DarrenChan99/unscribble examples reels/ai-learns
+npx -y github:DarrenChan99/unscribble reel ai-learns.mjs
 ```
 
 ## Install
@@ -259,8 +259,8 @@ You need Node 22.20 or newer. The first quick picture downloads about 16 MB. Edi
 Read [AGENTS.md](AGENTS.md). It says which files to read and what to run. In short:
 
 ```bash
-npx -y unscribble start draw "how a jet engine works"
-npx -y unscribble start explain "why the moon has phases"
+npx -y github:DarrenChan99/unscribble start draw "how a jet engine works"
+npx -y github:DarrenChan99/unscribble start explain "why the moon has phases"
 ```
 
 Each one prints `DONE` and the files, or the one page you need to make it.
@@ -274,13 +274,13 @@ Each one prints `DONE` and the files, or the one page you need to make it.
 Copy an example:
 
 ```bash
-npx unscribble examples jet-engine
+npx -y github:DarrenChan99/unscribble examples jet-engine
 ```
 
 Open `jet-engine.mjs` in any text editor. Change the first `'blue'` to `'green'` and save. Then:
 
 ```bash
-npx unscribble draw jet-engine.mjs --quick
+npx -y github:DarrenChan99/unscribble draw jet-engine.mjs --quick
 ```
 
 Open `jet-engine.view.png`. The fan is green now. This needs no browser and no AI.
@@ -292,14 +292,14 @@ Open `jet-engine.view.png`. The fan is green now. This needs no browser and no A
 <br>
 
 ```bash
-npx unscribble examples jet-engine              # copy an example here
-npx unscribble draw jet-engine.mjs --turn       # picture, editable file, and a page to turn it
-npx unscribble draw jet-engine.mjs --quick      # only the picture, with no browser
-npx unscribble draw jet-engine.mjs --paper      # the picture on grainy paper, like the videos, ready to post
-npx unscribble watch jet-engine.mjs             # redraws each time you save
-npx unscribble parts jet-engine.mjs             # the names you can change
-npx unscribble edit jet-engine.mjs fan color=red
-npx unscribble doctor                           # what is missing and how to fix it
+npx -y github:DarrenChan99/unscribble examples jet-engine              # copy an example here
+npx -y github:DarrenChan99/unscribble draw jet-engine.mjs --turn       # picture, editable file, and a page to turn it
+npx -y github:DarrenChan99/unscribble draw jet-engine.mjs --quick      # only the picture, with no browser
+npx -y github:DarrenChan99/unscribble draw jet-engine.mjs --paper      # the picture on grainy paper, like the videos, ready to post
+npx -y github:DarrenChan99/unscribble watch jet-engine.mjs             # redraws each time you save
+npx -y github:DarrenChan99/unscribble parts jet-engine.mjs             # the names you can change
+npx -y github:DarrenChan99/unscribble edit jet-engine.mjs fan color=red
+npx -y github:DarrenChan99/unscribble doctor                           # what is missing and how to fix it
 ```
 
 </details>

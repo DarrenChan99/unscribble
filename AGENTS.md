@@ -7,13 +7,13 @@ Unscribble draws hand-drawn 3D pictures and builds short lessons. You write one 
 In their folder, run the one that fits, with their own words:
 
 ```bash
-npx -y unscribble start draw "how a jet engine works"
-npx -y unscribble start explain "why the moon has phases"
+npx -y github:DarrenChan99/unscribble start draw "how a jet engine works"
+npx -y github:DarrenChan99/unscribble start explain "why the moon has phases"
 ```
 
 If it prints `DONE`, give them the files it lists. If not, it prints the one page you need. Follow that page.
 
-Inside this repo, use `node cli.mjs` in place of `npx -y unscribble`.
+Inside this repo, use `node cli.mjs` in place of `npx -y github:DarrenChan99/unscribble`.
 
 ## Read only what you need
 
@@ -25,11 +25,11 @@ Inside this repo, use `node cli.mjs` in place of `npx -y unscribble`.
 ## Commands
 
 ```bash
-npx -y unscribble draw my.mjs --quick         # one picture to look at, my.view.png, with no browser
-npx -y unscribble draw my.mjs --turn          # .excalidraw, .svg, .png and a page they can turn
-npx -y unscribble parts my.mjs                # the names you can change
-npx -y unscribble edit my.mjs fan color=red   # change one part. Don't rewrite the file
-npx -y unscribble doctor                      # what is missing, and how to fix it
+npx -y github:DarrenChan99/unscribble draw my.mjs --quick         # one picture to look at, my.view.png, with no browser
+npx -y github:DarrenChan99/unscribble draw my.mjs --turn          # .excalidraw, .svg, .png and a page they can turn
+npx -y github:DarrenChan99/unscribble parts my.mjs                # the names you can change
+npx -y github:DarrenChan99/unscribble edit my.mjs fan color=red   # change one part. Don't rewrite the file
+npx -y github:DarrenChan99/unscribble doctor                      # what is missing, and how to fix it
 ```
 
 - Look at the picture before you hand it over. The check finds overlaps, not wrong facts.

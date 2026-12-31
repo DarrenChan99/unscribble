@@ -406,8 +406,8 @@ const DRAW = {
     (phone, dark) => d => {
       const { C, T, say } = kit(d, dark),
         { z, by, line, lines, block, ours, theirs } = WORDS(phone);
-      T(0, 0, phone ? 'The same look:' : 'The same look: 4 words or 64', z + 10);
-      if (phone) T(0, 48, '4 words or 64', z + 10);
+      T(0, 0, phone ? 'Same look:' : 'Same look: 4 words vs 64 words', z + 10);
+      if (phone) T(0, 48, '4 words vs 64 words', z + 10);
       say(0, ours[1] - 78, '/draw a jet engine', z);
       d.poly(d.h.roundRect(...block, 17), {
         fill: dark ? '#2b2c2f' : '#ece8df',

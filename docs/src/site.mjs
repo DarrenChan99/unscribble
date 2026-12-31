@@ -1069,14 +1069,15 @@ function partAt(px, py) {
 }
 /** On the sheet: the drawing under the pointer, by its box, so that a click between two blades counts too. */
 const drawingAt = (px, py) => {
-  const [x, y] = [(px - W / 2) / cam.z + cam.x, (py - H / 2) / cam.z + cam.y],
+  const top = canvas.getBoundingClientRect().top, // at the end of the sheet the paper slides away with the page
+    [x, y] = [(px - W / 2) / cam.z + cam.x, (py - top - H / 2) / cam.z + cam.y],
     off = s => {
       const R = s.reach;
       return max(s.left + R[0] * s.k - x, x - s.left - R[2] * s.k, s.top + R[1] * s.k - y, y - s.top - R[3] * s.k);
     };
   return lookedAt
     .map(([s]) => s)
-    .filter(s => s.pin && off(s) < 0)
+    .filter(s => s.pin && off(s) < 60)
     .sort((a, b) => hypot(a.cx - x, a.cy - y) - hypot(b.cx - x, b.cy - y))[0];
 };
 const under = px =>
@@ -1344,6 +1345,7 @@ window.site = {
     const s = sections[at[id]];
     return [s.top, s.h];
   },
+  opens: (x, y) => drawingAt(x, y)?.name,
   stats: () => ({ ms, shows, kept: frames.size, workers: workers.length }),
   T: () => timeAt(y),
   hand: () => [jet.yaw, jet.pitch],

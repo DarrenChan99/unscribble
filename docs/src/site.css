@@ -165,12 +165,12 @@ h1 span {
   text-wrap: balance;
 }
 /* a pen stroke under the words that matter most. Two on the first screen, no more */
-:is(#hero, .big) u {
+:is(#hero, .big, h2) u {
   position: relative;
   text-decoration: none;
   white-space: nowrap;
 }
-:is(#hero, .big) u::after {
+:is(#hero, .big, h2) u::after {
   content: '';
   position: absolute;
   inset: auto -2% -0.16em;
@@ -182,11 +182,11 @@ h1 span {
 #hero h1 u::after {
   bottom: -0.02em;
 }
-:root[data-theme='dark'] :is(#hero, .big) u::after {
+:root[data-theme='dark'] :is(#hero, .big, h2) u::after {
   background: #ff9d5c;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) :is(#hero, .big) u::after {
+  :root:not([data-theme='light']) :is(#hero, .big, h2) u::after {
     background: #ff9d5c;
   }
 }
@@ -708,6 +708,7 @@ html:not(.live) .pins div {
   flex: none;
   width: auto;
   height: 1.15em;
+  overflow: visible;
   fill: none;
   stroke: var(--pen);
   stroke-width: 2.4;

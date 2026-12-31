@@ -36,7 +36,7 @@ export const ALT = {
   teach:
     'A lesson about the Moon, in two steps. First a question mark: the lesson asks when we will see the whole lit half of the Moon, and your guess is circled. Then the question turns into a lit bulb: the Moon has moved to the far side of Earth, and the lesson shows a full moon and says why.',
   words:
-    'The same look, from 4 words or 64. With Unscribble you type /draw a jet engine, and get one cut open, with a title and labels. GPT Astra’s image tool gets close to that look with a 64-word prompt that spells out the outlines, colors, shading, labels and spacing.',
+    'The same look: 4 words vs 64 words. With Unscribble you type /draw a jet engine, and get one cut open, with a title and labels. GPT Astra’s image tool gets close to that look with a 64-word prompt that spells out the outlines, colors, shading, labels and spacing.',
   moat: 'Features, numbered 1 to 4. Change one part and only that part changes. You can turn it, because it is a real 3D model. It teaches too: you guess, drag and try, then it explains. You can edit it by asking, by hand or in Excalidraw, and it works in Claude Code, Codex, Cursor and more.',
 };
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

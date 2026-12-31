@@ -7,7 +7,7 @@ description: Make a hand-drawn diagram that shows how something works, in the Ex
 
 **The style:** a picture beside every name. Logos, icons and small drawings next to the words, never only words in boxes. Control loops, math and physics are the exception: strictly mathematical, no icons unless the user asks.
 
-`<root>` is two folders above this file. No `engine/` there? Run `npx -y unscribble root` once and use the folder it prints.
+`<root>` is two folders above this file. No `engine/` there? Run `npx -y github:DarrenChan99/unscribble root` once and use the folder it prints.
 
 **A machine whose parts sit along one line** (a pump, a hub, a clutch, a motor, a piston engine): name the parts and the engine draws them, in one command. Not for a subject in the library, which `start` below hands over finished: ball bearing, cycloidal or harmonic drive, planetary gears, gear reduction, jet engine, turbocharger, Stirling engine, watch, espresso machine, wheel on a frame.
 
