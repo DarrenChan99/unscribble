@@ -7,7 +7,7 @@ import { fileUrls } from './setup.mjs';
 import { ready, RT, launch } from './draw.mjs';
 import { compileTex } from './build.mjs';
 import { TEX, tex } from './stage.mjs';
-import { sketch, valuesOf } from './live.mjs';
+import { sketch, valuesOf, hold, keeps } from './live.mjs';
 import { opened } from './edits.mjs';
 import { put } from './put.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)),
@@ -22,8 +22,8 @@ const font = () => {
     .toString('base64');
 };
 const esc = s => s.replace(/[&<]/g, c => (c === '&' ? '&amp;' : '&lt;'));
-/** What the page needs besides code: every equation it could show, and the line each name comes from. */
-export async function facts(file, set) {
+/** What the page needs besides code: every equation it could show, and the line each name comes from. page: also whether its solids can be kept, which saves the reader's computer three drawings. */
+export async function facts(file, set, page) {
   await ready();
   TEX.compile = compileTex;
   const url = pathToFileURL(fs.realpathSync(file)).href,
@@ -45,6 +45,7 @@ export async function facts(file, set) {
   return {
     math: TEX.table,
     where: { file: path.basename(file), at },
+    same: page && keeps(fn, 'light', v, { yaw: 0, pitch: 0, zoom: 1 }, hold(fn, vars, 'light')),
     title: d.meta.title || d.meta.message || path.basename(file),
   };
 }
@@ -62,14 +63,15 @@ export async function bundle(code) {
   });
   return js.outputFiles[0].text;
 }
-export const data = f => `window.MATH=${safe(JSON.stringify(f.math))};window.WHERE=${safe(JSON.stringify(f.where))}`;
+export const data = f =>
+  `window.MATH=${safe(JSON.stringify(f.math))};window.WHERE=${safe(JSON.stringify(f.where))}${f.same === undefined ? '' : `;window.SAME=${f.same}`}`;
 /** One file that works offline: nothing in it may load anything. */
 export const shell = (title, scripts, { csp = '', more = '' } = {}) =>
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'${csp}; style-src 'unsafe-inline'; font-src data:"><title>${esc(title)}</title><style>@font-face{font-family:Excalifont;font-display:block;src:url(data:font/woff2;base64,${font()})}${fs.readFileSync(path.join(here, 'view.css'), 'utf8')}</style></head><body><svg role="img" tabindex="0" xmlns="http://www.w3.org/2000/svg"></svg><div id="play"></div><div id="hint">Drag to turn. Click a part for its name.</div><div id="words"></div><div id="pick" role="status" hidden><b></b><span></span><button>Copy for your AI</button></div><button id="theme" aria-label="Light or dark"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>${more}${scripts.map(s => `<script>${s}</script>`).join('')}</body></html>`;
 /** set: slider values to open with. kept: a list that gets the name of any file that was moved out of the way. */
 export async function turnPage(file, out, theme, { set, kept = [] } = {}) {
   const [f, js] = await Promise.all([
-    facts(file, set),
+    facts(file, set, true),
     ready().then(() =>
       bundle(
         `import * as M from ${JSON.stringify(path.resolve(file))}; import { start } from './view.mjs'; start(M, ${JSON.stringify(theme || '')}, ${JSON.stringify({ set })});`,

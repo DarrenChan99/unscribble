@@ -24,7 +24,8 @@ export function start(mod, theme0, { watching, set } = {}) {
     deep,
     full = 0,
     pinch = 0,
-    draw = artist(fn, vars),
+    same = window.SAME, // worked out when the page was made: it takes three drawings
+    draw = artist(fn, vars, same),
     fresh = null;
   const fingers = new Map();
   let shown,
@@ -137,7 +138,7 @@ export function start(mod, theme0, { watching, set } = {}) {
     piled = null;
     root.classList.toggle('phone', small());
     if (small()) {
-      draw = artist(fn, vars);
+      draw = artist(fn, vars, same);
       box = null;
       paint(false);
       phone = box[2] / Math.min(innerWidth, innerHeight * 1.3);
@@ -146,7 +147,7 @@ export function start(mod, theme0, { watching, set } = {}) {
       $('#words').textContent = said = '';
     }
     if (phone || was) {
-      draw = artist(fn, vars);
+      draw = artist(fn, vars, same);
       box = null;
       full = 0;
     }
@@ -325,6 +326,7 @@ export function start(mod, theme0, { watching, set } = {}) {
     mod = M;
     ({ fn, vars } = next);
     draw = go;
+    same = null;
     v = keep;
     box = null;
     full = 0;
@@ -377,16 +379,18 @@ export function start(mod, theme0, { watching, set } = {}) {
       svg.style.cursor = 'default';
       svg.style.touchAction = 'auto'; /* nothing to turn, so two fingers zoom the page */
     } else {
-      paint(false);
-      if (!touched && full < 90)
-        (function sway(now, from = (sway.from ??= now)) {
-          if (touched) return;
-          const s = Math.max(0, now - from) / 3200,
-            on = s < 1 && full < 60;
-          yaw = on ? 14 * Math.sin(s * 2 * Math.PI) : 0;
-          paint(false);
-          if (on) requestAnimationFrame(sway);
-        })(performance.now());
+      setTimeout(() => {
+        paint(false);
+        if (!touched && full < 90)
+          (function sway(now, from = (sway.from ??= now)) {
+            if (touched) return;
+            const s = Math.max(0, now - from) / 3200,
+              on = s < 1 && full < 60;
+            yaw = on ? 14 * Math.sin(s * 2 * Math.PI) : 0;
+            paint(false);
+            if (on) requestAnimationFrame(sway);
+          })(performance.now());
+      });
     }
   });
   {
