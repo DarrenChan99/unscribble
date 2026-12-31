@@ -60,7 +60,7 @@ Measured numbers live in two files. [`engine.json`](engine.json) is written by `
 
 ```bash
 node assets/src/readme.mjs light swap   # the README pictures with numbers in them
-node assets/src/rust.mjs
+node assets/src/rust.mjs                # the engine in three steps
 node assets/src/words.mjs               # the words that describe them, in README.md
 node docs/src/build.mjs                 # the site
 ```
