@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Builds the site into docs/: node docs/src/build.mjs   Add --stills to redraw the pictures shown without scripts. Add --demos to rebuild the pages of single drawings.
+import { icon } from './icons.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -167,6 +168,7 @@ let html = fs
   .replace('<!--haiku-->', tag('haiku', 'Claude Haiku 5.5', 261))
   .replace(/<!--fig:([\w-]+)-->/g, (_, n) => fig(n))
   .replace(/\{\{(kb|surfaces|strokes)\}\}/g, (_, k) => NUM[k])
+  .replace(/<!--icon:(\w+)-->/g, (_, n) => icon(n))
   .replace('<!--gallery-->', () => gallery)
   .replace('<!--agents-->', () => agents)
   .replace('<!--pins-->', () => pins)
@@ -228,6 +230,14 @@ if (process.argv.includes('--demos')) {
   });
   fs.rmSync(tmp, { recursive: true });
   console.log(`${names.length + MORE.length} drawings and ${lessons.length} lessons in demos/`);
+}
+// every page here is one click from the main page. The engine's own pages don't get this: they belong to whoever made them
+const home = `<!--home-->${fs.readFileSync(path.join(here, 'home.html'), 'utf8')}<!--/home-->`;
+for (const f of fs.readdirSync(path.join(docs, 'demos')).filter(f => f.endsWith('.html'))) {
+  const file = path.join(docs, 'demos', f),
+    page = fs.readFileSync(file, 'utf8').replace(/<!--home-->[^]*?<!--\/home-->/, ''),
+    end = page.lastIndexOf('</body>');
+  fs.writeFileSync(file, page.slice(0, end) + home + page.slice(end));
 }
 if (process.argv.includes('--stills')) {
   // drawn by the page itself, so they match it

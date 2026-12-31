@@ -1110,13 +1110,19 @@ export class Scene3 {
         l.y += l.dy;
         const o = { align: s === 'left' ? 'right' : 'left', overArt: true, of: l.of ?? undefined },
           tx = (s === 'left' ? x - 8 : x + 8) + l.dx,
-          dim = q => (l.gone ? mix(d.c.bg, d.c.mute, 0.5) : q),
           col = d.col(l.color, 0) || d.c.ink;
-        d.text(tx, l.y, l.text, { size: l.size, color: dim(col), ...o });
-        if (l.note) d.text(tx, l.y + l.h1, l.note, { size: 18, color: dim(d.c.mute), ...o });
-        if (l.gone) continue;
-        d.line([[x + l.dx, l.y + l.h1 / 2], l.a], { strokeWidth: 1, strokeColor: col, roughness: 0, leader: true });
-        d.circle(...l.a, 3.5, { fill: col, stroke: null });
+        d.text(tx, l.y, l.text, { size: l.size, color: col, ...o });
+        if (l.note) d.text(tx, l.y + l.h1, l.note, { size: 18, color: d.c.mute, ...o });
+        // dashed, with an open end: the part is behind something from here
+        const back = l.gone ? { strokeStyle: 'dashed' } : {};
+        d.line([[x + l.dx, l.y + l.h1 / 2], l.a], {
+          strokeWidth: 1,
+          strokeColor: col,
+          roughness: 0,
+          leader: true,
+          ...back,
+        });
+        d.circle(...l.a, 3.5, l.gone ? { fill: d.c.bg, stroke: col, width: 1.5 } : { fill: col, stroke: null });
       }
       d.mark = null;
     }

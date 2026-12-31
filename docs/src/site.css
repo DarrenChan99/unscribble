@@ -135,6 +135,12 @@ header nav {
   gap: clamp(16px, 2.4vw, 34px);
   font-size: 18px;
 }
+header nav a,
+footer nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
 header nav a:hover {
   text-decoration: underline;
   text-decoration-color: var(--pen);
@@ -521,14 +527,14 @@ html:not(.live) .pins div {
 /* the back of the sheet: heads in the margin, reading text beside them */
 .notes {
   position: relative;
-  padding: 120px 0 40px;
+  padding: 48px 0 24px;
 }
 .notes section {
   display: grid;
   grid-template-columns: var(--col) minmax(0, 1fr);
   gap: 14px 5vw;
-  padding-top: 40px;
-  padding-bottom: 72px;
+  padding-top: 24px;
+  padding-bottom: 44px;
 }
 .notes p {
   max-width: 33em;
@@ -613,25 +619,21 @@ html:not(.live) .pins div {
 .teach {
   position: relative;
   color: var(--ink);
-  background:
-    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 40px 40px var(--paper);
-  padding: 130px 0 90px;
+  padding: 60px 0 28px;
 }
 .teach > section {
   display: grid;
   grid-template-columns: var(--col) minmax(0, 1fr);
   gap: 14px 6vw;
   align-items: start;
-  max-width: 1500px;
-  margin: 0 auto 130px;
+  margin: 0 0 68px;
 }
 .teach > section:last-child {
   margin-bottom: 0;
 }
 .teach .big {
   display: block;
-  margin-bottom: 110px;
+  margin-bottom: 60px;
 }
 .teach .big h2 {
   font-size: clamp(44px, 7.6vw, 128px);
@@ -705,6 +707,53 @@ html:not(.live) .pins div {
   grid-template-columns: repeat(4, 1fr);
   gap: 26px 34px;
 }
+.icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon.solid {
+  fill: currentColor;
+  stroke: none;
+}
+h2 .icon {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.3em;
+  vertical-align: -0.13em;
+}
+.four .icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 0 10px -4px;
+  stroke-width: 2;
+}
+.star {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  padding: 9px 17px 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 13px 11px 14px 10px / 11px 14px 10px 13px;
+  font-size: 18px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.star:hover {
+  border-color: var(--pen);
+  color: var(--pen);
+}
+.star .icon {
+  fill: #ffd43b;
+  stroke: #e8a600;
+}
 .four h3 {
   font: 27px/1.15 var(--hand);
   margin: 0 0 8px;
@@ -725,8 +774,23 @@ footer {
 footer p {
   max-width: 46em;
 }
-footer p + p {
-  margin-top: 10px;
+footer .like {
+  font-size: 21px;
+  color: var(--ink);
+}
+footer .star {
+  margin-top: 14px;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 24px 0 18px;
+  font-size: 19px;
+}
+footer nav a {
+  padding: 8px 0;
+  color: var(--ink);
 }
 section[id] {
   scroll-margin-top: 64px;
@@ -799,13 +863,13 @@ section[id] {
 }
 @media (max-width: 819px) {
   .teach {
-    padding: 84px 0 60px;
+    padding: 48px 0 24px;
   }
   .teach > section {
-    margin-bottom: 84px;
+    margin-bottom: 52px;
   }
   .teach .big {
-    margin-bottom: 64px;
+    margin-bottom: 44px;
   }
   .teach p {
     font-size: 19px;
@@ -835,9 +899,6 @@ section[id] {
   }
 }
 @media (max-width: 480px) {
-  header nav a:nth-child(n + 2):nth-child(-n + 4) {
-    display: none;
-  }
   .cmd {
     flex-direction: column;
     align-items: stretch;
@@ -957,7 +1018,7 @@ p code {
   border-radius: 17px 14px 19px 13px / 14px 18px 13px 17px;
 }
 .front section {
-  padding-bottom: 96px;
+  padding-bottom: 52px;
 }
 .front {
   padding-bottom: 0;
@@ -1064,4 +1125,19 @@ picture:has(> .tag) {
 }
 .notes .wide img {
   max-width: none;
+}
+@media (max-width: 480px) {
+  header nav {
+    gap: 14px;
+    font-size: 17px;
+  }
+  header nav a span,
+  header nav a:not([aria-label]) .icon {
+    display: none;
+  }
+}
+@media (max-width: 430px) {
+  .name picture + picture {
+    display: none;
+  }
 }

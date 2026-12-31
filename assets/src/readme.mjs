@@ -439,12 +439,14 @@ const DRAW = {
     const { C, T, head } = kit(d, dark),
       z = phone ? 27 : 23,
       W = phone ? 540 : 560;
-    const at = i => (phone ? [0, i * 400] : [(i % 2) * 640, i > 1 ? 390 : 0]),
+    const at = i => (phone ? [0, 74 + i * 370] : [(i % 2) * 640, i > 1 ? 440 : 74]),
       top = (i, h, n) => {
         const [x, y] = at(i);
-        head(x, y + (phone ? 262 : 242), h, n, z + 4);
+        T(x, y + (phone ? 262 : 242), String(i + 1), z + 4, { color: C.pen });
+        head(x + 34, y + (phone ? 262 : 242), h, n, z + 4);
         return [x, y];
       };
+    T(0, 0, 'Features', z + 15);
     let [x, y] = top(0, 'Change one part', 'Only that part changes.');
     for (const i of [0, 1])
       d.scene3({ yaw: 26, pitch: 34, fit: [x + i * W * 0.56, y + 20, W * 0.44, 190] }, s => {

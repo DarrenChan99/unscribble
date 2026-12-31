@@ -481,13 +481,14 @@ for (const axis of ['x', 'y', 'z']) {
         s.label([20, 0, 20], 'Cube', { part });
       });
     },
-    dots = part => {
+    dashed = part => {
       const f = fn(part),
         h = hold(f, {}, 'light'),
-        at = yaw => sketch(f, 'light', {}, { ...h, yaw }).els.filter(q => q.type === 'ellipse').length;
+        at = yaw =>
+          sketch(f, 'light', {}, { ...h, yaw }).els.filter(q => q.leader && q.strokeStyle === 'dashed').length;
       return [at(0), at(180)].join();
     };
-  ok('a point label falls back to its part', dots('cube') === '1,1' && dots() === '1,0');
+  ok('a point label falls back to its part', dashed('cube') === '0,0' && dashed() === '0,1');
 }
 {
   // a bad number says which solid, instead of leaving the page blank
@@ -540,8 +541,19 @@ for (const axis of ['x', 'y', 'z']) {
       });
     },
     h2 = hold(f2, {}, 'light'),
-    lines = yaw => sketch(f2, 'light', {}, { ...h2, yaw }).els.filter(q => q.type === 'ellipse').length;
-  ok('a label lets go of a part that is out of sight', lines(0) === 3 && lines(180) === 1 && lines(360) === 3);
+    look = yaw => {
+      const E = sketch(f2, 'light', {}, { ...h2, yaw }).els;
+      return [
+        E.filter(q => q.leader && q.strokeStyle === 'dashed').length,
+        E.filter(q => q.type === 'text')
+          .map(q => q.strokeColor)
+          .sort()
+          .join(),
+      ];
+    },
+    [front, back, again] = [0, 180, 360].map(look);
+  ok('a part out of sight gets a dashed line', front[0] === 0 && back[0] === 2 && again[0] === 0);
+  ok('its name keeps its color', back[1] === front[1]);
 }
 await (await import('./edit.mjs')).default(ok, tmp);
 (await import('./slips.mjs')).default(ok);

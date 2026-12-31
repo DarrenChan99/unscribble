@@ -408,7 +408,7 @@ export function start(mod, theme0, { watching, set } = {}) {
           w = Math.hypot(p[0] - q[0], p[1] - q[1]);
         if (pinch) turn(0, 0, w / pinch);
         pinch = w;
-      } else turn((a[0] - e.clientX) * k, (e.clientY - a[1]) * k * 0.6);
+      } else turn((e.clientX - a[0]) * k, (e.clientY - a[1]) * k * 0.6);
     };
     svg.onpointerup = svg.onpointercancel = e => {
       fingers.delete(e.pointerId);
@@ -433,8 +433,8 @@ export function start(mod, theme0, { watching, set } = {}) {
     };
     svg.onkeydown = e => {
       const m = {
-        ArrowLeft: [8, 0],
-        ArrowRight: [-8, 0],
+        ArrowLeft: [-8, 0],
+        ArrowRight: [8, 0],
         ArrowUp: [0, -6],
         ArrowDown: [0, 6],
         '+': [0, 0, 1.15],

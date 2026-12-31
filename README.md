@@ -13,6 +13,8 @@ npx skills add DarrenChan99/unscribble
 
 [Try it in your browser](https://darrenchan99.github.io/unscribble/) · [Gallery](#gallery) · [Install](#install) · [For AI agents](AGENTS.md)
 
+⭐ **Like it? [Star it on GitHub](https://github.com/DarrenChan99/unscribble).** It helps other people find it.
+
 <p align="center">
   <picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/agents-phone-dark.png">
@@ -185,7 +187,7 @@ A few words are enough, because the style is built in.
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/moat-phone-dark.webp">
     <source media="(max-width: 600px)" srcset="assets/moat-phone-light.webp">
     <source media="(prefers-color-scheme: dark)" srcset="assets/moat-dark.webp">
-    <img src="assets/moat-light.webp" alt="Four improvements. Change one part and only that part changes. You can turn it, because it is a real 3D model. It teaches too: you guess, drag and try, then it explains. You can edit it by asking, by hand or in Excalidraw, and it works in Claude Code, Codex, Cursor and more." width="100%">
+    <img src="assets/moat-light.webp" alt="Features, numbered 1 to 4. Change one part and only that part changes. You can turn it, because it is a real 3D model. It teaches too: you guess, drag and try, then it explains. You can edit it by asking, by hand or in Excalidraw, and it works in Claude Code, Codex, Cursor and more." width="100%">
   </picture>
 </p>
 

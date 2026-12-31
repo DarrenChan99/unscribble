@@ -102,8 +102,8 @@ try {
           );
           await p.mouse.move(900, 400);
           await p.mouse.down();
-          for (let i = 1; i < 8; i++) await p.mouse.move(900 - i * 22, 400 + i * 3);
-          await Promise.all([p.mouse.move(724, 424), p.mouse.up()]);
+          for (let i = 1; i < 8; i++) await p.mouse.move(900 + i * 22, 400 + i * 3);
+          await Promise.all([p.mouse.move(1076, 424), p.mouse.up()]);
           thrown = await p.evaluate(() => site.hand()[0]);
           await p.waitForTimeout(700);
           after = await p.evaluate(() => site.hand()[0]);
@@ -254,6 +254,14 @@ try {
           await p.goto(URLS.web + 'demos/' + f);
           await p.waitForTimeout(150);
           ok(await p.evaluate(() => document.querySelector('svg')?.childElementCount > 0), `demos/${f} is blank`);
+          ok(
+            await p.evaluate(() => {
+              const a = document.querySelector('#home'),
+                r = a?.getBoundingClientRect();
+              return r && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('#home') === a;
+            }),
+            `demos/${f} has no way back to the main page`,
+          );
         }
       },
     ],

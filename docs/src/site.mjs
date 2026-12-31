@@ -1043,7 +1043,7 @@ canvas.onpointerdown = e => {
 canvas.onpointermove = e => {
   if (!hand || e.pointerId !== hand.id) return;
   const k = 260 / min(W, 900),
-    dx = hand.x - e.clientX,
+    dx = e.clientX - hand.x,
     dy = e.clientY - hand.y;
   hand.x = e.clientX;
   hand.y = e.clientY;
@@ -1074,7 +1074,7 @@ canvas.onpointerup = canvas.onpointercancel = e => {
   wake();
 };
 canvas.onkeydown = e => {
-  const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key];
+  const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
   if (!d || e.metaKey || e.ctrlKey || e.altKey) return;
   e.preventDefault();
   const s = under(W * 0.6);

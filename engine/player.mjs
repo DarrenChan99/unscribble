@@ -471,7 +471,7 @@ export async function start(lesson) {
         'footer',
         {},
         $('div', { id: 'scrub' }, fill, range, tip),
-        $('div', { id: 'bar' }, playB, backB, nextB, clock, name, speedB, askB, themeB, fullB),
+        $('div', { id: 'bar' }, backB, playB, nextB, clock, name, speedB, askB, themeB, fullB),
       ),
     ),
   );

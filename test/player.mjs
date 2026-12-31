@@ -178,6 +178,51 @@ async function hands(f) {
     });
     check('Go on stays in one place', at.length === 1);
   }
+  {
+    // back, play, forward: in that order for the eye and for Tab, evenly spaced, and still while the icon changes
+    const seen = [];
+    for (const [w, h] of [
+      [1100, 760],
+      [390, 844],
+    ]) {
+      await pg.setViewportSize({ width: w, height: h });
+      seen.push(
+        ...(await pg.evaluate(async () => {
+          const p = lesson.player,
+            out = [],
+            look = () => {
+              lesson.render();
+              const L = [...document.querySelectorAll('#bar button')].slice(0, 3),
+                [a, b, c] = L.map(e => e.getBoundingClientRect()),
+                mid = r => r.top + r.height / 2;
+              out.push({
+                face: L[1].dataset.face,
+                at: b.left,
+                ok:
+                  L.map(e => e.id).join() === 'back,play,next' &&
+                  b.left > a.right &&
+                  Math.abs(b.left - a.right - (c.left - b.right)) < 0.5 &&
+                  Math.max(Math.abs(mid(a) - mid(b)), Math.abs(mid(c) - mid(b))) < 0.5,
+              });
+            };
+          p.pause();
+          p.seek(0);
+          look();
+          p.play();
+          look();
+          p.pause();
+          p.seek(p.dur);
+          look();
+          return out;
+        })),
+      );
+    }
+    check(
+      'Play sits between back and forward',
+      seen.every((s, i) => s.ok && s.at === seen[i - (i % 3)].at) &&
+        seen.map(s => s.face).join() === 'play,pause,again,play,pause,again',
+    );
+  }
   if (errs.length || Object.keys(miss).length) bad++;
   console.log(
     `${errs.length || Object.keys(miss).length ? 'FAIL' : 'ok'} ${path.basename(f)}: ${Object.entries(tried)

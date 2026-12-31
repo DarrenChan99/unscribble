@@ -44,8 +44,9 @@
         <img src="wordmark-light.svg" width="118" height="26" alt="Unscribble" /></picture
     ></a>
     <nav aria-label="Main">
-      <a href="#heart">Draw</a><a href="#teach">Teach</a><a href="https://github.com/DarrenChan99/unscribble">GitHub</a
-      ><a class="go" href="#install">Install</a>
+      <a href="#heart"><!--icon:pencil-->Draw</a><a href="#teach"><!--icon:bulb-->Teach</a
+      ><a href="https://github.com/DarrenChan99/unscribble" aria-label="GitHub"><!--icon:github--><span>GitHub</span></a
+      ><a class="go" href="#install"><!--icon:install-->Install</a>
     </nav>
   </header>
 
@@ -85,6 +86,7 @@
           <a class="send" href="mailto:?subject=Try%20Unscribble%20on%20my%20computer&amp;body={{SITE_ENCODED}}"
             >Send this to my computer</a
           >
+          <a class="star" href="https://github.com/DarrenChan99/unscribble"><!--icon:star-->Star it on GitHub</a>
           <p class="fast">
             The drawing engine is small, runs on your own computer, and is written in
             <!--rust-->
@@ -266,7 +268,7 @@
     <div class="notes front">
       <section id="fast">
         <div>
-          <h2>Runs on your own computer, with any AI provider</h2>
+          <h2><!--icon:laptop-->Runs on your own computer, with any AI provider</h2>
           <p>The drawing engine is small enough to run in this page too.</p>
           <p class="small">
             Engine time only. Your AI’s writing time is extra, and depends on the AI. Editable files and lessons use a
@@ -296,7 +298,7 @@
 
       <section id="engine">
         <div>
-          <h2>How the engine works behind the scenes</h2>
+          <h2><!--icon:gear-->How the engine works behind the scenes</h2>
           <p class="small">
             The 3D work is done in Rust. JavaScript does the layout, the words and the files.
             <a href="https://github.com/DarrenChan99/unscribble/tree/main/core/src">Read the code</a>.
@@ -306,18 +308,22 @@
           <!--fig:rust-->
           <ol class="four">
             <li>
+              <!--icon:solid-->
               <h3>Build solids</h3>
               <p>Your agent names the parts and their sizes. The engine makes them solid.</p>
             </li>
             <li>
+              <!--icon:hides-->
               <h3>Decide what hides what</h3>
               <p>A depth buffer keeps the nearest surface at every pixel.</p>
             </li>
             <li>
+              <!--icon:trace-->
               <h3>Trace the borders</h3>
               <p>It keeps the lines a person would ink: outlines, folds, and where parts meet.</p>
             </li>
             <li>
+              <!--icon:join-->
               <h3>Join the strokes</h3>
               <p>Broken pieces become long, smooth lines, like a hand would make.</p>
             </li>
@@ -327,7 +333,7 @@
 
       <section id="heart">
         <div>
-          <h2>Generates 3D objects</h2>
+          <h2><!--icon:solid-->Generates 3D objects</h2>
           <p>Every object has a front, a back and sides. You can turn it and zoom in.</p>
           <p class="keys small">Drag it, or click it and use the arrow keys. Press + or - to zoom.</p>
           <p class="small"><a href="demos/heart.html">Open it with its labels</a></p>
@@ -348,7 +354,7 @@
 
       <section id="diagrams" class="full">
         <div>
-          <h2>Works great for diagrams</h2>
+          <h2><!--icon:boxes-->Works great for diagrams</h2>
           <p>Ask how your app works, and your agent draws the stack from your code, logos included.</p>
           <p class="asks">
             <span class="ask"><b class="c">/draw</b> the full stack of this app</span>
@@ -360,7 +366,7 @@
 
       <section id="yours">
         <div>
-          <h2>Built for lightning fast edits</h2>
+          <h2><!--icon:bolt-->Built for lightning fast edits</h2>
           <p>Say what to change. Only that part changes.</p>
           <p class="small">
             Same AI, same request, timed from asking to the finished picture. Without Unscribble, it used its own image
@@ -371,7 +377,7 @@
         </div>
         <div><!--fig:swap--></div>
         <div class="wide">
-          <h2>Every drawing is editable</h2>
+          <h2><!--icon:pencil-->Every drawing is editable</h2>
           <p>
             Ask for a change, or open it in Excalidraw and move things yourself. Export it as a PNG, an SVG or an
             editable file.
@@ -386,14 +392,14 @@
 
     <div class="teach" id="teach">
       <section class="big">
-        <h2>Learn anything by guessing&nbsp;first</h2>
+        <h2><!--icon:bulb-->Learn anything by guessing&nbsp;first</h2>
         <p class="lead">Uses the Socratic method to teach you new concepts with stunning visuals.</p>
         <!--fig:teach-->
       </section>
 
       <section class="lesson">
         <div class="same">
-          <h2>Try a real lesson</h2>
+          <h2><!--icon:play-->Try a real lesson</h2>
           <p class="ask">gradient descent</p>
         </div>
         <div class="window">
@@ -413,18 +419,22 @@
         </div>
         <ol class="four">
           <li>
+            <!--icon:asks-->
             <h3>It asks first</h3>
             <p>You guess before it tells you. Being a little wrong is what makes you want the answer.</p>
           </li>
           <li>
+            <!--icon:eye-->
             <h3>It shows you</h3>
             <p>The picture moves, in 3D. You see why the rule is true before you see the formula.</p>
           </li>
           <li>
+            <!--icon:sliders-->
             <h3>You take over</h3>
             <p>Turn it, zoom in, drag the sliders. Break it and see what happens.</p>
           </li>
           <li>
+            <!--icon:check-->
             <h3>It quizzes you</h3>
             <p>One new case at the end. A wrong answer gets a reason, not a red cross.</p>
           </li>
@@ -432,7 +442,7 @@
       </section>
 
       <section id="lessons">
-        <h2>More lessons</h2>
+        <h2><!--icon:book-->More lessons</h2>
         <div>
           <ul class="lessons">
             <li><a href="demos/explain-gradient-descent.html">How does a machine learn from its mistakes?</a></li>
@@ -453,7 +463,7 @@
     <div class="notes">
       <section id="different" class="full">
         <div>
-          <h2>Improvements over an image model</h2>
+          <h2><!--icon:better-->Improvements over an image model</h2>
           <p>A few words are enough, because the style is built in.</p>
           <p class="small">
             One test. It took four tries to get this close, and their picture is good too.
@@ -465,17 +475,8 @@
         <div class="wide"><!--fig:moat--></div>
       </section>
 
-      <section>
-        <h2>More drawings to turn</h2>
-        <div>
-          <ul class="lessons">
-            <!--more-->
-          </ul>
-        </div>
-      </section>
-
       <section id="reels">
-        <h2>Create short videos</h2>
+        <h2><!--icon:play-->Create short videos</h2>
         <div>
           <p>Ask <b class="c">/explain</b> for a 30-second video, and you get one with a cover and a caption.</p>
           <div class="reels">
@@ -497,7 +498,7 @@
       </section>
 
       <section>
-        <h2>Works with these agents</h2>
+        <h2><!--icon:plug-->Works with these agents</h2>
         <div>
           <ul class="agents">
             <!--agents-->
@@ -507,7 +508,7 @@
       </section>
 
       <section id="install">
-        <h2>Install</h2>
+        <h2><!--icon:install-->Install</h2>
         <div>
           <h3><i>1</i> Install it once</h3>
           <div class="cmd">
@@ -535,13 +536,28 @@
           </div>
         </div>
       </section>
+
+      <section id="more">
+        <h2><!--icon:sheet-->More drawings to check out</h2>
+        <div>
+          <ul class="lessons">
+            <!--more-->
+          </ul>
+        </div>
+      </section>
     </div>
   </main>
 
   <footer>
-    <p>
-      Like it? <a href="https://github.com/DarrenChan99/unscribble">A star on GitHub</a> helps other people find it.
-    </p>
+    <p class="like">Like it? A star on GitHub helps other people find it.</p>
+    <a class="star" href="https://github.com/DarrenChan99/unscribble"><!--icon:star-->Star it on GitHub</a>
+    <nav aria-label="Footer">
+      <a href="#heart"><!--icon:pencil-->Draw</a>
+      <a href="#teach"><!--icon:bulb-->Teach</a>
+      <a href="#sheet"><!--icon:sheet-->Gallery</a>
+      <a href="#install"><!--icon:install-->Install</a>
+      <a href="https://github.com/DarrenChan99/unscribble"><!--icon:github-->GitHub</a>
+    </nav>
     <p>
       Free and open source, MIT. <a href="https://github.com/DarrenChan99/unscribble">Code on GitHub</a>. Uses
       Excalidraw to render and export. The Rust logo is by the
