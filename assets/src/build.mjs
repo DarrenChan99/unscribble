@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // From the repo root: node assets/src/build.mjs
-// Uses the drawing runtime and HarfBuzz's hb-view with FreeType and SVG support.
+// Uses the drawing runtime and HarfBuzz's hb-view with FreeType and SVG support, and cwebp.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -55,7 +55,8 @@ try {
         if (label.getComputedTextLength() > 520) throw Error('Pitch runs into the engine');
       }
     });
-    await page.screenshot({ path: file(name + '.png') });
+    const png = name.startsWith('brand/') ? file(name + '.png') : path.join(tmp, 'x.png'); await page.screenshot({ path: png });
+    if (!name.startsWith('brand/')) execFileSync('cwebp', ['-quiet', '-q', '88', png, '-o', file(name + '.webp')]);
   }
 
   /** The mark by itself, on nothing: its size and its SVG. */
