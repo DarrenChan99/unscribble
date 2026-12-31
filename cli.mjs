@@ -134,7 +134,7 @@ const ALSO = {
   'explain/four-stroke-engine': 'car engine,petrol engine,gas engine,combustion engine,internal combustion engine',
   'explain/moon': 'moon phases',
   'explain/neuron': 'artificial neuron',
-  'explain/pin-tumbler-lock': 'pin lock,door lock,lock',
+  'explain/pin-tumbler-lock': 'pin lock,door lock,lock,key opens lock,key lock,key unlocks door,key opens door',
 };
 const FILLER = new Set(
   'a an the how does do did is are was of in to for with me my i you it its and why what which has have dont get understand help teach learn visualize work working draw drawing sketch show explain diagram picture image illustration illustrate make create please can could simple hand drawn handdrawn excalidraw style 3d inside look like'.split(
@@ -192,7 +192,13 @@ async function start([kind, ...more]) {
       }
       const s = fs.readFileSync(hit.file, 'utf8'),
         idea = s.match(/(?:message|keep): (['"`])(.+?)\1/)?.[2],
-        slide = lesson && s.match(/play: \{[^}]*?label: '(.+?)'/)?.[1],
+        slide =
+          lesson &&
+          [(await import(pathToFileURL(hit.file).href)).default.play]
+            .flat()
+            .map(p => p?.label)
+            .filter(Boolean)
+            .join(', '),
         dir = path.resolve(lesson ? hit.name : 'out'),
         files = fs
           .readdirSync(dir)

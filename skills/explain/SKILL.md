@@ -5,17 +5,17 @@ description: 'Teach any idea with a short interactive lesson made of hand-drawn 
 
 # Explain
 
-`<root>` is two folders above this file. No `engine/` there? Run `npx -y unscribble root` once and use the folder it prints.
+Run the commands below just as they are, from the user's folder. Don't look for the engine first: `npx` gets it. Where a page says `<root>`, it means the folder that `npx -y unscribble root` prints.
 
 Don't ask the person anything first. In their folder (not the skill's), run this with what they asked:
 
 ```
-node <root>/cli.mjs start explain "why the moon has phases"
+npx -y unscribble start explain "why the moon has phases"
 ```
 
 It says `DONE` and lists the page: give them that with the idea and what to drag, and stop. Otherwise it prints the one page you need to make it.
 
-To change a page made this way, edit its `.mjs` and run `node <root>/engine/build.mjs my-idea.mjs --look`. The page already has the score, replay, chapters, speed, keys, touch, light and dark.
+To change a page made this way, edit its `.mjs` and run `npx -y unscribble explain my-idea.mjs --look`. The page already has the score, replay, chapters, speed, keys, touch, light and dark.
 
 For a short vertical video (a Reel, Short or TikTok), read [references/reel.md](references/reel.md) instead of running `start`.
 
