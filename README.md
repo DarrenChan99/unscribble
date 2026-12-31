@@ -65,7 +65,7 @@ The drawing engine is small, with no image model behind it.
 
 ## Made with <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tag-haiku-dark.svg"><img src="assets/tag-haiku-light.svg" alt="Claude Haiku 5.5" height="35" align="absmiddle"></picture>
 
-Even the smallest models create stunning visuals. This one took one request.
+Even the smallest models create stunning visuals. This took one prompt.
 
 <p align="center">
   <picture>
