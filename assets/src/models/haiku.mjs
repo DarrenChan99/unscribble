@@ -28,5 +28,4 @@ export default (d, v) => {
     });
     s.label('base', 'Catch cup', { note: 'grounds drop here', color: 'gray' });
   });
-
 };

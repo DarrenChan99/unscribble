@@ -18,9 +18,10 @@ A wrong fact in a drawing matters more than a bug. Open an issue with the "Wrong
 ## Change the engine
 
 ```bash
+npm run format   # Prettier and rustfmt
 npm test
 ```
 
-This also installs the package into an empty folder and draws, the way a new user would. For lessons, run `node engine/test-player.mjs docs/demos/explain-*.html`, which presses every button with a real mouse. The 3D core is Rust, and you only need it to change `core/`: `rustup target add wasm32-unknown-unknown`, then `sh core/build.sh`.
+The tests also install the package into an empty folder and draw, the way a new user would. For lessons, run `node test/player.mjs docs/demos/explain-*.html`, which presses every button with a real mouse. The 3D core is Rust, and you only need it to change `core/`: `rustup target add wasm32-unknown-unknown`, then `sh core/build.sh`.
 
 If a drawing needs a workaround, that's a bug in the engine. Please report it.

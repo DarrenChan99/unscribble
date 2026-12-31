@@ -10,12 +10,21 @@ export default d => {
   d.card('run', 548, 370, 180, 80, 'Run', 'the tests', { icon: 'gear' });
   d.diamond('pass', 558, 155, 160, 110, 'Pass?', { fill: 'transparent' });
   d.arrow('you', 'read', { sides: ['right', 'left'], color: 'blue' });
-  d.arrow('read', 'edit', { sides: ['bottom', 'top'] }); d.arrow('edit', 'run', { sides: ['right', 'left'] }); d.arrow('run', 'pass', { sides: ['top', 'bottom'] });
-  d.arrow('pass', 'read', { sides: ['left', 'right'], color: 'red' }); d.text(529, 172, 'no', { size: 20, color: 'red', align: 'center' });
+  d.arrow('read', 'edit', { sides: ['bottom', 'top'] });
+  d.arrow('edit', 'run', { sides: ['right', 'left'] });
+  d.arrow('run', 'pass', { sides: ['top', 'bottom'] });
+  d.arrow('pass', 'read', { sides: ['left', 'right'], color: 'red' });
+  d.text(529, 172, 'no', { size: 20, color: 'red', align: 'center' });
   d.card('pr', 820, 170, 250, 80, 'GitHub', 'shows the changes', { logo: 'github' });
   d.card('ok', 820, 280, 250, 80, 'You again', 'read, then say yes', { icon: 'check', fill: 'blue' });
   d.card('live', 820, 390, 250, 80, 'Vercel', 'puts it online', { logo: 'vercel' });
-  d.arrow('pass', 'pr', { sides: ['right', 'left'], color: 'green' }); d.text(780, 172, 'yes', { size: 20, color: 'green', align: 'center' });
-  d.arrow('pr', 'ok', { sides: ['bottom', 'top'] }); d.arrow('ok', 'live', { sides: ['bottom', 'top'] });
-  d.notes([{ head: 'The loop is the trick', text: 'It sees its own mistakes and fixes them.', color: 'red' }, { head: 'Tests are its eyes', text: 'Without them it can only guess.' }, { head: 'You stay in charge', text: 'Nothing goes live until you say so.', color: 'blue' }]);
+  d.arrow('pass', 'pr', { sides: ['right', 'left'], color: 'green' });
+  d.text(780, 172, 'yes', { size: 20, color: 'green', align: 'center' });
+  d.arrow('pr', 'ok', { sides: ['bottom', 'top'] });
+  d.arrow('ok', 'live', { sides: ['bottom', 'top'] });
+  d.notes([
+    { head: 'The loop is the trick', text: 'It sees its own mistakes and fixes them.', color: 'red' },
+    { head: 'Tests are its eyes', text: 'Without them it can only guess.' },
+    { head: 'You stay in charge', text: 'Nothing goes live until you say so.', color: 'blue' },
+  ]);
 };

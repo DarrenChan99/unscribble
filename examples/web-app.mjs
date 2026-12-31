@@ -15,5 +15,9 @@ export default d => {
   d.arrow('user', 'front', { sides: ['right', 'left'], color: 'blue' });
   d.arrow('front', 'back', { sides: ['bottom', 'top'], label: 'asks for data', color: 'blue' });
   for (const s of ['auth', 'db', 'ai', 'pay', 'mail']) d.arrow('back', s, { sides: ['right', 'left'], route: 'elbow' });
-  d.notes([{ head: 'Front end', text: 'Runs in the browser. Anyone can read it, so no secrets here.', color: 'blue' }, { head: 'Back end', text: 'Runs on the server. It holds the keys and decides who may do what.', color: 'yellow' }, { head: 'Services', text: 'You rent these. Swap one without touching the others.' }]);
+  d.notes([
+    { head: 'Front end', text: 'Runs in the browser. Anyone can read it, so no secrets here.', color: 'blue' },
+    { head: 'Back end', text: 'Runs on the server. It holds the keys and decides who may do what.', color: 'yellow' },
+    { head: 'Services', text: 'You rent these. Swap one without touching the others.' },
+  ]);
 };

@@ -1,215 +1,552 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unscribble: stop reading AI responses, make it draw</title>
-<meta name="description" content="Ask how anything works. Instead of a wall of text, get a hand-drawn picture you can take apart, or a short lesson that asks you questions back.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Stop reading AI responses. Make it draw instead.">
-<meta property="og:description" content="Ask how anything works. Instead of a wall of text, get a hand-drawn picture you can take apart, or a short lesson that asks you questions back.">
-<meta property="og:url" content="{{SITE}}">
-<meta property="og:image" content="{{SITE}}social.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Unscribble. A hand-drawn jet engine with its parts pulled apart. Stop reading AI responses. Make it draw instead.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fffaf0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191b20" media="(prefers-color-scheme: dark)">
-<link rel="alternate" type="text/plain" href="llms.txt" title="For AI agents">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>/*CSS*/</style>
-<script>if (window.Worker && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'live'</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unscribble: stop reading AI responses, make it draw</title>
+  <meta
+    name="description"
+    content="Ask how anything works. Instead of a wall of text, get a hand-drawn picture you can take apart, or a short lesson that asks you questions back."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Stop reading AI responses. Make it draw instead." />
+  <meta
+    property="og:description"
+    content="Ask how anything works. Instead of a wall of text, get a hand-drawn picture you can take apart, or a short lesson that asks you questions back."
+  />
+  <meta property="og:url" content="{{SITE}}" />
+  <meta property="og:image" content="{{SITE}}social.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta
+    property="og:image:alt"
+    content="Unscribble. A hand-drawn jet engine with its parts pulled apart. Stop reading AI responses. Make it draw instead."
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#fffaf0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#191b20" media="(prefers-color-scheme: dark)" />
+  <link rel="alternate" type="text/plain" href="llms.txt" title="For AI agents" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <style>
+    /*CSS*/
+  </style>
+  <script>
+    if (window.Worker && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'live'
+  </script>
 
-<a class="skip" href="#install">Skip to install</a>
-<header><a class="name" href="#top"><picture><source media="(prefers-color-scheme: dark)" srcset="mark-dark.svg"><img class="mark" src="mark-light.svg" width="28" height="38" alt=""></picture><picture><source media="(prefers-color-scheme: dark)" srcset="wordmark-dark.svg"><img src="wordmark-light.svg" width="118" height="26" alt="Unscribble"></picture></a><nav aria-label="Main"><a href="#heart">Draw</a><a href="#teach">Teach</a><a href="https://github.com/DarrenChan99/unscribble">GitHub</a><a class="go" href="#install">Install</a></nav></header>
+  <a class="skip" href="#install">Skip to install</a>
+  <header>
+    <a class="name" href="#top"
+      ><picture
+        ><source media="(prefers-color-scheme: dark)" srcset="mark-dark.svg" />
+        <img class="mark" src="mark-light.svg" width="28" height="38" alt="" /></picture
+      ><picture
+        ><source media="(prefers-color-scheme: dark)" srcset="wordmark-dark.svg" />
+        <img src="wordmark-light.svg" width="118" height="26" alt="Unscribble" /></picture
+    ></a>
+    <nav aria-label="Main">
+      <a href="#heart">Draw</a><a href="#teach">Teach</a><a href="https://github.com/DarrenChan99/unscribble">GitHub</a
+      ><a class="go" href="#install">Install</a>
+    </nav>
+  </header>
 
-<main id="top">
-<div class="world">
-<div class="desk"><canvas tabindex="0" role="img" aria-label="A hand-drawn jet engine. Drag it, or press the left and right arrow keys, to turn it."></canvas></div>
+  <main id="top">
+    <div class="world">
+      <div class="desk">
+        <canvas
+          tabindex="0"
+          role="img"
+          aria-label="A hand-drawn jet engine. Drag it, or press the left and right arrow keys, to turn it."
+        ></canvas>
+      </div>
 
-<section id="hero" style="--len:125"><div class="pitch">
-  <h1><span id="line">Stop reading AI responses.</span> <span class="then">Make it draw instead.</span></h1>
-  <p class="lead">Unscribble gives your AI the skill to draw: great 3D drawings and diagrams, short videos, and lessons that ask you questions to help you learn.</p>
-  <dl class="two"><div><dt>/draw</dt><dd>a 3D picture you can take apart</dd></div><div><dt>/explain</dt><dd>a short lesson that asks you first</dd></div></dl>
-  <div class="cmd"><code>npx skills add DarrenChan99/unscribble</code><button data-copy="npx skills add DarrenChan99/unscribble"><span aria-live="polite">Copy</span></button></div>
-  <a class="send" href="mailto:?subject=Try%20Unscribble%20on%20my%20computer&amp;body={{SITE_ENCODED}}">Send this to my computer</a>
-  <p class="fast">The drawing engine is small, runs on your own computer, and is written in <!--rust--></p>
-  <p class="free">Free and open source. Works in Claude Code, Codex and other agents.</p>
-</div></section>
+      <section id="hero" style="--len:125">
+        <div class="pitch">
+          <h1><span id="line">Stop reading AI responses.</span> <span class="then">Make it draw instead.</span></h1>
+          <p class="lead">
+            Unscribble gives your AI the skill to draw: great 3D drawings and diagrams, short videos, and lessons that
+            ask you questions to help you learn.
+          </p>
+          <dl class="two">
+            <div>
+              <dt>/draw</dt>
+              <dd>a 3D picture you can take apart</dd>
+            </div>
+            <div>
+              <dt>/explain</dt>
+              <dd>a short lesson that asks you first</dd>
+            </div>
+          </dl>
+          <div class="cmd">
+            <code>npx skills add DarrenChan99/unscribble</code
+            ><button data-copy="npx skills add DarrenChan99/unscribble"><span aria-live="polite">Copy</span></button>
+          </div>
+          <a class="send" href="mailto:?subject=Try%20Unscribble%20on%20my%20computer&amp;body={{SITE_ENCODED}}"
+            >Send this to my computer</a
+          >
+          <p class="fast">
+            The drawing engine is small, runs on your own computer, and is written in
+            <!--rust-->
+          </p>
+          <p class="free">Free and open source. Works in Claude Code, Codex and other agents.</p>
+        </div>
+      </section>
 
-<section id="why" style="--len:170"><div class="say">
-  <div><h2>A normal AI answer</h2>
-  <p>It is correct, but it is long and hard to remember.</p></div>
-  <div class="chat" role="img" aria-label="A chat. Someone asks how a jet engine works, and the agent answers with a long wall of text."><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>your agent</span></div><div class="log" aria-hidden="true"><div class="roll"><p class="me">explain how a jet engine works</p><div class="bot"><p>Great question! A jet engine (more specifically, a turbofan) is a type of air-breathing engine that generates thrust by accelerating a mass of air rearward. Let's break it down:</p><h4>1. Intake and fan</h4><p>The fan, driven by the low-pressure turbine, draws air into the inlet, where the flow divides into a bypass stream and a core stream.</p><h4>2. Compressor</h4><p>Multiple stages of rotating blades and stationary vanes incrementally raise the pressure of the core flow.</p><h4>3. Combustor</h4><p>The compressed air is mixed with fuel and ignited in a continuous process, significantly increasing its temperature and volume.</p><h4>4. Turbine</h4><p>The expanding gas passes through the high-pressure turbine, which drives the compressor, and then the low-pressure turbine, which drives the fan via a concentric shaft.</p><h4>5. Nozzle</h4><p>The remaining gas is accelerated through the nozzle. In a high-bypass configuration, most of the thrust comes from the bypass stream rather than the core.</p><p>In summary, a jet engine draws in air, compresses it, burns fuel and expels the exhaust to generate thrust. Would you like me to go deeper into any of these stages?</p></div></div></div><div class="box" aria-hidden="true">Ask anything</div></div>
-</div></section>
+      <section id="why" style="--len:170">
+        <div class="say">
+          <div>
+            <h2>A normal AI answer</h2>
+            <p>It is correct, but it is long and hard to remember.</p>
+          </div>
+          <div
+            class="chat"
+            role="img"
+            aria-label="A chat. Someone asks how a jet engine works, and the agent answers with a long wall of text."
+          >
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>your agent</span></div>
+            <div class="log" aria-hidden="true">
+              <div class="roll">
+                <p class="me">explain how a jet engine works</p>
+                <div class="bot">
+                  <p>
+                    Great question! A jet engine (more specifically, a turbofan) is a type of air-breathing engine that
+                    generates thrust by accelerating a mass of air rearward. Let's break it down:
+                  </p>
+                  <h4>1. Intake and fan</h4>
+                  <p>
+                    The fan, driven by the low-pressure turbine, draws air into the inlet, where the flow divides into a
+                    bypass stream and a core stream.
+                  </p>
+                  <h4>2. Compressor</h4>
+                  <p>
+                    Multiple stages of rotating blades and stationary vanes incrementally raise the pressure of the core
+                    flow.
+                  </p>
+                  <h4>3. Combustor</h4>
+                  <p>
+                    The compressed air is mixed with fuel and ignited in a continuous process, significantly increasing
+                    its temperature and volume.
+                  </p>
+                  <h4>4. Turbine</h4>
+                  <p>
+                    The expanding gas passes through the high-pressure turbine, which drives the compressor, and then
+                    the low-pressure turbine, which drives the fan via a concentric shaft.
+                  </p>
+                  <h4>5. Nozzle</h4>
+                  <p>
+                    The remaining gas is accelerated through the nozzle. In a high-bypass configuration, most of the
+                    thrust comes from the bypass stream rather than the core.
+                  </p>
+                  <p>
+                    In summary, a jet engine draws in air, compresses it, burns fuel and expels the exhaust to generate
+                    thrust. Would you like me to go deeper into any of these stages?
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="box" aria-hidden="true">Ask anything</div>
+          </div>
+        </div>
+      </section>
 
-<section id="sketch" style="--len:130"><div class="say">
-  <h2>The same question, as a drawing</h2>
-  <p class="ask" data-type>how a jet engine works</p>
-  <p class="on">Your scroll is moving the pen.</p>
-</div><!--still:jet:The engine from outside: a round pod with the fan at the front.--></section>
+      <section id="sketch" style="--len:130">
+        <div class="say">
+          <h2>The same question, as a drawing</h2>
+          <p class="ask" data-type>how a jet engine works</p>
+          <p class="on">Your scroll is moving the pen.</p>
+        </div>
+        <!--still:jet:The engine from outside: a round pod with the fan at the front.-->
+      </section>
 
-<section id="core" style="--len:130"><div class="say">
-  <h2>It picks the lines to draw</h2>
-  <p>{{surfaces}} surfaces go in and {{strokes}} pen lines come out. A {{kb}} KB engine works out which lines to keep.</p>
-  <p class="on">Your own device has drawn this engine <b id="views">0</b> times since you got here.</p>
-</div></section>
+      <section id="core" style="--len:130">
+        <div class="say">
+          <h2>It picks the lines to draw</h2>
+          <p>
+            {{surfaces}} surfaces go in and {{strokes}} pen lines come out. A {{kb}} KB engine works out which lines to
+            keep.
+          </p>
+          <p class="on">Your own device has drawn this engine <b id="views">0</b> times since you got here.</p>
+        </div>
+      </section>
 
-<section id="turn" style="--len:130"><div class="say">
-  <h2>See it from every side</h2>
-  <p>It is a solid model under the ink, so there is a back, a front and everything between.</p>
-</div></section>
+      <section id="turn" style="--len:130">
+        <div class="say">
+          <h2>See it from every side</h2>
+          <p>It is a solid model under the ink, so there is a back, a front and everything between.</p>
+        </div>
+      </section>
 
-<section id="cut" style="--len:100"><div class="say">
-  <h2>Cut it open</h2>
-  <p>The casing comes away. The parts that spin stay whole.</p>
-</div><!--still:cut:The same engine with the near half of its casing cut away.--></section>
+      <section id="cut" style="--len:100">
+        <div class="say">
+          <h2>Cut it open</h2>
+          <p>The casing comes away. The parts that spin stay whole.</p>
+        </div>
+        <!--still:cut:The same engine with the near half of its casing cut away.-->
+      </section>
 
-<section id="apart" style="--len:105"><div class="say">
-  <h2>Take it apart</h2>
-  <p>Everything slides along the shaft it came from.</p>
-</div></section>
+      <section id="apart" style="--len:105">
+        <div class="say">
+          <h2>Take it apart</h2>
+          <p>Everything slides along the shaft it came from.</p>
+        </div>
+      </section>
 
-<section id="names" style="--len:220"><div class="say">
-  <h2>Ask what each part does</h2>
-  <p>The words hold on to their parts, whichever way you turn it.</p>
-  <ol class="parts"><li>Fan: pushes air back</li><li>Compressor: squeezes the air</li><li>Combustor: burns fuel</li><li>First turbine: turns the compressor</li><li>Last turbines: turn the fan</li><li>Nozzle: speeds up the jet</li></ol>
-</div><!--still:apart:The engine pulled apart, with six numbered parts.--></section>
+      <section id="names" style="--len:220">
+        <div class="say">
+          <h2>Ask what each part does</h2>
+          <p>The words hold on to their parts, whichever way you turn it.</p>
+          <ol class="parts">
+            <li>Fan: pushes air back</li>
+            <li>Compressor: squeezes the air</li>
+            <li>Combustor: burns fuel</li>
+            <li>First turbine: turns the compressor</li>
+            <li>Last turbines: turn the fan</li>
+            <li>Nozzle: speeds up the jet</li>
+          </ol>
+        </div>
+        <!--still:apart:The engine pulled apart, with six numbered parts.-->
+      </section>
 
-<section id="together" style="--len:120"><div class="say">
-  <h2>How it all works together</h2>
-  <p>A small fire spins the turbines. The turbines spin the fan. The fan throws cold air backward, and that push is most of the thrust.</p>
-</div></section>
+      <section id="together" style="--len:120">
+        <div class="say">
+          <h2>How it all works together</h2>
+          <p>
+            A small fire spins the turbines. The turbines spin the fan. The fan throws cold air backward, and that push
+            is most of the thrust.
+          </p>
+        </div>
+      </section>
 
-<section id="you" style="--len:110"><div class="say">
-  <h2>Turn it yourself</h2>
-  <p class="on">Grab the engine and throw it. Keep scrolling when you are done. It picks up from wherever you left it.</p>
-  <p class="off"><a href="demos/jet-engine.html">Turn the engine yourself</a></p>
-</div></section>
+      <section id="you" style="--len:110">
+        <div class="say">
+          <h2>Turn it yourself</h2>
+          <p class="on">
+            Grab the engine and throw it. Keep scrolling when you are done. It picks up from wherever you left it.
+          </p>
+          <p class="off"><a href="demos/jet-engine.html">Turn the engine yourself</a></p>
+        </div>
+      </section>
 
-<section id="color" style="--len:130"><div class="say">
-  <h2>Change it by asking</h2>
-  <p class="ask" data-type>make the fan green</p>
-  <p>Only the fan changes. The rest keeps every wobble it had.</p>
-</div><!--still:green:The engine with a green fan. Nothing else has changed.--></section>
+      <section id="color" style="--len:130">
+        <div class="say">
+          <h2>Change it by asking</h2>
+          <p class="ask" data-type>make the fan green</p>
+          <p>Only the fan changes. The rest keeps every wobble it had.</p>
+        </div>
+        <!--still:green:The engine with a green fan. Nothing else has changed.-->
+      </section>
 
-<section id="learn" style="--len:190"><div class="say">
-  <h2>Check what you learned</h2>
-  <p class="q" id="q">What turns the big fan at the front?</p>
-  <div class="picks" role="group" aria-labelledby="q"><button data-part="compressor">Compressor</button><button data-part="combustor">Combustor</button><button data-part="high turbine">First turbine</button><button data-part="low turbine">Last turbines</button><button data-part="nozzle">Nozzle</button></div>
-  <p class="answer" role="status"></p>
-</div><!--still:apart--></section>
+      <section id="learn" style="--len:190">
+        <div class="say">
+          <h2>Check what you learned</h2>
+          <p class="q" id="q">What turns the big fan at the front?</p>
+          <div class="picks" role="group" aria-labelledby="q">
+            <button data-part="compressor">Compressor</button><button data-part="combustor">Combustor</button
+            ><button data-part="high turbine">First turbine</button
+            ><button data-part="low turbine">Last turbines</button><button data-part="nozzle">Nozzle</button>
+          </div>
+          <p class="answer" role="status"></p>
+        </div>
+        <!--still:apart-->
+      </section>
 
-<section id="sheet" style="--len:200"><div class="say">
-  <h2>A sheet of drawings</h2>
-  <p>Each of these started as a question. Pick one and turn it.</p>
-</div><!--gallery--><nav class="pins" aria-label="Drawings"><div><!--pins--></div></nav></section>
-</div>
+      <section id="sheet" style="--len:200">
+        <div class="say">
+          <h2>A sheet of drawings</h2>
+          <p>Each of these started as a question. Pick one and turn it.</p>
+        </div>
+        <!--gallery-->
+        <nav class="pins" aria-label="Drawings">
+          <div><!--pins--></div>
+        </nav>
+      </section>
+    </div>
 
-<div class="notes front">
-<section id="fast"><div><h2>Runs on your own computer, with any AI provider</h2>
-  <p>The drawing engine is small enough to run in this page too.</p>
-  <p class="small">Engine time only. Your AI’s writing time is extra, and depends on the AI. Editable files and lessons use a small browser, downloaded once. <a href="https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md">How we measured</a>.</p></div>
-  <div><!--fig:light--></div></section>
+    <div class="notes front">
+      <section id="fast">
+        <div>
+          <h2>Runs on your own computer, with any AI provider</h2>
+          <p>The drawing engine is small enough to run in this page too.</p>
+          <p class="small">
+            Engine time only. Your AI’s writing time is extra, and depends on the AI. Editable files and lessons use a
+            small browser, downloaded once.
+            <a href="https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md">How we measured</a>.
+          </p>
+        </div>
+        <div><!--fig:light--></div>
+      </section>
 
-<section id="haiku"><div><h2>Made with <!--haiku--></h2>
-  <p>Even the smallest models create stunning visuals. This one took one request.</p>
-  <p class="small">Claude Haiku 5.5 wrote <a href="https://github.com/DarrenChan99/unscribble/blob/main/assets/src/models/haiku-motor.mjs">this file</a>. It’s the best of eight subjects it finished. Small models don’t always manage it.</p></div>
-  <div><!--fig:small-model--></div></section>
+      <section id="haiku">
+        <div>
+          <h2>
+            Made with
+            <!--haiku-->
+          </h2>
+          <p>Even the smallest models create stunning visuals. This one took one request.</p>
+          <p class="small">
+            Claude Haiku 5.5 wrote
+            <a href="https://github.com/DarrenChan99/unscribble/blob/main/assets/src/models/haiku-motor.mjs"
+              >this file</a
+            >. It’s the best of eight subjects it finished. Small models don’t always manage it.
+          </p>
+        </div>
+        <div><!--fig:small-model--></div>
+      </section>
 
-<section id="engine"><div><h2>How the engine works behind the scenes</h2>
-  <p class="small">The 3D work is done in Rust. JavaScript does the layout, the words and the files. <a href="https://github.com/DarrenChan99/unscribble/tree/main/core/src">Read the code</a>.</p></div>
-  <div><!--fig:rust-->
-  <ol class="four">
-    <li><h3>Build solids</h3><p>Your agent names the parts and their sizes. The engine makes them solid.</p></li>
-    <li><h3>Decide what hides what</h3><p>A depth buffer keeps the nearest surface at every pixel.</p></li>
-    <li><h3>Trace the borders</h3><p>It keeps the lines a person would ink: outlines, folds, and where parts meet.</p></li>
-    <li><h3>Join the strokes</h3><p>Broken pieces become long, smooth lines, like a hand would make.</p></li>
-  </ol></div></section>
+      <section id="engine">
+        <div>
+          <h2>How the engine works behind the scenes</h2>
+          <p class="small">
+            The 3D work is done in Rust. JavaScript does the layout, the words and the files.
+            <a href="https://github.com/DarrenChan99/unscribble/tree/main/core/src">Read the code</a>.
+          </p>
+        </div>
+        <div>
+          <!--fig:rust-->
+          <ol class="four">
+            <li>
+              <h3>Build solids</h3>
+              <p>Your agent names the parts and their sizes. The engine makes them solid.</p>
+            </li>
+            <li>
+              <h3>Decide what hides what</h3>
+              <p>A depth buffer keeps the nearest surface at every pixel.</p>
+            </li>
+            <li>
+              <h3>Trace the borders</h3>
+              <p>It keeps the lines a person would ink: outlines, folds, and where parts meet.</p>
+            </li>
+            <li>
+              <h3>Join the strokes</h3>
+              <p>Broken pieces become long, smooth lines, like a hand would make.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-<section id="heart"><div><h2>Generates 3D objects</h2>
-  <p>Every object has a front, a back and sides. You can turn it and zoom in.</p>
-  <p class="keys small">Drag it, or click it and use the arrow keys. Press + or - to zoom.</p>
-  <p class="small"><a href="demos/heart.html">Open it with its labels</a></p></div>
-  <div class="turner"><a href="demos/heart.html"><picture><source media="(prefers-color-scheme: dark)" srcset="stills/heart-dark.webp"><img src="stills/heart-light.webp" width="1000" height="640" loading="lazy" alt="A hand-drawn heart, cut open to show the blood flow. Open it to turn it."></picture></a></div></section>
+      <section id="heart">
+        <div>
+          <h2>Generates 3D objects</h2>
+          <p>Every object has a front, a back and sides. You can turn it and zoom in.</p>
+          <p class="keys small">Drag it, or click it and use the arrow keys. Press + or - to zoom.</p>
+          <p class="small"><a href="demos/heart.html">Open it with its labels</a></p>
+        </div>
+        <div class="turner">
+          <a href="demos/heart.html"
+            ><picture
+              ><source media="(prefers-color-scheme: dark)" srcset="stills/heart-dark.webp" />
+              <img
+                src="stills/heart-light.webp"
+                width="1000"
+                height="640"
+                loading="lazy"
+                alt="A hand-drawn heart, cut open to show the blood flow. Open it to turn it." /></picture
+          ></a>
+        </div>
+      </section>
 
-<section id="diagrams" class="full"><div><h2>Works great for diagrams</h2>
-  <p>Ask how your app works, and your agent draws the stack from your code, logos included.</p>
-  <p class="asks"><span class="ask"><b class="c">/draw</b> the full stack of this app</span></p></div>
-  <div class="pair"><!--fig:web-app--><!--fig:agent-loop--></div>
-  <p class="small">Two of our examples. It also draws flowcharts, system maps, charts and math.</p></section>
+      <section id="diagrams" class="full">
+        <div>
+          <h2>Works great for diagrams</h2>
+          <p>Ask how your app works, and your agent draws the stack from your code, logos included.</p>
+          <p class="asks">
+            <span class="ask"><b class="c">/draw</b> the full stack of this app</span>
+          </p>
+        </div>
+        <div class="pair"><!--fig:web-app--><!--fig:agent-loop--></div>
+        <p class="small">Two of our examples. It also draws flowcharts, system maps, charts and math.</p>
+      </section>
 
-<section id="yours"><div><h2>Built for lightning fast edits</h2>
-  <p>Say what to change. Only that part changes.</p>
-  <p class="small">Same AI, same edit. Its thinking time is left out of both, and ours is a quick picture. <a href="https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md#changing-one-part">The test</a>.</p></div>
-  <div><!--fig:swap--></div>
-  <div class="wide"><h2>Every drawing is editable</h2><p>Ask for a change, or open it in Excalidraw and move things yourself. Export it as a PNG, an SVG or an editable file.</p><!--fig:yours--><p>Try it: <a href="jet-engine.excalidraw" download>download the jet engine</a> and drop it on excalidraw.com.</p></div></section>
-</div>
+      <section id="yours">
+        <div>
+          <h2>Built for lightning fast edits</h2>
+          <p>Say what to change. Only that part changes.</p>
+          <p class="small">
+            Same AI, same edit. Its thinking time is left out of both, and ours is a quick picture.
+            <a href="https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md#changing-one-part">The test</a
+            >.
+          </p>
+        </div>
+        <div><!--fig:swap--></div>
+        <div class="wide">
+          <h2>Every drawing is editable</h2>
+          <p>
+            Ask for a change, or open it in Excalidraw and move things yourself. Export it as a PNG, an SVG or an
+            editable file.
+          </p>
+          <!--fig:yours-->
+          <p>
+            Try it: <a href="jet-engine.excalidraw" download>download the jet engine</a> and drop it on excalidraw.com.
+          </p>
+        </div>
+      </section>
+    </div>
 
-<div class="teach" id="teach">
-<section class="big"><h2>Learn anything by guessing&nbsp;first</h2>
-  <p class="lead">Uses the Socratic method to teach you new concepts with stunning visuals.</p>
-  <!--fig:teach--></section>
+    <div class="teach" id="teach">
+      <section class="big">
+        <h2>Learn anything by guessing&nbsp;first</h2>
+        <p class="lead">Uses the Socratic method to teach you new concepts with stunning visuals.</p>
+        <!--fig:teach-->
+      </section>
 
-<section class="lesson">
-  <div class="same"><h2>Try a real lesson</h2><p class="ask">gradient descent</p></div>
-  <div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>made with <b class="c">/explain</b>. Try it</span></div><a href="demos/explain-gradient-descent.html"><picture><source media="(prefers-color-scheme: dark)" srcset="lesson-dark.webp"><img src="lesson-light.webp" width="960" height="760" loading="lazy" alt="A gradient descent lesson in 3D: a question, a guess, and a reason for the answer"></picture></a></div>
-  <ol class="four">
-    <li><h3>It asks first</h3><p>You guess before it tells you. Being a little wrong is what makes you want the answer.</p></li>
-    <li><h3>It shows you</h3><p>The picture moves, in 3D. You see why the rule is true before you see the formula.</p></li>
-    <li><h3>You take over</h3><p>Turn it, zoom in, drag the sliders. Break it and see what happens.</p></li>
-    <li><h3>It quizzes you</h3><p>One new case at the end. A wrong answer gets a reason, not a red cross.</p></li>
-  </ol>
-</section>
+      <section class="lesson">
+        <div class="same">
+          <h2>Try a real lesson</h2>
+          <p class="ask">gradient descent</p>
+        </div>
+        <div class="window">
+          <div class="bar" aria-hidden="true">
+            <i></i><i></i><i></i><span>made with <b class="c">/explain</b>. Try it</span>
+          </div>
+          <a href="demos/explain-gradient-descent.html"
+            ><picture
+              ><source media="(prefers-color-scheme: dark)" srcset="lesson-dark.webp" />
+              <img
+                src="lesson-light.webp"
+                width="960"
+                height="760"
+                loading="lazy"
+                alt="A gradient descent lesson in 3D: a question, a guess, and a reason for the answer" /></picture
+          ></a>
+        </div>
+        <ol class="four">
+          <li>
+            <h3>It asks first</h3>
+            <p>You guess before it tells you. Being a little wrong is what makes you want the answer.</p>
+          </li>
+          <li>
+            <h3>It shows you</h3>
+            <p>The picture moves, in 3D. You see why the rule is true before you see the formula.</p>
+          </li>
+          <li>
+            <h3>You take over</h3>
+            <p>Turn it, zoom in, drag the sliders. Break it and see what happens.</p>
+          </li>
+          <li>
+            <h3>It quizzes you</h3>
+            <p>One new case at the end. A wrong answer gets a reason, not a red cross.</p>
+          </li>
+        </ol>
+      </section>
 
-<section id="lessons"><h2>More lessons</h2><div>
-  <ul class="lessons">
-    <li><a href="demos/explain-gradient-descent.html">How does a machine learn from its mistakes?</a></li>
-    <li><a href="demos/explain-chain-rule.html">Why do rates multiply?</a></li>
-    <li><a href="demos/explain-neuron.html">What does one neuron actually do?</a></li>
-    <li><a href="demos/explain-attention.html">How does a chatbot know what “it” means?</a></li>
-    <li><a href="demos/explain-determinant.html">What is a determinant, really?</a></li>
-    <li><a href="demos/explain-pin-tumbler-lock.html">How does a lock know the right key?</a></li>
-    <li><a href="demos/explain-differential.html">How does a car turn a corner without skidding?</a></li>
-    <li><a href="demos/explain-four-stroke-engine.html">How do explosions turn a wheel?</a></li>
-    <li><a href="demos/explain-moon.html">Why does the moon change shape?</a></li>
-  </ul>
-  <p class="small">The teaching style is inspired by 3Blue1Brown and Veritasium. We’re fans, not affiliated.</p></div></section>
-</div>
+      <section id="lessons">
+        <h2>More lessons</h2>
+        <div>
+          <ul class="lessons">
+            <li><a href="demos/explain-gradient-descent.html">How does a machine learn from its mistakes?</a></li>
+            <li><a href="demos/explain-chain-rule.html">Why do rates multiply?</a></li>
+            <li><a href="demos/explain-neuron.html">What does one neuron actually do?</a></li>
+            <li><a href="demos/explain-attention.html">How does a chatbot know what “it” means?</a></li>
+            <li><a href="demos/explain-determinant.html">What is a determinant, really?</a></li>
+            <li><a href="demos/explain-pin-tumbler-lock.html">How does a lock know the right key?</a></li>
+            <li><a href="demos/explain-differential.html">How does a car turn a corner without skidding?</a></li>
+            <li><a href="demos/explain-four-stroke-engine.html">How do explosions turn a wheel?</a></li>
+            <li><a href="demos/explain-moon.html">Why does the moon change shape?</a></li>
+          </ul>
+          <p class="small">The teaching style is inspired by 3Blue1Brown and Veritasium. We’re fans, not affiliated.</p>
+        </div>
+      </section>
+    </div>
 
-<div class="notes">
-<section id="different" class="full"><div><h2>Improvements over an image model</h2>
-  <p>A few words are enough, because the style is built in.</p>
-  <p class="small">One test. It took four tries to get this close, and their picture is good too. <a href="https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md#the-same-look">The test</a>.</p>
-  <p class="small">Want one very detailed picture that you won’t change? An image model is a good choice.</p></div>
-  <div><!--fig:words--></div>
-  <div class="wide"><!--fig:moat--></div></section>
+    <div class="notes">
+      <section id="different" class="full">
+        <div>
+          <h2>Improvements over an image model</h2>
+          <p>A few words are enough, because the style is built in.</p>
+          <p class="small">
+            One test. It took four tries to get this close, and their picture is good too.
+            <a href="https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md#the-same-look">The test</a>.
+          </p>
+          <p class="small">Want one very detailed picture that you won’t change? An image model is a good choice.</p>
+        </div>
+        <div><!--fig:words--></div>
+        <div class="wide"><!--fig:moat--></div>
+      </section>
 
-<section><h2>More drawings to turn</h2><div><ul class="lessons"><!--more--></ul></div></section>
+      <section>
+        <h2>More drawings to turn</h2>
+        <div>
+          <ul class="lessons">
+            <!--more-->
+          </ul>
+        </div>
+      </section>
 
-<section id="reels"><h2>Create short videos</h2><div>
-  <p>Ask <b class="c">/explain</b> for a 30-second video, and you get one with a cover and a caption.</p>
-  <div class="reels"><img src="reel-ai.webp" width="440" height="570" loading="lazy" alt="Red pen lines run back through a small neural network, then its answer rises into a mountain under the gold dots"><img src="reel-rocks.webp" width="440" height="570" loading="lazy" alt="A pebble hits the air above Earth and bursts into hand-drawn flames"></div>
-</div></section>
+      <section id="reels">
+        <h2>Create short videos</h2>
+        <div>
+          <p>Ask <b class="c">/explain</b> for a 30-second video, and you get one with a cover and a caption.</p>
+          <div class="reels">
+            <img
+              src="reel-ai.webp"
+              width="440"
+              height="570"
+              loading="lazy"
+              alt="Red pen lines run back through a small neural network, then its answer rises into a mountain under the gold dots"
+            /><img
+              src="reel-rocks.webp"
+              width="440"
+              height="570"
+              loading="lazy"
+              alt="A pebble hits the air above Earth and bursts into hand-drawn flames"
+            />
+          </div>
+        </div>
+      </section>
 
-<section><h2>Works with these agents</h2><div>
-  <ul class="agents"><!--agents--></ul>
-  <p>It installs in all of these. So far we have tested drawings in Claude Code and Codex.</p></div></section>
+      <section>
+        <h2>Works with these agents</h2>
+        <div>
+          <ul class="agents">
+            <!--agents-->
+          </ul>
+          <p>It installs in all of these. So far we have tested drawings in Claude Code and Codex.</p>
+        </div>
+      </section>
 
-<section id="install"><h2>Install</h2><div>
-  <h3><i>1</i> Install it once</h3>
-  <div class="cmd"><code>npx skills add DarrenChan99/unscribble</code><button data-copy="npx skills add DarrenChan99/unscribble"><span aria-live="polite">Copy</span></button></div>
-  <h3><i>2</i> Ask</h3>
-  <p class="asks"><span class="ask"><b class="c">/draw</b> how a zipper works</span> <span class="ask"><b class="c">/explain</b> gradient descent</span></p>
-  <h3><i>3</i> Turn it, or say what to change</h3>
-  <p class="asks"><span class="ask">make the slider red</span></p>
-  <p class="small">You need Node 22.20 or newer. The first quick picture downloads about 16 MB. Editable files and lessons also need Excalidraw and a small copy of Chromium, about 450 MB, once.</p>
-  <h3 id="for-agents">For AI agents</h3>
-  <p>Read <a href="llms.txt">llms.txt</a>. It says which files to read and what to run. In short:</p>
-  <div class="cmd"><code>npx -y unscribble start draw "how a jet engine works"</code><button data-copy='npx -y unscribble start draw "how a jet engine works"'><span aria-live="polite">Copy</span></button></div></div></section>
-</div>
-</main>
+      <section id="install">
+        <h2>Install</h2>
+        <div>
+          <h3><i>1</i> Install it once</h3>
+          <div class="cmd">
+            <code>npx skills add DarrenChan99/unscribble</code
+            ><button data-copy="npx skills add DarrenChan99/unscribble"><span aria-live="polite">Copy</span></button>
+          </div>
+          <h3><i>2</i> Ask</h3>
+          <p class="asks">
+            <span class="ask"><b class="c">/draw</b> how a zipper works</span>
+            <span class="ask"><b class="c">/explain</b> gradient descent</span>
+          </p>
+          <h3><i>3</i> Turn it, or say what to change</h3>
+          <p class="asks"><span class="ask">make the slider red</span></p>
+          <p class="small">
+            You need Node 22.20 or newer. The first quick picture downloads about 16 MB. Editable files and lessons also
+            need Excalidraw and a small copy of Chromium, about 450 MB, once.
+          </p>
+          <h3 id="for-agents">For AI agents</h3>
+          <p>Read <a href="llms.txt">llms.txt</a>. It says which files to read and what to run. In short:</p>
+          <div class="cmd">
+            <code>npx -y unscribble start draw "how a jet engine works"</code
+            ><button data-copy='npx -y unscribble start draw "how a jet engine works"'>
+              <span aria-live="polite">Copy</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 
-<footer><p>Like it? <a href="https://github.com/DarrenChan99/unscribble">A star on GitHub</a> helps other people find it.</p><p>Free and open source, MIT. <a href="https://github.com/DarrenChan99/unscribble">Code on GitHub</a>. Uses Excalidraw to render and export. The Rust logo is by the <a href="https://github.com/rust-lang/rust-artwork">Rust project</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>, recolored. Not made by or affiliated with Excalidraw, Anthropic, the Rust Foundation or the other companies named here. All product names and logos belong to their owners.</p></footer>
-<script src="site.js" defer></script>
+  <footer>
+    <p>
+      Like it? <a href="https://github.com/DarrenChan99/unscribble">A star on GitHub</a> helps other people find it.
+    </p>
+    <p>
+      Free and open source, MIT. <a href="https://github.com/DarrenChan99/unscribble">Code on GitHub</a>. Uses
+      Excalidraw to render and export. The Rust logo is by the
+      <a href="https://github.com/rust-lang/rust-artwork">Rust project</a>,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>, recolored. Not made by or affiliated with
+      Excalidraw, Anthropic, the Rust Foundation or the other companies named here. All product names and logos belong
+      to their owners.
+    </p>
+  </footer>
+  <script src="site.js" defer></script>
 </html>

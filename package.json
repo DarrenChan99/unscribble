@@ -11,16 +11,16 @@
   "files": [
     "cli.mjs",
     "engine",
-    "!engine/test*.mjs",
     "examples",
     "skills"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22.20"
   },
   "scripts": {
-    "test": "node test/install.mjs && node engine/test.mjs && node engine/test-explain.mjs && node engine/test-reel.mjs",
-    "test:pages": "node engine/test-player.mjs docs/demos/explain-*.html",
+    "test": "node test/install.mjs && node test/engine.mjs && node test/explain.mjs && node test/reel.mjs",
+    "test:pages": "node test/player.mjs docs/demos/explain-*.html",
+    "format": "npx --yes prettier@3.10.3 --write . && cargo fmt --manifest-path core/Cargo.toml",
     "bench": "node bench/run.mjs"
   },
   "license": "MIT",

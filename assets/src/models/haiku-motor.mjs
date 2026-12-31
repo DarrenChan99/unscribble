@@ -3,7 +3,7 @@
 //   end cap 0-6 | bearing 22-30 | shaft 46-90 | rotor 106-128 | stator 144-166 | housing 182-212
 const COPPER = '#b87333';
 
-export default (d) => {
+export default d => {
   d.setup({ message: 'Each part slides straight out along the motor axis.' });
   d.title('Six parts, one axis: every part slides straight out');
   d.scene3({ yaw: 36, pitch: 28 }, s => {
@@ -27,7 +27,11 @@ export default (d) => {
     s.cyl('x', [0, 0], 17, 106, 128, { name: 'rotor core', fill: 'gray', bore: 5.5, cut: false });
     s.around(14, 'x', i => {
       const north = i % 2 === 0;
-      s.box(107, -3.1, 17, 20, 6.2, 2.5, { name: north ? 'N magnet' : 'S magnet', fill: north ? 'red' : 'blue', cut: false });
+      s.box(107, -3.1, 17, 20, 6.2, 2.5, {
+        name: north ? 'N magnet' : 'S magnet',
+        fill: north ? 'red' : 'blue',
+        cut: false,
+      });
     });
 
     // STATOR: iron yoke, 12 teeth, 12 copper coils

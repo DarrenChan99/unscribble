@@ -1,0 +1,9 @@
+# Built or generated files
+engine/core.wasm.mjs
+engine/logos.mjs
+docs/*.js
+docs/*.html
+docs/demos
+docs/stills
+bench/*.json
+*.md

@@ -13,8 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: "${{ matrix.node }}" }
+        with: { node-version: '${{ matrix.node }}' }
       - run: node test/install.mjs
-      - run: node engine/test.mjs
-      - run: node engine/test-explain.mjs
-      - run: node engine/test-player.mjs docs/demos/explain-moon.html docs/demos/explain-determinant.html
+      - run: node test/engine.mjs
+      - run: node test/explain.mjs
+      - run: node test/player.mjs docs/demos/explain-moon.html docs/demos/explain-determinant.html

@@ -13,5 +13,4 @@ docs/**                linguist-documentation
 examples/**            linguist-documentation
 bench/**               linguist-documentation
 test/**                linguist-documentation
-engine/test*.mjs       linguist-documentation
 assets/**              linguist-documentation

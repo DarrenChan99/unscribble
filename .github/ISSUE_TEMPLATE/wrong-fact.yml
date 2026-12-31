@@ -3,10 +3,10 @@ description: Something in a drawing or lesson isn't true
 labels: [wrong fact]
 body:
   - type: input
-    attributes: { label: "Which drawing?" }
+    attributes: { label: 'Which drawing?' }
     validations: { required: true }
   - type: textarea
     attributes: { label: "What's wrong, and what's right?" }
     validations: { required: true }
   - type: input
-    attributes: { label: "How do you know?", placeholder: "A book, a datasheet, or your job" }
+    attributes: { label: 'How do you know?', placeholder: 'A book, a datasheet, or your job' }
