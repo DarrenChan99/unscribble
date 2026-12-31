@@ -1,6 +1,6 @@
 {
   "name": "unscribble",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stop reading AI responses. Make it draw instead. Agent skills that make hand-drawn 3D diagrams in the Excalidraw style, editable and drawn on your computer, and interactive visual lessons that help you learn how things work.",
   "license": "MIT",
   "keywords": [
