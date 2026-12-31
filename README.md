@@ -231,8 +231,8 @@ Ask **`/explain`** for a 30-second video, and you get one with a cover and a cap
 It needs `ffmpeg` (on a Mac, `brew install ffmpeg`).
 
 ```bash
-npx -y github:DarrenChan99/unscribble examples reels/ai-learns
-npx -y github:DarrenChan99/unscribble reel ai-learns.mjs
+npx -y unscribble examples reels/ai-learns
+npx -y unscribble reel ai-learns.mjs
 ```
 
 ## Install
@@ -259,8 +259,8 @@ You need Node 22.20 or newer. The first quick picture downloads about 16 MB. Edi
 Read [AGENTS.md](AGENTS.md). It says which files to read and what to run. In short:
 
 ```bash
-npx -y github:DarrenChan99/unscribble start draw "how a jet engine works"
-npx -y github:DarrenChan99/unscribble start explain "why the moon has phases"
+npx -y unscribble start draw "how a jet engine works"
+npx -y unscribble start explain "why the moon has phases"
 ```
 
 Each one prints `DONE` and the files, or the one page you need to make it.
@@ -274,13 +274,13 @@ Each one prints `DONE` and the files, or the one page you need to make it.
 Copy an example:
 
 ```bash
-npx -y github:DarrenChan99/unscribble examples jet-engine
+npx -y unscribble examples jet-engine
 ```
 
 Open `jet-engine.mjs` in any text editor. Change the first `'blue'` to `'green'` and save. Then:
 
 ```bash
-npx -y github:DarrenChan99/unscribble draw jet-engine.mjs --quick
+npx -y unscribble draw jet-engine.mjs --quick
 ```
 
 Open `jet-engine.view.png`. The fan is green now. This needs no browser and no AI.
@@ -292,14 +292,14 @@ Open `jet-engine.view.png`. The fan is green now. This needs no browser and no A
 <br>
 
 ```bash
-npx -y github:DarrenChan99/unscribble examples jet-engine              # copy an example here
-npx -y github:DarrenChan99/unscribble draw jet-engine.mjs --turn       # picture, editable file, and a page to turn it
-npx -y github:DarrenChan99/unscribble draw jet-engine.mjs --quick      # only the picture, with no browser
-npx -y github:DarrenChan99/unscribble draw jet-engine.mjs --paper      # the picture on grainy paper, like the videos, ready to post
-npx -y github:DarrenChan99/unscribble watch jet-engine.mjs             # redraws each time you save
-npx -y github:DarrenChan99/unscribble parts jet-engine.mjs             # the names you can change
-npx -y github:DarrenChan99/unscribble edit jet-engine.mjs fan color=red
-npx -y github:DarrenChan99/unscribble doctor                           # what is missing and how to fix it
+npx -y unscribble examples jet-engine              # copy an example here
+npx -y unscribble draw jet-engine.mjs --turn       # picture, editable file, and a page to turn it
+npx -y unscribble draw jet-engine.mjs --quick      # only the picture, with no browser
+npx -y unscribble draw jet-engine.mjs --paper      # the picture on grainy paper, like the videos, ready to post
+npx -y unscribble watch jet-engine.mjs             # redraws each time you save
+npx -y unscribble parts jet-engine.mjs             # the names you can change
+npx -y unscribble edit jet-engine.mjs fan color=red
+npx -y unscribble doctor                           # what is missing and how to fix it
 ```
 
 </details>
