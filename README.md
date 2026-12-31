@@ -72,7 +72,7 @@ So it doesn't need a strong computer. Your agent writes a short text file, and t
   </picture>
 </p>
 
-<p align="center"><sub>This was the best of the five subjects we gave it. Small models don't always manage it.</sub></p>
+<p align="center"><sub>This was the best of the eight subjects it finished. Small models don't always manage it.</sub></p>
 
 <details>
 <summary>What those 457 lines do</summary>
