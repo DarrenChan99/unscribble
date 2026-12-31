@@ -248,7 +248,8 @@ const DRAW = {
       ].forEach(([n, s], i) => {
         const y = (phone ? 158 : 92) + i * 112,
           w = Math.max(9, (full * s) / Math.max(EDIT.imageModel, EDIT.unscribble));
-        T(i ? 0 : 38, y, n, z);
+        if (i) d.logo('openai', 15, y + z * 0.62, 30);
+        T(38, y, n, z);
         d.poly(d.h.roundRect(0, y + 40, w, 38, Math.min(7, w / 2.2)), {
           fill: i ? 'gray' : C.hot,
           stroke: C.ink,

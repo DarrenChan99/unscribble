@@ -275,13 +275,16 @@ const frames = new Map(),
   busy = new Map(),
   workers = [];
 let ms = 30,
+  asked = 0,
+  shows = 0,
   views = 0;
 const step = (v, q) => round(v / q) * q,
   turnOf = a => ((a % 360) + 360) % 360;
 /** What a drawing looks like at T, plus what the reader's hand added. Rounded, so nearby moments share a frame. */
 function pose(s, T, hand = true) {
   const mine = hand && (s.yaw || s.pitch),
-    fine = mine ? 0.5 : s === jet ? 1.5 : 0.1;
+    live = mine && (s.held || s.vy || s.vp), // on the move: lighter drawings, so they keep up with the hand
+    fine = live ? 1 : mine ? 0.5 : s === jet ? 1.5 : 0.1;
   let p;
   if (s === jet)
     p = {
@@ -302,10 +305,11 @@ function pose(s, T, hand = true) {
   }
   p.yaw = turnOf(step(p.yaw, fine));
   p.pitch = step(clamp(p.pitch, -70, 70), fine);
+  if (live) p.fast = true;
   return p;
 }
 const keyOf = (s, p) =>
-  `${theme} ${s.name} ${p.yaw} ${p.pitch} ${p.cut ?? ''} ${Object.values(p.v)} ${p.tint ? 1 : ''}`;
+  `${theme} ${s.name} ${p.yaw} ${p.pitch} ${p.cut ?? ''} ${Object.values(p.v)} ${p.tint ? 1 : ''}${p.fast ? 'f' : ''}`;
 const have = key => {
   const f = frames.get(key);
   if (f) {
@@ -322,8 +326,9 @@ function want(list) {
       if (!job) return;
       const [s, p, key] = job;
       w.job = key;
+      w.of = [s, !!p.tint, ++asked];
       busy.set(key, w);
-      w.postMessage({ id: key, name: s.name, pose: p, theme });
+      w.postMessage({ id: key, name: s.name, pose: p, theme, fast: p.fast });
     }
 }
 function hire() {
@@ -338,6 +343,12 @@ function hire() {
       $('#views').textContent = ++views;
       if (data.frame) {
         frames.set(data.id, data.frame);
+        // the hand has moved on by now, but this is still the newest view there is
+        const [s, tint, n] = w.of;
+        if ((s.held || s.vy || s.vp) && !tint && n > (s.newest || 0)) {
+          s.last = data.frame;
+          s.newest = n;
+        }
         if (frames.size > (tall ? 300 : 520)) frames.delete(frames.keys().next().value);
       }
       if (!asleep || todo.some(([, , k]) => k === data.id)) wake();
@@ -684,6 +695,29 @@ const strong = part => {
   if (picked !== 'low turbine') return 1;
   return /^(fan|low)/.test(part) ? 1 : 1 - 0.82 * dim;
 };
+/** How far a frame's ink reaches: left, right, bottom. */
+const spanOf = f =>
+  (f.span ??= (() => {
+    const { ops } = f;
+    let [l, r, b] = [1e9, -1e9, -1e9];
+    for (let i = 0; i < ops.length;) {
+      const n = ops[i] < 2 ? 3 : 7,
+        x = ops[i + n - 2],
+        y = ops[i + n - 1];
+      if (x < l) l = x;
+      if (x > r) r = x;
+      if (y > b) b = y;
+      i += n;
+    }
+    return [l, r, b];
+  })());
+/** The arrow that says it turns. It goes at the first touch. */
+let touched = false;
+function grab(T, x, y) {
+  const e = $('#grab');
+  e.classList.toggle('on', !touched && T > at.you + 0.12 && T < at.you + 0.95);
+  e.style.transform = `translate(${x.toFixed(1)}px,${min(y, H - 84).toFixed(1)}px) translateX(-50%)`;
+}
 function paint(T) {
   todo = [];
   again = false;
@@ -711,6 +745,14 @@ function paint(T) {
       f = (J.green(T) >= 1 && full) || frameFor(s, when);
     if (!f) continue;
     lookedAt.push([s, f]);
+    if (s.shown !== f) {
+      s.shown = f;
+      shows++;
+    }
+    if (home) {
+      const [p, q, w] = spanOf(f);
+      grab(T, page(s, [(p + q) / 2, 0])[0], page(s, [0, w])[1] + 22);
+    }
     g.setTransform(D, 0, 0, D, 0, 0);
     if (far && !home && T > at.sheet + 0.3 && !s.yaw && !s.pitch) {
       // from high up, a small copy will do
@@ -1025,6 +1067,18 @@ function partAt(px, py) {
   }
   return null;
 }
+/** On the sheet: the drawing under the pointer, by its box, so that a click between two blades counts too. */
+const drawingAt = (px, py) => {
+  const [x, y] = [(px - W / 2) / cam.z + cam.x, (py - H / 2) / cam.z + cam.y],
+    off = s => {
+      const R = s.reach;
+      return max(s.left + R[0] * s.k - x, x - s.left - R[2] * s.k, s.top + R[1] * s.k - y, y - s.top - R[3] * s.k);
+    };
+  return lookedAt
+    .map(([s]) => s)
+    .filter(s => s.pin && off(s) < 0)
+    .sort((a, b) => hypot(a.cx - x, a.cy - y) - hypot(b.cx - x, b.cy - y))[0];
+};
 const under = px =>
   lookedAt
     .map(([s]) => s)
@@ -1041,6 +1095,7 @@ canvas.onpointerdown = e => {
   canvas.classList.add('held');
 };
 canvas.onpointermove = e => {
+  if (!hand) canvas.classList.toggle('opens', timeAt(y) > at.sheet && !!drawingAt(e.clientX, e.clientY));
   if (!hand || e.pointerId !== hand.id) return;
   const k = 260 / min(W, 900),
     dx = e.clientX - hand.x,
@@ -1049,6 +1104,7 @@ canvas.onpointermove = e => {
   hand.y = e.clientY;
   hand.far += hypot(dx, dy);
   if (hand.far < 4) return;
+  touched = true;
   const s = hand.s;
   s.yaw += dx * k;
   s.pitch = clamp(s.pitch + dy * k * 0.6, -60, 60);
@@ -1072,6 +1128,13 @@ canvas.onpointerup = canvas.onpointercancel = e => {
     s.vp = clamp(last.reduce((a, p) => a + p[2], 0) / t, -0.6, 0.6);
   }
   wake();
+};
+let drag = 0; // how far the last press moved: a drag isn't a click
+canvas.addEventListener('pointerdown', () => (drag = 0));
+canvas.addEventListener('pointermove', e => e.buttons && (drag += hypot(e.movementX, e.movementY)));
+canvas.onclick = e => {
+  const s = drag < 6 && timeAt(y) > at.sheet && drawingAt(e.clientX, e.clientY);
+  if (s) location.href = s.pin.href;
 };
 canvas.onkeydown = e => {
   const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
@@ -1281,7 +1344,7 @@ window.site = {
     const s = sections[at[id]];
     return [s.top, s.h];
   },
-  stats: () => ({ ms, kept: frames.size, workers: workers.length }),
+  stats: () => ({ ms, shows, kept: frames.size, workers: workers.length }),
   T: () => timeAt(y),
   hand: () => [jet.yaw, jet.pitch],
 };

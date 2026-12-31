@@ -11,7 +11,7 @@
 npx skills add DarrenChan99/unscribble
 ```
 
-[Try it in your browser](https://darrenchan99.github.io/unscribble/) · [Gallery](#gallery) · [Install](#install) · [For AI agents](AGENTS.md)
+[Try it in your browser](https://unscribble.vercel.app/) · [Gallery](#gallery) · [Install](#install) · [For AI agents](AGENTS.md)
 
 <p align="center">
   <a href="https://github.com/DarrenChan99/unscribble">
@@ -99,7 +99,7 @@ The 3D work is done in Rust. JavaScript does the layout, the words and the files
 Every object has a front, a back and sides. You can turn it and zoom in.
 
 <p align="center">
-  <a href="https://darrenchan99.github.io/unscribble/#heart"><picture>
+  <a href="https://unscribble.vercel.app/#heart"><picture>
     <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/stills/heart-dark.webp">
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/stills/heart-light.webp">
     <source media="(prefers-color-scheme: dark)" srcset="assets/heart-dark.webp">
@@ -107,7 +107,7 @@ Every object has a front, a back and sides. You can turn it and zoom in.
   </picture></a>
 </p>
 
-<p align="center"><b><a href="https://darrenchan99.github.io/unscribble/#heart">Turn the heart yourself</a></b></p>
+<p align="center"><b><a href="https://unscribble.vercel.app/#heart">Turn the heart yourself</a></b></p>
 
 ## Works great for diagrams
 
@@ -163,7 +163,7 @@ Ask for a change, or open it in Excalidraw and move things yourself. Export it a
 
 ## Learn anything by guessing first
 
-Uses the Socratic method to teach you new concepts with stunning visuals. Type **`/explain`** and a topic.
+Uses the <ins>Socratic method</ins> to teach you new concepts with stunning visuals. Type **`/explain`** and a topic.
 
 <p align="center">
   <picture>
@@ -174,7 +174,7 @@ Uses the Socratic method to teach you new concepts with stunning visuals. Type *
   </picture>
 </p>
 
-Try a lesson: [gradient descent](https://darrenchan99.github.io/unscribble/demos/explain-gradient-descent.html) · [the moon](https://darrenchan99.github.io/unscribble/demos/explain-moon.html) · [a neuron](https://darrenchan99.github.io/unscribble/demos/explain-neuron.html) · [how a key opens a lock](https://darrenchan99.github.io/unscribble/demos/explain-pin-tumbler-lock.html) · [a four-stroke engine](https://darrenchan99.github.io/unscribble/demos/explain-four-stroke-engine.html)
+Try a lesson: [gradient descent](https://unscribble.vercel.app/demos/explain-gradient-descent.html) · [the moon](https://unscribble.vercel.app/demos/explain-moon.html) · [a neuron](https://unscribble.vercel.app/demos/explain-neuron.html) · [how a key opens a lock](https://unscribble.vercel.app/demos/explain-pin-tumbler-lock.html) · [a four-stroke engine](https://unscribble.vercel.app/demos/explain-four-stroke-engine.html)
 
 ## Improvements over an image model
 
@@ -207,17 +207,17 @@ Want one very detailed picture that you won't change? An image model is a good c
 Click one to turn it.
 
 <p align="center">
-  <a href="https://darrenchan99.github.io/unscribble/demos/neural-network.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/neural-network-dark.webp"><img src="assets/neural-network-light.webp" alt="A trained network reading a handwritten 3, lighting up layer by layer" width="49%"></picture></a>
-  <a href="https://darrenchan99.github.io/unscribble/demos/turbocharger.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/turbocharger-dark.webp"><img src="assets/turbocharger-light.webp" alt="A turbocharger cut open, exhaust on one side and fresh air on the other" width="49%"></picture></a>
-  <a href="https://darrenchan99.github.io/unscribble/demos/watch.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/watch-dark.webp"><img src="assets/watch-light.webp" alt="A watch pulled apart into case, dial and gears" width="49%"></picture></a>
-  <a href="https://darrenchan99.github.io/unscribble/demos/planetary-gearbox.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planetary-gearbox-dark.webp"><img src="assets/planetary-gearbox-light.webp" alt="A sun gear driving three planets inside a fixed ring" width="49%"></picture></a>
-  <a href="https://darrenchan99.github.io/unscribble/demos/stirling-engine.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stirling-engine-dark.webp"><img src="assets/stirling-engine-light.webp" alt="Two pistons driving one crank" width="49%"></picture></a>
-  <a href="https://darrenchan99.github.io/unscribble/demos/robot-dog.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/robot-dog-dark.webp"><img src="assets/robot-dog-light.webp" alt="A robot dog in mid-step" width="49%"></picture></a>
-  <a href="https://darrenchan99.github.io/unscribble/demos/tesseract.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tesseract-dark.webp"><img src="assets/tesseract-light.webp" alt="The 3D shadow of a turning four-dimensional cube" width="49%"></picture></a>
-  <a href="https://darrenchan99.github.io/unscribble/demos/harmonic-drive.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/harmonic-drive-dark.webp"><img src="assets/harmonic-drive-light.webp" alt="A strain wave gear with a flexing cup" width="49%"></picture></a>
+  <a href="https://unscribble.vercel.app/demos/neural-network.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/neural-network-dark.webp"><img src="assets/neural-network-light.webp" alt="A trained network reading a handwritten 3, lighting up layer by layer" width="49%"></picture></a>
+  <a href="https://unscribble.vercel.app/demos/turbocharger.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/turbocharger-dark.webp"><img src="assets/turbocharger-light.webp" alt="A turbocharger cut open, exhaust on one side and fresh air on the other" width="49%"></picture></a>
+  <a href="https://unscribble.vercel.app/demos/watch.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/watch-dark.webp"><img src="assets/watch-light.webp" alt="A watch pulled apart into case, dial and gears" width="49%"></picture></a>
+  <a href="https://unscribble.vercel.app/demos/planetary-gearbox.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planetary-gearbox-dark.webp"><img src="assets/planetary-gearbox-light.webp" alt="A sun gear driving three planets inside a fixed ring" width="49%"></picture></a>
+  <a href="https://unscribble.vercel.app/demos/stirling-engine.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stirling-engine-dark.webp"><img src="assets/stirling-engine-light.webp" alt="Two pistons driving one crank" width="49%"></picture></a>
+  <a href="https://unscribble.vercel.app/demos/robot-dog.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/robot-dog-dark.webp"><img src="assets/robot-dog-light.webp" alt="A robot dog in mid-step" width="49%"></picture></a>
+  <a href="https://unscribble.vercel.app/demos/tesseract.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tesseract-dark.webp"><img src="assets/tesseract-light.webp" alt="The 3D shadow of a turning four-dimensional cube" width="49%"></picture></a>
+  <a href="https://unscribble.vercel.app/demos/harmonic-drive.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/harmonic-drive-dark.webp"><img src="assets/harmonic-drive-light.webp" alt="A strain wave gear with a flexing cup" width="49%"></picture></a>
 </p>
 
-[See them all on one sheet of paper](https://darrenchan99.github.io/unscribble/), or read [the files behind them](examples).
+[See them all on one sheet of paper](https://unscribble.vercel.app/), or read [the files behind them](examples).
 
 ## Create short videos
 

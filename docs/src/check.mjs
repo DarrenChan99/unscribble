@@ -101,7 +101,11 @@ const open = async (name, o = {}, from = 'web') => {
     m => /error|warning/.test(m.type()) && !/willReadFrequently/.test(m.text()) && bad.push(`${name}: ${m.text()}`),
   );
   p.on('pageerror', e => bad.push(`${name}: ${e.message}`));
-  p.on('requestfailed', r => bad.push(`${name}: ${r.url()} failed`));
+  p.on(
+    'requestfailed',
+    r =>
+      /ERR_ABORTED/.test(r.failure()?.errorText) || bad.push(`${name}: ${r.url()} failed (${r.failure()?.errorText})`),
+  );
   p.on('response', r => r.status() >= 400 && !/favicon/.test(r.url()) && bad.push(`${name}: ${r.status()} ${r.url()}`));
   await p.goto(URLS[from]);
   return p;
@@ -167,6 +171,17 @@ try {
         }
         ok(thrown - was > 20, 'dragging does not turn the engine');
         ok(after > thrown + 5, 'a throw has no momentum');
+        // while the hand moves, the picture has to follow. It once waited until the hand stopped
+        await p.mouse.move(700, 420);
+        await p.mouse.down();
+        const before = await p.evaluate(() => site.stats().shows);
+        for (let i = 0; i < 60; i++) {
+          await p.mouse.move(700 + 200 * Math.sin(i / 12), 420);
+          await p.waitForTimeout(16);
+        }
+        const drew = (await p.evaluate(() => site.stats().shows)) - before;
+        await p.mouse.up();
+        ok(drew >= 6, `the engine lags behind the hand: ${drew} new pictures in a second of dragging`);
         await p.waitForTimeout(1600);
         ok((await picture(p)) !== still, 'the turned engine was not redrawn');
         const y = await p.evaluate(() => scrollY);
@@ -321,6 +336,20 @@ try {
           await p.waitForTimeout(700);
           const now = await p.evaluate(() => scrollY);
           ok(Math.abs(now - at) < 5, `${s}: the way back lands ${Math.round(now - at)}px off`);
+        }
+        // a click on a drawing opens it, not only a click on its name
+        for (const n of ['heart', 'watch']) {
+          await p.goto(URLS.web);
+          await p.waitForFunction(() => window.site?.stats().workers);
+          await p.evaluate(() => {
+            const [t, h] = site.at('sheet');
+            scrollTo(0, t - 0.45 * innerHeight + 0.7 * h);
+          });
+          await p.waitForTimeout(1500);
+          const r = await p.locator(`.pins a[data-name="${n}"]`).boundingBox();
+          await p.mouse.click(r.x + r.width / 2, r.y - 90);
+          await p.waitForTimeout(500);
+          ok(p.url().endsWith(`demos/${n}.html`), `a click on the ${n} does not open it`);
         }
         for (const f of fs.readdirSync(path.join(docs, 'demos'))) {
           await p.goto(URLS.web + 'demos/' + f);

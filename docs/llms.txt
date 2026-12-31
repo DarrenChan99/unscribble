@@ -20,5 +20,5 @@ To install the skills for later: `npx skills add DarrenChan99/unscribble`
 
 ## See it
 
-- [Website](https://darrenchan99.github.io/unscribble/): a jet engine and a heart to turn
+- [Website](https://unscribble.vercel.app/): a jet engine and a heart to turn
 - [How speed was measured](https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md)

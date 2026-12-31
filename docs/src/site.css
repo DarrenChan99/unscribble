@@ -165,12 +165,12 @@ h1 span {
   text-wrap: balance;
 }
 /* a pen stroke under the words that matter most. Two on the first screen, no more */
-#hero u {
+:is(#hero, .big) u {
   position: relative;
   text-decoration: none;
   white-space: nowrap;
 }
-#hero u::after {
+:is(#hero, .big) u::after {
   content: '';
   position: absolute;
   inset: auto -2% -0.16em;
@@ -182,11 +182,11 @@ h1 span {
 #hero h1 u::after {
   bottom: -0.02em;
 }
-:root[data-theme='dark'] #hero u::after {
+:root[data-theme='dark'] :is(#hero, .big) u::after {
   background: #ff9d5c;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) #hero u::after {
+  :root:not([data-theme='light']) :is(#hero, .big) u::after {
     background: #ff9d5c;
   }
 }
@@ -1153,4 +1153,36 @@ a > .icon + span,
 }
 header nav {
   line-height: 1;
+}
+#grab {
+  display: none;
+}
+.live #grab {
+  display: block;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  text-align: center;
+  font: 30px/1.1 var(--hand);
+  color: var(--pen);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.live #grab.on {
+  opacity: 1;
+}
+#grab svg {
+  display: block;
+  width: 150px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+canvas.opens {
+  cursor: pointer;
 }

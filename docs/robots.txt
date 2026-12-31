@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://darrenchan99.github.io/unscribble/sitemap.txt
+Sitemap: https://unscribble.vercel.app/sitemap.txt

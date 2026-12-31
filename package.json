@@ -28,7 +28,7 @@
     "type": "git",
     "url": "git+https://github.com/DarrenChan99/unscribble.git"
   },
-  "homepage": "https://darrenchan99.github.io/unscribble/",
+  "homepage": "https://unscribble.vercel.app/",
   "keywords": [
     "agent-skills",
     "claude-code",
