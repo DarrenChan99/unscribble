@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks the built site in a real browser: node docs/src/check.mjs   Name parts to run only those: story first question sizes plain links center heart. Exit 1 if something is wrong.
+// Checks the built site in a real browser: node docs/src/check.mjs   Name parts to run only those: story first question sizes plain weak links center heart. Exit 1 if something is wrong.
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -322,6 +322,57 @@ try {
             ok(imgs > 10, `${name}: drawings missing`);
             for (let i = 0; i < imgs; i++) await p.locator('.world img').nth(i).scrollIntoViewIfNeeded();
           }
+      },
+    ],
+    [
+      'weak',
+      async () => {
+        // something is missing or breaks: the words and the finished pictures have to be there
+        const worker = code => `{ const B = Blob; window.Blob = function (a, o) { return new B([${code}], o); }; }`;
+        for (const [name, code, stop] of [
+          ['site.js is blocked', '', '**/site.js'],
+          ['engine.js is blocked', '', '**/engine.js'],
+          ['no WebAssembly', 'delete window.WebAssembly'],
+          ['the workers crash', worker(`'throw Error()'`)],
+          ['the workers cannot draw', worker(`'delete self.WebAssembly;', ...a`)],
+        ]) {
+          const c = await b.newContext({ viewport: { width: 1440, height: 900 } }),
+            p = await c.newPage();
+          if (stop) await p.route(stop, r => r.abort());
+          await p.addInitScript(code);
+          await p.goto(URLS.web);
+          await p.waitForFunction(() => !document.documentElement.className, null, { timeout: 15000 }).catch(() => {});
+          const s = await p.evaluate(() => ({
+            hidden: [...document.querySelectorAll('.world h2, .world .say p:not(.on, .answer)')].filter(
+              e => !e.offsetHeight || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
+            ).length,
+            pictures: [...document.querySelectorAll('.world picture img')].filter(e => e.offsetHeight).length,
+          }));
+          ok(!s.hidden && s.pictures > 10, `${name}: ${s.hidden} hidden texts, ${s.pictures} pictures`);
+          await c.close();
+        }
+        // one slow worker: after a turn, the exact picture still follows
+        const c = await b.newContext({ viewport: { width: 1440, height: 900 } }),
+          p = await c.newPage();
+        await p.addInitScript(
+          `Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 2 });` +
+            worker(
+              `...a, ';const go = self.onmessage; self.onmessage = e => { const t = performance.now() + 120; while (performance.now() < t); go(e); }'`,
+            ),
+        );
+        await p.goto(URLS.web);
+        await p.waitForFunction(() => window.site?.stats().shows);
+        await go(p, 'you', 0.4);
+        for (let i = 0; i < 6; i++) {
+          await p.mouse.move(800, 400);
+          await p.mouse.down();
+          for (let k = 1; k < 12; k++) await p.mouse.move(800 + k * (9 + i), 400 + k);
+          await p.mouse.up();
+          await p
+            .waitForFunction(() => site.ready(), null, { timeout: 6000 })
+            .catch(() => bad.push('a slow computer never gets the exact picture after a turn'));
+        }
+        await c.close();
       },
     ],
     [

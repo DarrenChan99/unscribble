@@ -48,13 +48,21 @@ const jet = { name: 'jet-engine', reach: REACH.apart, yaw: 0, pitch: 0, vy: 0, v
     vp: 0,
   })),
   all = [jet, ...stops];
-let W, H, D, tall, pitch /* where the words on the first screen end */, sheet, sections, colors, theme;
+let W,
+  H,
+  D /* canvas dots per page dot right now */,
+  sharp /* and at rest */,
+  tall,
+  pitch /* where the words on the first screen end */,
+  sheet,
+  sections,
+  colors,
+  theme;
 function layout() {
   W = innerWidth;
   H = innerHeight;
-  D = min(2, devicePixelRatio || 1);
-  canvas.width = round(canvas.clientWidth * D);
-  canvas.height = round(canvas.clientHeight * D);
+  D = sharp = min(2, devicePixelRatio || 1);
+  size();
   tall = W < 820 || W < H;
   pitch = $('.pitch').offsetTop + $('.pitch').offsetHeight;
   CELL[0] = tall ? clamp((W / (H - 126)) * 2700, 1200, 2100) : 1200;
@@ -98,9 +106,15 @@ function layout() {
   shots = camera();
   for (const s of all) s.small = null;
 }
+const size = () => {
+  canvas.width = round(canvas.clientWidth * D);
+  canvas.height = round(canvas.clientHeight * D);
+  drawn = '';
+};
 const canvas = $('canvas'),
   at = {};
-let ctx = canvas.getContext('2d'),
+let drawn = '' /* what is on the canvas now */,
+  ctx = canvas.getContext('2d'),
   end = 0,
   shots;
 /** Scroll position to T: 3.5 is halfway through section 3. A section starts when its top is 45% up the screen. */
@@ -273,8 +287,11 @@ function look(T) {
 // ---- frames: pen strokes for one pose, worked out by the engine on other threads and kept
 const frames = new Map(),
   busy = new Map(),
-  workers = [];
+  workers = [],
+  most = navigator.deviceMemory <= 4 ? 240 : 520; // frames to keep. A frame is about 250 KB
 let ms = 30,
+  failed = 0,
+  dead = false,
   asked = 0,
   shows = 0,
   views = 0;
@@ -310,6 +327,7 @@ function pose(s, T, hand = true) {
 }
 const keyOf = (s, p) =>
   `${theme} ${s.name} ${p.yaw} ${p.pitch} ${p.cut ?? ''} ${Object.values(p.v)} ${p.tint ? 1 : ''}${p.fast ? 'f' : ''}`;
+const keep = () => (tall ? min(300, most) : most);
 const have = key => {
   const f = frames.get(key);
   if (f) {
@@ -319,6 +337,7 @@ const have = key => {
   return f;
 }; // the newest go last, so the oldest are dropped
 function want(list) {
+  if (document.hidden) return;
   // give every free worker the first thing nobody has done
   for (const w of workers)
     if (!w.job) {
@@ -329,30 +348,66 @@ function want(list) {
       w.of = [s, !!p.tint, ++asked];
       busy.set(key, w);
       w.postMessage({ id: key, name: s.name, pose: p, theme, fast: p.fast });
+      // the second wait is for a computer that just woke up: its answers come after the timers
+      w.late = setTimeout(() => {
+        w.late = setTimeout(lose, 2000, w);
+      }, 15000);
     }
 }
-function hire() {
-  const src = URL.createObjectURL(new Blob([`(${window.DRAW})()`], { type: 'text/javascript' })),
-    n = clamp((navigator.hardwareConcurrency || 4) >> 1, 1, 4);
+/** A worker that crashed or went silent is replaced. After three failures in a row the page stops trying. */
+function lose(w) {
+  if (dead || !workers.includes(w)) return;
+  clearTimeout(w.late);
+  w.terminate();
+  busy.delete(w.job);
+  workers.splice(workers.indexOf(w), 1);
+  if (++failed > 2) return plain();
+  hire(1);
+  wake();
+}
+/** No drawing is possible here: show the words with the finished pictures, like without scripts. */
+function plain() {
+  if (dead) return;
+  dead = true;
+  for (const w of workers) {
+    clearTimeout(w.late);
+    w.terminate();
+  }
+  document.documentElement.className = '';
+  for (const s of sections) {
+    s.say?.removeAttribute('style');
+    s.type?.(2);
+    s.chat?.(1);
+  }
+  typers[0](2);
+  $('.pins').removeAttribute('style');
+}
+let code;
+function hire(n) {
+  const src = (code ??= URL.createObjectURL(new Blob([`(${window.DRAW})()`], { type: 'text/javascript' })));
   for (let i = 0; i < n; i++) {
     const w = new Worker(src);
+    w.onerror = () => lose(w);
     w.onmessage = ({ data }) => {
+      clearTimeout(w.late);
       w.job = null;
       busy.delete(data.id);
       ms = lerp(ms, data.ms, 0.1);
       $('#views').textContent = ++views;
+      frames.set(data.id, data.frame); // an empty one too, so that it isn't asked for again and again
+      if (!data.frame && ++failed > 2) return plain();
       if (data.frame) {
-        frames.set(data.id, data.frame);
+        failed = 0;
         // the hand has moved on by now, but this is still the newest view there is
         const [s, tint, n] = w.of;
         if ((s.held || s.vy || s.vp) && !tint && n > (s.newest || 0)) {
           s.last = data.frame;
           s.newest = n;
         }
-        if (frames.size > (tall ? 300 : 520)) frames.delete(frames.keys().next().value);
+        if (frames.size > keep()) frames.delete(frames.keys().next().value);
       }
       if (!asleep || todo.some(([, , k]) => k === data.id)) wake();
-      else want(ahead(timeAt(y), dir));
+      else want([...todo, ...ahead(timeAt(y), dir)]); // what is on screen first: with one busy worker it may not have been asked for yet
     };
     workers.push(w);
   }
@@ -687,7 +742,7 @@ function ahead(T, dir) {
       visit(T + dir * k * hop * 0.012);
       if (k < 8) visit(T - dir * k * hop * 0.012);
     }
-  return out;
+  return out.slice(0, keep() * 0.7); // never more than fits, or it would draw for ever
 }
 /** The others stay off the paper until the whole sheet comes into view. */
 const near = (s, T) => (s === jet ? 1 : clamp((T - at.sheet) * 5));
@@ -711,6 +766,8 @@ const spanOf = f =>
     }
     return [l, r, b];
   })());
+let made = 0;
+const num = f => (f.num ??= ++made);
 /** The arrow that says it turns. It goes at the first touch. */
 let touched = false;
 function grab(T, x, y) {
@@ -719,16 +776,16 @@ function grab(T, x, y) {
   e.style.transform = `translate(${x.toFixed(1)}px,${min(y, H - 84).toFixed(1)}px) translateX(-50%)`;
 }
 function paint(T) {
+  const settled = !again;
   todo = [];
   again = false;
   cam = look(T);
   const g = ctx,
     { x, y, z } = cam;
-  g.setTransform(D, 0, 0, D, 0, 0);
-  paper(cam);
   const page = (s, [a, b]) => [(s.left + a * s.k - x) * z + W / 2, (s.top + b * s.k - y) * z + H / 2],
     far = T > at.sheet;
   let pen = null;
+  const pics = [];
   lookedAt = [];
   for (const s of all) {
     const R = s.reach,
@@ -753,10 +810,33 @@ function paint(T) {
       const [p, q, w] = spanOf(f);
       grab(T, page(s, [(p + q) / 2, 0])[0], page(s, [0, w])[1] + 22);
     }
+    pics.push([s, f, full, u, seen]);
+  }
+  // the same picture as before is already there: a hand moves more often than a new view is ready
+  const now = [
+    theme,
+    D,
+    x,
+    y,
+    z,
+    ...[J.green, J.line, J.names, J.away].map(f => f(T)),
+    picked,
+    dim,
+    ...[at.learn, at.sheet, at.sheet + 0.1, at.sheet + 0.3].map(t => T > t),
+    ...pics.flatMap(([s, f, full, u, seen]) => [s.name, num(f), full && num(full), u, seen, !s.yaw && !s.pitch]),
+  ].join();
+  painted = !(settled && !again && now === drawn);
+  if (!painted) return;
+  drawn = now;
+  g.setTransform(D, 0, 0, D, 0, 0);
+  paper(cam);
+  for (const [s, f, full, u, seen] of pics) {
+    const R = s.reach,
+      home = s === jet;
     g.setTransform(D, 0, 0, D, 0, 0);
     if (far && !home && T > at.sheet + 0.3 && !s.yaw && !s.pitch) {
       // from high up, a small copy will do
-      const q = exp(shots.at(-1)[1][2]) * s.k * D,
+      const q = exp(shots.at(-1)[1][2]) * s.k * sharp,
         m = 40;
       if (s.small?.of !== f) {
         const c = document.createElement('canvas');
@@ -889,9 +969,46 @@ function labels(T, f, page) {
   }
 }
 
+// ---- a slow computer gets a coarser picture while things move, and the sharp one as soon as they stop
+let gap = 16,
+  soft = 0,
+  before = 0 /* the gap before the last step down */,
+  count = 0,
+  steady = false /* coarser didn't help, so don't */,
+  painted = false,
+  rested = false,
+  rest;
+const grain = () => (soft ? max(min(sharp, 0.7), sharp * (soft > 1 ? 0.5 : 0.7)) : sharp);
+function pace(t) {
+  if (!steady && painted && t > 0) {
+    gap = lerp(gap, min(t, 100), 0.1);
+    count++;
+    if (before && count > 20) {
+      if (gap > before * 0.85) {
+        soft--;
+        steady = true;
+      }
+      before = 0;
+    } else if (!before && count > 14 && gap > 26 && soft < 2) {
+      before = gap;
+      const d = grain();
+      soft++;
+      if (grain() === d) before = 0;
+      count = 0;
+    }
+  }
+  const d = rested ? sharp : grain();
+  if (d !== D) {
+    D = d;
+    size();
+  }
+}
+
 // ---- time
 function tick(now) {
+  if (dead) return;
   const dt = min(50, now - was || 16);
+  pace(now - was);
   was = now;
   y += (shown - y) * (1 - exp(-dt / 55));
   if (abs(shown - y) < 0.3) y = shown;
@@ -913,16 +1030,26 @@ function tick(now) {
   }
   paint(T);
   say(T);
-  if (workers.length) {
+  if (workers.some(w => !w.job)) {
     const hands = all.some(s => s.yaw || s.pitch);
     want([...todo, ...(hands && moving ? [] : ahead(T, dir))]);
   }
+  if (moving) rested = false;
   if (moving || again || typing()) requestAnimationFrame(tick);
-  else asleep = true;
+  else {
+    asleep = true;
+    clearTimeout(rest);
+    if (D < sharp)
+      rest = setTimeout(() => {
+        rested = true;
+        if (soft > 1) soft--; // maybe it was only busy for a moment
+        wake();
+      }, 120);
+  }
 }
 let dir = 1;
 const wake = () => {
-  if (asleep && y < end) {
+  if (asleep && !dead && y < end) {
     asleep = false;
     was = performance.now();
     requestAnimationFrame(tick);
@@ -1106,6 +1233,7 @@ canvas.onpointermove = e => {
   hand.far += hypot(dx, dy);
   if (hand.far < 4) return;
   touched = true;
+  rested = false;
   const s = hand.s;
   s.yaw += dx * k;
   s.pitch = clamp(s.pitch + dy * k * 0.6, -60, 60);
@@ -1203,7 +1331,8 @@ if (navigator.share)
   };
 
 // ---- the lesson. On a big enough screen the picture of it becomes the real thing, just before it is needed
-/** Swap a picture for the real page when it comes near. */
+let moved = 0;
+/** Swap a picture for the real page when it comes near and the page stands still. */
 const putLive = (at, src, title) =>
   at &&
   new IntersectionObserver(
@@ -1213,15 +1342,30 @@ const putLive = (at, src, title) =>
       const f = document.createElement('iframe');
       f.src = src;
       f.title = title;
-      at.replaceWith(f);
+      // its first drawing can take a slow computer seconds, so not while the page is moving
+      (function swap() {
+        if (performance.now() - moved < 200) setTimeout(swap, 100);
+        else at.replaceWith(f);
+      })();
     },
     { rootMargin: '900px' },
   ).observe(at);
-if (innerWidth >= 820 && !matchMedia('(pointer: coarse)').matches)
+if (window.WebAssembly && innerWidth >= 820 && !matchMedia('(pointer: coarse)').matches) {
+  // its picture is 0.8 MB and would only be thrown away
+  for (const e of document.querySelectorAll('.window a :is(source, img)'))
+    e[e.localName === 'img' ? 'src' : 'srcset'] = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'/%3E";
   putLive($('.window a'), $('.window a')?.href, 'A lesson about gradient descent');
-putLive($('.turner a'), 'demos/heart-live.html', 'A heart to turn'); // on phones too: up and down still scrolls the page
+}
+if (window.WebAssembly) putLive($('.turner a'), 'demos/heart-live.html', 'A heart to turn'); // on phones too: up and down still scrolls the page
 
-addEventListener('scroll', reading, { passive: true });
+addEventListener(
+  'scroll',
+  () => {
+    moved = performance.now();
+    reading();
+  },
+  { passive: true },
+);
 reading();
 
 // ---- start
@@ -1235,7 +1379,8 @@ const ink = () => {
   );
   for (const s of all) s.last = s.lastTint = s.small = null;
 };
-if (live) {
+if (live && !ctx) document.documentElement.className = '';
+else if (live) {
   ink();
   for (const s of all) s.pin = $(`.pins a[data-name="${s.name}"]`);
   layout();
@@ -1254,6 +1399,7 @@ if (live) {
   if (y > 8) born -= 5000;
   let size = [innerWidth, innerHeight];
   const fit = () => {
+    if (dead) return;
     const T = timeAt(y),
       old = sections;
     if (innerWidth === size[0] && abs(innerHeight - size[1]) < 130 && tall) return;
@@ -1274,22 +1420,19 @@ if (live) {
     wake();
   });
   wake();
-  document.fonts.ready.then(wake);
-  const s = document.createElement('script');
-  s.src = 'engine.js';
-  s.onload = () => {
-    try {
-      hire();
-      wake();
-    } catch (e) {
-      console.error(e);
-      document.documentElement.className = '';
-    }
-  };
-  s.onerror = () => {
-    document.documentElement.className = '';
-  };
-  document.head.append(s);
+  document.fonts.ready.then(() => {
+    drawn = '';
+    wake();
+  });
+  canvas.addEventListener('contextrestored', () => {
+    drawn = '';
+    wake();
+  });
+  document.addEventListener('visibilitychange', wake);
+  window.ENGINE.then(() => {
+    hire(clamp((navigator.hardwareConcurrency || 4) >> 1, 1, 4));
+    wake();
+  }).catch(plain);
 }
 /** The drawing on screen now, finished, as a see-through picture for readers without scripts. */
 function still(words, name) {
@@ -1340,13 +1483,13 @@ window.site = {
   still,
   chat: u => chats[0][1](u),
   part: (x, y) => partAt(x, y)?.[1],
-  ready: () => todo.length > 0 && todo.every(([, , k]) => frames.has(k)),
+  ready: () => D === sharp && todo.length > 0 && todo.every(([, , k]) => frames.has(k)),
   at: id => {
     const s = sections[at[id]];
     return [s.top, s.h];
   },
   opens: (x, y) => drawingAt(x, y)?.name,
-  stats: () => ({ ms, shows, kept: frames.size, workers: workers.length }),
+  stats: () => ({ ms, shows, kept: frames.size, workers: workers.length, grain: D / sharp }),
   T: () => timeAt(y),
   hand: () => [jet.yaw, jet.pitch],
 };

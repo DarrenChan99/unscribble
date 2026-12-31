@@ -193,7 +193,7 @@ fs.writeFileSync(path.join(docs, 'index.html'), html);
       .replace(
         '</body>',
         () =>
-          `<script>for (const e of ['pointerdown', 'keydown']) addEventListener(e, a => { if (a.key !== 'Tab') document.getElementById('cue').className = 'gone'; }); document.querySelector('svg').setAttribute('aria-label', 'A hand-drawn heart. Drag it, or press the arrow keys, to turn it.');</script></body>`,
+          `<script>for (const e of ['pointerdown', 'keydown']) addEventListener(e, a => { if (a.key !== 'Tab') document.getElementById('cue').className = 'gone'; }); new IntersectionObserver(E => document.getElementById('cue').classList.toggle('away', !E.at(-1).isIntersecting)).observe(document.getElementById('cue')); document.querySelector('svg').setAttribute('aria-label', 'A hand-drawn heart. Drag it, or press the arrow keys, to turn it.');</script></body>`,
       ),
   );
 }
@@ -249,7 +249,17 @@ for (const f of fs.readdirSync(path.join(docs, 'demos')).filter(f => f.endsWith(
     what = subject[f.slice(0, -5)] ?? (f.startsWith('explain-') ? page.match(/<title>([^<|]*?)(?::|<)/)[1] : ''),
     kind = f.startsWith('explain-') ? 'interactive lesson' : 'hand-drawn diagram';
   // a search result names the subject. The drawing's own sentence goes under it
-  let whole = page.slice(0, end) + home + page.slice(end);
+  const name = f === 'jet-engine.html' ? 'apart' : f.slice(0, -5).replace('-live', ''),
+    flat = fs.existsSync(path.join(docs, `stills/${name}-light.webp`)); // lazy: it only loads if it is shown
+  let whole =
+    page.slice(0, end) +
+    home.replace(
+      '<!--picture-->',
+      flat
+        ? `<picture><source media="(prefers-color-scheme: dark)" srcset="../stills/${name}-dark.webp"><img loading="lazy" src="../stills/${name}-light.webp" width="1000" height="640" alt="${what || 'a hand-drawn heart'}"></picture>`
+        : '',
+    ) +
+    page.slice(end);
   if (what && !whole.includes('| Unscribble</title>'))
     whole = whole.replace(
       /<title>([^<]*)<\/title>/,

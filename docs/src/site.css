@@ -410,7 +410,7 @@ html:not(.live) #hero {
   padding-top: 132px;
   padding-bottom: 8px;
 }
-html:not(.live) .world picture img {
+html:not(.live) .world picture img:not(.tag) {
   display: block;
   width: 100%;
   height: auto;
