@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not on this sheet: Unscribble</title>
+<style>
+@font-face { font-family: Excalifont; src: url(/excalifont.woff2) format('woff2'); font-display: swap }
+:root { color-scheme: light dark; --paper: #fffaf0; --rule: #f3ebdb; --ink: #202124; --pen: #1864ab }
+@media (prefers-color-scheme: dark) { :root { --paper: #191b20; --rule: #24272e; --ink: #f1eee4; --pen: #7cc8ff } }
+body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 14px; padding: 24px; box-sizing: border-box; color: var(--ink); font: 24px/1.4 Excalifont, 'Comic Sans MS', cursive; background: linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 40px 40px var(--paper) }
+h1 { margin: 0; font-size: clamp(38px, 7vw, 72px); font-weight: 400; line-height: 1.05 } p { margin: 0 } a { color: var(--pen) }
+</style>
+<h1>Nothing is drawn here.</h1>
+<p>The page moved, or the link has a typo. <a href="/">Back to the start</a></p>
+</html>
