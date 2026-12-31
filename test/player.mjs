@@ -380,7 +380,10 @@ async function faults(f) {
         );
         await pg.reload();
         await pg.waitForFunction(() => window.lesson);
-        check('a refresh comes back to the same place', await soon(async () => Math.abs((await T(pg)) - at) < 0.1));
+        const back = await soon(async () => Math.abs((await T(pg)) - at) < 0.1);
+        check('a refresh comes back to the same place', back);
+        if (!back)
+          console.log(`  left at ${at}, came back at ${await T(pg)}`, await pg.evaluate(() => ({ ...localStorage })));
         if (q?.predict)
           check(
             'and to the same answers',
