@@ -3,7 +3,7 @@
   "displayName": "Unscribble",
   "owner": "DarrenChan99",
   "version": "0.1.0",
-  "description": "We taught your agent to draw. Now it can teach you. Hand-drawn 3D pictures you can take apart, and lessons that ask you questions back.",
+  "description": "Your AI can now draw. It can teach you, too. Hand-drawn 3D pictures you can take apart, and lessons that ask you questions back.",
   "type": "module",
   "bin": {
     "unscribble": "cli.mjs"

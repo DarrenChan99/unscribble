@@ -12,7 +12,7 @@ export function engine(theme) {
 export function banner(theme, jetSvg, word, social = false) {
   const dark = theme === 'dark', color = dark ? chalk : ink, blue = dark ? '#81c7ff' : '#1967ac';
   const w = social ? 1280 : 1191, h = social ? 640 : 552, x = social ? 64 : 44, y = social ? 64 : 20;
-  const lines = ['We taught your', 'agent to draw.', 'Now it can', 'teach you.'];
+  const lines = ['Your AI can', 'now draw.', 'It can teach', 'you, too.'];
   const title = `<g transform="translate(${x} ${y})">
     <g transform="translate(-2 24)">${word.mark}</g>
     <svg x="109" y="48" width="430" height="98" viewBox="0 0 ${word.width} ${word.height}" preserveAspectRatio="xMinYMin meet">${word.svg}</svg>

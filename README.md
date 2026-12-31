@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
-    <img src="assets/banner-light.webp" alt="Unscribble. We taught your agent to draw. Now it can teach you. A hand-drawn jet engine, pulled apart." width="100%">
+    <img src="assets/banner-light.webp" alt="Unscribble. Your AI can now draw. It can teach you, too. A hand-drawn jet engine, pulled apart." width="100%">
   </picture>
 </p>
 
@@ -37,9 +37,9 @@ You can also ask for a short lesson.
   </picture>
 </p>
 
-## Fast on any machine, with any AI provider
+## Runs on your own computer, with any AI provider
 
-The drawing engine is small and runs on your own computer.
+The drawing engine is small, with no image model behind it.
 
 <p align="center">
   <picture>
