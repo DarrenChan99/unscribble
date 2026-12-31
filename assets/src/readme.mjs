@@ -378,14 +378,17 @@ const DRAW = {
           ],
           { width: 3 },
         );
-      else
+      else {
+        // halfway between the last word and the bulb's rays
+        const mid = (x + 124 + measure('It asks, and you guess', z + 6) + x2 - 2) / 2;
         d.freeArrow(
           [
-            [x + w - 62, y - 76],
-            [x2 - 26, y - 76],
+            [mid - 42, y - 76],
+            [mid + 42, y - 76],
           ],
           { width: 3 },
         );
+      }
     },
     {
       over: (phone, theme) =>
