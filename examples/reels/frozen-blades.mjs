@@ -64,10 +64,10 @@ export default {
     { id: 'click', say: "But a camera doesn't watch. It takes photos, thirty every second.", show: 'A camera only\n*blinks*', hold: .3 },
     { id: 'land', say: 'And between two photos, each blade lands right where the next one was!', show: 'Photo 2 looks\nlike *photo 1*', hold: .7 },
     { id: 'red', say: 'Paint one red, and you catch it. It never stopped!', show: 'Paint one\n*red*', hold: .5 },
-    { id: 'short', say: 'Now spin a touch slower. Each blade lands just short.', show: 'A bit slower:\n*just short*', hold: .4 },
+    { id: 'short', say: "Now spin it a touch slower, and each blade lands just short.", show: 'A bit slower:\n*just short*', hold: .4 },
     { id: 'back', say: 'So play it back, and the whole thing runs backward!', show: 'And it runs\n*backward!*', hold: 1.5 },
-    { id: 'name', say: "Too few looks, wrong story. That's called aliasing.", name: ['aliasing', .62], show: 'Too few looks,\n*wrong* story', hold: .4 },
-    { id: 'try', say: 'Try it! Film a fan slowing down. Watch it freeze, then creep backward.', show: 'Film a fan\n*slowing down*', hold: .9 },
+    { id: 'name', say: "When you take too few looks, you see the wrong story. That's called aliasing.", name: ['aliasing', .62], show: 'Too few looks,\n*wrong* story', hold: .4 },
+    { id: 'try', say: "Try it! Film a fan as it slows down, and watch it freeze, then creep backward.", show: 'Film a fan\n*slowing down*', hold: .9 },
     { id: 'loop', say: 'So when your friend asks,', show: 'So when your\nfriend *asks...*', hold: .15 },
   ],
   draw(d, v, b, t) {

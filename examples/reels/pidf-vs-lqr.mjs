@@ -51,12 +51,12 @@ export default {
   caption: 'The smartest controller is the simplest one that does the job.\n\nAll of this is simulated, slowed down in places: a 1 kg cart, 200 g on a 50 cm stick, a motor that pushes 12 newtons at most, and the same tap for everyone. Fixing misses alone left the cart up to 6.4 cm off its flag. Adding the push ahead, called feedforward, cut that to 0.7 cm, even with the weight 10% wrong. (It can only plan for moves you know about, not a surprise tap.) On the stick, one PID that sees only the lean lets the cart roll off a 2 m table. LQR (linear quadratic regulator) uses a model to work out all its gains at once. To be fair to PID: two of them stacked did just as well here, after we searched 750 sets of gains. And with the secretly longer stick, LQR fell while the simple PID kept it up. Our numbers are examples, and PIDF gains were found by search too.\n\nWhat would you put a controller on first?',
   beats: [
     { id: 'hook', say: "What's the smartest way to control a robot?", show: 'The *smartest* way\nto control a robot?', size: 50, hold: .15 },
-    { id: 'miss', say: 'Keep this cart under the flag. Only fixing misses? Then it has to miss first!', show: 'It has to\n*miss* first', hold: .4 },
+    { id: 'miss', say: "Keep this cart under the flag. If you only fix misses, it has to miss first!", show: 'It has to\n*miss* first', hold: .4 },
     { id: 'ahead', say: "So push before the miss! That's PIDF, and F does most of the work.", show: 'Push *before*\nthe miss', name: ['PIDF', .42], hold: .7 },
-    { id: 'table', say: "Now add a stick, and tap it. Stick saved, but the cart rolls off the table!", show: 'It only sees\nthe *stick*', hold: .6 },
-    { id: 'both', say: 'LQR weighs stick and cart together. Same tap, and everything comes home!', show: 'Watch both,\nsave *both*', name: ['LQR', .04], hold: 2 },
+    { id: 'table', say: "Now add a stick, and tap it. The stick is saved, but the cart rolls off the table!", show: 'It only sees\nthe *stick*', hold: .6 },
+    { id: 'both', say: "LQR weighs stick and cart together. With the same tap, everything comes home!", show: 'Watch both,\nsave *both*', name: ['LQR', .04], hold: 2 },
     { id: 'fooled', say: 'But LQR trusts your math. Swap in a longer stick, and down it goes.', show: 'Wrong math?\n*Down* it goes', hold: .5 },
-    { id: 'pick', say: 'One thing to control? PIDF. Several, tangled together? LQR.', show: 'One, or\n*tangled?*', hold: .7 },
+    { id: 'pick', say: "To control one thing, use PIDF. For several things tangled together, use LQR.", show: 'One, or\n*tangled?*', hold: .7 },
     { id: 'loop', say: 'So when your friend asks,', show: 'So when your\nfriend *asks...*', hold: .15 },
   ],
   draw(d, v, b, t) {

@@ -82,12 +82,12 @@ export default {
   beats: [
     { id: 'hook', say: 'How does a chatbot know what to say next?', show: 'How does it know\nwhat to say *next?*', size: 50, hold: .15 },
     { id: 'read', say: 'This tiny one read a nursery rhyme, and counted which word follows which.', show: 'It read *one*\nnursery rhyme', hold: .3 },
-    { id: 'score', say: 'After "the", likely words score high. Rare ones score low.', show: 'Every word\ngets a *score*', hold: .5 },
+    { id: 'score', say: "After \"the\", likely words score high, and rare ones score low.", show: 'Every word\ngets a *score*', hold: .5 },
     { id: 'spin', say: "Then it spins a wheel! Likely words get bigger slices. That's called sampling.", name: ['sampling', .74], show: 'Then it\n*spins*', hold: .5 },
     { id: 'add', say: 'The winner joins the sentence. Then it spins again.', show: 'Add it.\nSpin *again*', hold: .5 },
-    { id: 'again', say: "And again! And again! One path, out of thousands.", show: 'One path, out\nof *thousands*', hold: 2 },
+    { id: 'again', say: "It does that again and again, and takes one path out of thousands.", show: 'One path, out\nof *thousands*', hold: 2 },
     { id: 'knob', say: "Turn one knob, and the slices even out. Strange words win more! That's temperature.", name: ['temperature', .8], show: 'Turn up the\n*strange*', hold: .5 },
-    { id: 'real', say: "Real chatbots usually spin too. So ask yours twice. New spin, and often a new answer!", show: "Ask *twice.*\nIt spins again", hold: .4 },
+    { id: 'real', say: "Real chatbots usually spin too. So ask yours twice, and you'll often get a new answer!", show: "Ask *twice.*\nIt spins again", hold: .4 },
     { id: 'loop', say: 'So when your friend asks,', show: 'So when your\nfriend *asks...*', hold: .15 },
   ],
   draw(d, v, b, t) {

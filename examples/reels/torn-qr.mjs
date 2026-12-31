@@ -56,12 +56,12 @@ export default {
   beats: [
     { id: 'hook', say: 'How does a torn QR code still scan?', show: 'How does a *torn*\nQR code still scan?', size: 50, hold: .2 },
     { id: 'word', say: "This one just says hello. And here's the whole word!", show: 'The whole word\nis *right here*', hold: .5 },
-    { id: 'rip', say: 'Now rip it right off. Your phone still reads it. What?!', show: 'Rip it off.\nStill *works?!*', hold: .6 },
-    { id: 'dots', say: "Here's the trick. Two dots make a line, so add spare dots on it.", show: 'Add\n*spare dots*', hold: .3 },
-    { id: 'lose', say: "Lose a few, even the real ones. The line's still there!", show: 'Lose some. The\n*line stays*', hold: .9 },
+    { id: 'rip', say: "Now rip a piece right off, and your phone still reads it!", show: 'Rip it off.\nStill *works?!*', hold: .6 },
+    { id: 'dots', say: "Here's the trick. Two dots make a line, so you can add spare dots along it.", show: 'Add\n*spare dots*', hold: .3 },
+    { id: 'lose', say: "Now you can lose a few, even the real ones, and the line is still there!", show: 'Lose some. The\n*line stays*', hold: .9 },
     { id: 'fix', say: 'These blue squares are the spare dots. Watch them rebuild the word!', show: 'The spares\n*rebuild* it', hold: 2.4 },
     { id: 'name', say: "That's called error correction. Just don't lose the three big corners.", name: ['error correction', .34], show: 'Keep the\n*big corners*', hold: .4 },
-    { id: 'use', say: 'Printing one for outside? Pick level H. It survives about thirty percent damage.', show: 'Outside?\nPick *level H*', hold: .6 },
+    { id: 'use', say: "If you print one for outside, pick level H. It survives about thirty percent damage.", show: 'Outside?\nPick *level H*', hold: .6 },
     { id: 'loop', say: 'So when your friend asks,', show: 'So when your\nfriend *asks...*', hold: .15 },
   ],
   draw(d, v, b, t) {

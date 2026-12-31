@@ -53,7 +53,7 @@ export default {
     { id: 'time', say: "It listens! Satellites keep shouting the time.", show: 'They shout\nthe *time*', hold: .3 },
     { id: 'late', say: "The shout arrives a bit late. Radio moves at light speed, so late means far.", show: 'Late\nmeans *far*', hold: .6 },
     { id: 'ring', say: "So you're somewhere on this ring.", show: 'Somewhere on\nthis *ring*', hold: 1.7 },
-    { id: 'three', say: 'Two satellites, two rings. Three should cross right at you.', show: 'Two rings.\n*Three.*', hold: .3 },
+    { id: 'three', say: "Two satellites give you two rings, and three should cross right at you.", show: 'Two rings.\n*Three.*', hold: .3 },
     { id: 'miss', say: "But they miss! Your phone's clock is cheap, and a thousandth of a second is three hundred kilometers.", show: 'But they\n*miss*', hold: .4 },
     { id: 'meet', say: "So it hears a fourth, and shifts its clock until all four meet.", show: 'Fix the clock.\nThey *meet*', hold: 2 },
     { id: 'name', say: "That's trilateration. So if your pin's lost, step outside. It needs four satellites.", name: ['trilateration', .12], show: "Lost? Give it\n*open sky*", hold: .6 },

@@ -42,13 +42,13 @@ export default {
   vars: {},
   beats: [
     { id: 'hook', say: 'How can three rings lose a direction?', show: 'How can 3 rings\n*lose* a direction?', size: 52, hold: .2 },
-    { id: 'free', say: 'Three rings, three ways to turn. This plane can point anywhere.', show: '3 rings,\n*3 turns*', hold: .5 },
-    { id: 'lock', say: 'Now point it straight up. Uh oh. The rings fold flat!', show: 'Point it up:\n*they fold flat*', hold: .7 },
-    { id: 'same', say: 'Turn the blue ring, it spins. Turn the gold ring... same spin!', show: 'Two rings,\n*one spin*', hold: 1.3 },
+    { id: 'free', say: "Three rings give you three ways to turn, so this plane can point anywhere.", show: '3 rings,\n*3 turns*', hold: .5 },
+    { id: 'lock', say: "Now point it straight up, and the rings fold flat!", show: 'Point it up:\n*they fold flat*', hold: .7 },
+    { id: 'same', say: "Turn the blue ring, and it spins. Turn the gold ring, and you get the same spin!", show: 'Two rings,\n*one spin*', hold: 1.3 },
     { id: 'lost', say: 'So nothing can tip it sideways. That direction is gone!', show: 'Tip sideways?\n*Nobody can*', hold: .7 },
     { id: 'near', say: 'Even close to it, the blue ring has to whip around like crazy.', show: 'Even *close*\nis trouble', hold: .7 },
     { id: 'name', say: "That's called gimbal lock. Apollo's moon lander flashed a warning at seventy degrees!", name: ['gimbal lock', .2], show: 'Apollo had a\n*warning* for it', hold: .5 },
-    { id: 'use', say: 'Coding a camera? Stop it just before straight up. Eighty-nine works.', show: 'Stop it\nat *89*', hold: .7 },
+    { id: 'use', say: "If you're coding a camera, stop it just before straight up. Eighty-nine degrees works.", show: 'Stop it\nat *89*', hold: .7 },
     { id: 'loop', say: 'So when your friend asks,', show: 'So when your\nfriend *asks...*', hold: .15 },
   ],
   draw(d, v, b, t) {

@@ -20,13 +20,13 @@ export default {
   caption: 'Sunday night, Earth flies through a trail of rocks. Most are smaller than a pea, and you can watch them burn.\n\nThis is the Quadrantid meteor shower. The peak is around 7:25 pm Pacific on January 3 (03:25 UTC on January 4), give or take a few hours. In North America, the best look is usually before dawn on Monday. Find a dark place, look up, and give your eyes 20 minutes. A perfect sky can reach about 80 an hour, and most of us will see fewer. No danger, only a good show. Who are you waking up for this?',
   vars: { fly: 0 },
   beats: [
-    { id: 'hook', say: 'Sunday, Earth flies through a trail of rocks.', show: '*Sunday*, Earth flies\nthrough a trail of *rocks*', size: 50, to: { fly: .34 }, steady: true, hold: .1 },
+    { id: 'hook', say: "This Sunday, Earth flies through a trail of rocks.", show: '*Sunday*, Earth flies\nthrough a trail of *rocks*', size: 50, to: { fly: .34 }, steady: true, hold: .1 },
     { id: 'pea', say: 'Most are smaller than a pea. Follow this one.', show: 'This one is smaller\nthan a *pea*', hold: .3 },
     { id: 'fast', say: "It's doing forty-one kilometers a second! That's L.A. to New York in a minute and a half.", show: 'L.A. to New York\nin *96 seconds*', hold: .2 },
     { id: 'hit', back: { mood: 'space', seed: 4, color: '#1d2f5e' }, say: "And then it hits our air!", show: 'Then it hits\n*our air*', hold: 1 },
     { id: 'boil', back: { mood: 'paint', seed: 6, color: '#2f5f8f' }, say: "It slams into the air so hard, the rock boils! That's the glow.", show: 'The rock\nstarts to *boil*', hold: .5 },
     { id: 'star', back: { mood: 'space', seed: 9, color: '#1f2f5c' }, say: "A second later, it's gone. And from down here, you see this.", show: 'And from\ndown *here*...', hold: 1.4 },
-    { id: 'crumb', back: { mood: 'space', seed: 9, color: '#1f2f5c' }, say: "Every streak is one crumb, a meteor. So find a dark spot, and give your eyes twenty minutes.", show: "Dark spot.\n*20 minutes*", hold: .6 },
+    { id: 'crumb', back: { mood: 'space', seed: 9, color: '#1f2f5c' }, say: "Every streak is one tiny crumb, called a meteor. So find a dark spot, and give your eyes twenty minutes.", show: "Dark spot.\n*20 minutes*", hold: .6 },
     { id: 'loop', say: "So when your friend asks why you're outside in the cold,", show: 'So when your friend asks\nwhy you\'re *outside*...', from: { fly: .86 }, to: { fly: 1 }, steady: true, hold: .1 },
   ],
   draw(d, v, b, t) {

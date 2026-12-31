@@ -53,13 +53,13 @@ export default {
   caption: 'This weekend we are closest to the Sun all year, and half the world is in winter.\n\nEarth is nearest the Sun on the evening of January 2 in the US (January 3, 02:33 UTC), about 147 million km away. In July it is about 152 million. That is only 3%. What matters is the 23.4° lean of our planet, called axial tilt. At noon, 45° north, the same sunlight covers about 2.5 times as much ground now as in early July. Your shadow shows it: at noon, the lower the sun, the longer the shadow. Winter days are short too, which cools us even more. Sizes in space are not to scale.\n\nIf you live in the south, what is your January like?',
   vars: { day: 180 }, // degrees around the Sun; 0 is January, on the right
   beats: [
-    { id: 'hook', say: "We're closest to the Sun. Why is it cold?", show: "Closest to the Sun.\nSo why is it *cold?*", size: 50, hold: .2 },
-    { id: 'beach', say: "It can't be distance. Right now, Australia's at the beach!", show: 'Australia\'s at\nthe *beach*', hold: .7 },
+    { id: 'hook', say: "We're closest to the Sun, so why is it cold?", show: "Closest to the Sun.\nSo why is it *cold?*", size: 50, hold: .2 },
+    { id: 'beach', say: "It can't be the distance, because right now, Australia is at the beach!", show: 'Australia\'s at\nthe *beach*', hold: .7 },
     { id: 'three', say: "And we're only three percent closer than in July.", show: 'Only *3%*\ncloser', hold: .5 },
-    { id: 'lean', say: "Here's the trick: Earth leans. In January, the north tips away from the Sun. That's axial tilt.", name: ['axial tilt', .74], show: 'Look which\nway we *lean*', hold: .4 },
+    { id: 'lean', say: "The real reason is that Earth is tilted. In January, the north leans away from the Sun. That's called axial tilt.", name: ['axial tilt', .74], show: 'Look which\nway we *lean*', hold: .4 },
     { id: 'july', back: DAY, say: "In July, the noon sun is high. Its light lands in one small, hot patch.", show: 'July:\n*high* sun', hold: .2 },
-    { id: 'jan', back: DAY, say: "Now watch January. Low sun, same light, spread out thin!", show: 'January: *same light*,\nspread thin', hold: 2 },
-    { id: 'straight', say: "So forget how close. Check your shadow at noon. If it's long, your sunlight's spread thin.", show: "Long noon shadow?\n*Thin* sunlight", from: { day: -180 }, to: { day: 0 }, hold: .6 },
+    { id: 'jan', back: DAY, say: "Now watch January. The sun is low, so the same light gets spread out thin!", show: 'January: *same light*,\nspread thin', hold: 2 },
+    { id: 'straight', say: "So forget about distance, and check your shadow at noon. If it's long, your sunlight is spread thin.", show: "Long noon shadow?\n*Thin* sunlight", from: { day: -180 }, to: { day: 0 }, hold: .6 },
     { id: 'loop', say: 'So when your friend asks,', show: 'So when your\nfriend *asks...*', from: { day: 0 }, hold: .2 },
   ],
   draw(d, v, b, t) {

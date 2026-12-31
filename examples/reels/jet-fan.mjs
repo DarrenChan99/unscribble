@@ -22,9 +22,9 @@ export default {
   vars: { spin: 0 },
   beats: [
     { id: 'hook', say: 'What really pushes a plane forward?', show: 'What *really*\npushes a plane?', size: 52, to: { spin: 60 }, steady: true, hold: .2 },
-    { id: 'in', say: "The fire, right? Okay, follow the red air, through the middle.", show: 'The fire, right?\nFollow the *red*', to: { spin: 190 }, steady: true, hold: .2 },
+    { id: 'in', say: "You'd think it's the fire, so follow the red air through the middle.", show: 'The fire, right?\nFollow the *red*', to: { spin: 190 }, steady: true, hold: .2 },
     { id: 'burn', say: "It gets squeezed, then set on fire!", show: 'Squeeze it.\n*Burn* it.', to: { spin: 290 }, steady: true, hold: .7 },
-    { id: 'spin', say: 'But that fire has one main job: spinning these blades.', show: 'The fire\nhas a *job*', to: { spin: 420 }, steady: true, hold: .2 },
+    { id: 'spin', say: "But the fire's main job is to spin these blades.", show: 'The fire\nhas a *job*', to: { spin: 420 }, steady: true, hold: .2 },
     { id: 'shaft', say: 'And one long shaft ties those blades to the big fan in front.', show: 'It turns\nthe *fan*', to: { spin: 570 }, steady: true, hold: .2 },
     { id: 'around', say: "And that fan throws five times as much air around the outside!", show: '*5×* as much air\ngoes around', to: { spin: 810 }, steady: true, hold: .6 },
     { id: 'bypass', say: "It's called bypass air, and it does most of the pushing.", name: ['bypass air', .3], show: '*This* does most\nof the pushing', to: { spin: 1060 }, steady: true, hold: 1.5 },

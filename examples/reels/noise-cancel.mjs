@@ -66,11 +66,11 @@ export default {
   vars: {},
   beats: [
     { id: 'hook', say: 'How do headphones make silence out of sound?', show: '*Silence,* made\nout of sound?', size: 52, hold: .15 },
-    { id: 'air', say: 'Sound is air, squeezed and stretched, over and over.', show: 'Squeeze.\n*Stretch.*', hold: .5 },
+    { id: 'air', say: "Sound is just air getting squeezed and stretched, over and over.", show: 'Squeeze.\n*Stretch.*', hold: .5 },
     { id: 'mic', say: 'A tiny microphone on the outside hears the noise first.', show: 'The mic hears\nit *first*', hold: .3 },
     { id: 'flip', say: 'A chip flips it over. Every push becomes a pull.', show: '*Flip* it', hold: .6 },
     { id: 'play', say: 'Then the speaker plays that copy, right on top of the noise.', show: 'Now play\n*both*', hold: .2 },
-    { id: 'calm', say: 'Push meets pull. And the air barely moves.', show: 'Push + pull\n= *quiet*', hold: 2 },
+    { id: 'calm', say: "Push meets pull, and the air barely moves.", show: 'Push + pull\n= *quiet*', hold: 2 },
     { id: 'name', say: "That's called destructive interference.", name: ['destructive interference', .4], show: 'They *cancel*\neach other', hold: .5 },
     { id: 'high', say: 'A low hum cancels well. High sounds slip through, partly because the copy lands a touch late.', show: 'High sounds\n*slip* through', hold: .7 },
     { id: 'two', say: 'So the quiet you hear is really two sounds.', show: 'Quiet is\n*two sounds*', hold: .5 },

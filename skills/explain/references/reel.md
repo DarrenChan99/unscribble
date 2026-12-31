@@ -43,5 +43,6 @@ export default {
 4. **Compute it for real** when you can: a real network, a real orbit. Check the main fact and put its page in `source`.
 5. **Build to one big picture** about two thirds in, and hold it for a second or two.
 6. **End on half a sentence** that runs into the hook, like "So when your friend asks,". The last picture is the first picture.
+7. **Write whole sentences.** The voice takes its tune from the punctuation, so clipped bits like "Here's the trick: Earth leans." come out wrong. Write "The real reason is that Earth is tilted." Join ideas with "so", "but" and "because". Keep `?` for real questions and `!` for real surprises.
 
 Fix every `FIX` line, then look at the sheet. Nothing cut off, nothing covering words.

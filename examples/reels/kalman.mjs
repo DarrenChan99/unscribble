@@ -63,12 +63,12 @@ export default {
   vars: { yaw: -30 },
   beats: [
     { id: 'hook', say: 'How does a robot know where it is?', show: 'How does a robot\nknow *where* it is?', size: 50, hold: .15 },
-    { id: 'wheels', say: "It counts its wheel turns. But wheels slip, so it drifts. Now it thinks it's over here!", show: 'Wheels\n*drift*', hold: .5 },
-    { id: 'camera', say: 'So add a camera? It never drifts, but it jumps all over!', show: 'Cameras\n*jump*', hold: .6 },
-    { id: 'hill', say: "So don't draw a dot. Draw a hill! Tall means it's probably here.", show: 'Not a dot.\nA *hill*', to: { yaw: 8 }, hold: .4 },
-    { id: 'blend', say: 'Wheels make one hill, the camera another. Multiply them, and up comes one sharp peak!', show: 'Two maybes,\none *peak*', to: { yaw: 20 }, hold: 2.2 },
-    { id: 'name', say: "That's a Kalman filter. Guess, look, blend, again and again.", show: 'Guess. Look.\n*Blend.*', name: ['Kalman filter', .1], hold: .9 },
-    { id: 'use', say: "Got two shaky guesses? Don't pick one. Blend them, and lean toward the surer one.", show: 'Lean toward\nthe *surer* one', hold: .6 },
+    { id: 'wheels', say: "It counts its wheel turns, but wheels slip, so it drifts. Now it thinks it's over here!", show: 'Wheels\n*drift*', hold: .5 },
+    { id: 'camera', say: "So you add a camera. It never drifts, but it jumps all over!", show: 'Cameras\n*jump*', hold: .6 },
+    { id: 'hill', say: "So don't draw a dot, draw a hill! Where it's tall, the robot is probably there.", show: 'Not a dot.\nA *hill*', to: { yaw: 8 }, hold: .4 },
+    { id: 'blend', say: "The wheels make one hill, and the camera makes another. Multiply them, and up comes one sharp peak!", show: 'Two maybes,\none *peak*', to: { yaw: 20 }, hold: 2.2 },
+    { id: 'name', say: "That's called a Kalman filter. It guesses, looks, and blends, again and again.", show: 'Guess. Look.\n*Blend.*', name: ['Kalman filter', .1], hold: .9 },
+    { id: 'use', say: "If you have two shaky guesses, don't pick one. Blend them, and lean toward the surer one.", show: 'Lean toward\nthe *surer* one', hold: .6 },
     { id: 'loop', say: 'So when your friend asks,', show: 'So when your\nfriend *asks...*', hold: .15 },
   ],
   draw(d, v, b, t) {

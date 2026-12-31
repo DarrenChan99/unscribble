@@ -75,9 +75,9 @@ export default {
     { id: 'ruin', say: "It's seen real drawings get wrecked, and practiced undoing it.", show: 'Practice:\n*undo* the damage', hold: .7 },
     { id: 'back', say: 'So it cleans up, a tiny bit at a time.', show: 'Clean up,\n*bit by bit*', hold: .5 },
     { id: 'cat', say: "And out comes a cat! That's called diffusion.", name: ['diffusion', .62], show: 'And out comes\na *cat*', hold: 1.2 },
-    { id: 'more', say: 'Same mess? Same cat. New mess? New cat!', show: 'New mess,\n*new* cat', hold: 1.9 },
-    { id: 'blend', say: 'But sometimes it blends too much. Left tails, plus right tails, makes no tail!', show: 'Left + right =\n*no tail*', hold: 1 },
-    { id: 'again', say: 'So when a picture comes out wrong, keep your words, and try again. New mess, new luck!', show: 'Keep the words.\n*Try again*', hold: .6 },
+    { id: 'more', say: "The same mess makes the same cat, and a new mess makes a new cat!", show: 'New mess,\n*new* cat', hold: 1.9 },
+    { id: 'blend', say: "But sometimes it blends too much. Left tails plus right tails makes no tail!", show: 'Left + right =\n*no tail*', hold: 1 },
+    { id: 'again', say: "So when a picture comes out wrong, keep your words, and try again. A new mess means new luck!", show: 'Keep the words.\n*Try again*', hold: .6 },
     { id: 'loop', say: 'So when your friend asks,', show: 'So when your\nfriend *asks...*', hold: .3 },
   ],
   draw(d, v, b, t) {
