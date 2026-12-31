@@ -181,6 +181,8 @@ export const core = {
   behind: (x, y, z) => !!X.behind(x, y, z),
   spot: (part, side, S) => X.spot(part, side, S),
   labels: n => new Int32Array(X.memory.buffer, X.label_ptr(), n),
+  /** How near each pixel is, larger is nearer. For pictures of the engine at work. */
+  depth: n => new Float32Array(X.memory.buffer, X.depth_ptr(), n),
 };
 /** Joins the crumbs of a line and drops those left on their own, as `edges` does with the lines it finds. s: samples per pixel. */
 export function tidy(E, s = 2) {

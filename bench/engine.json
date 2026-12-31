@@ -1,216 +1,216 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "machine": "Apple M1 Max, 10 cores",
  "node": "v24.24.0",
- "runs": 21,
+ "runs": 9,
  "unit": "rust and drawing in ms, middle of the runs after a first one that is thrown away. middle: the middle drawing",
  "middle": {
   "drawings": 28,
-  "faces": 13678,
+  "faces": 11002,
   "pixels": 1086313,
-  "lines": 135,
-  "rust": 32.8,
-  "drawing": 70.3,
-  "pixelsPerSecond": 32452938,
-  "rustLines": 928,
-  "wasmBytes": 176714
+  "lines": 137,
+  "rust": 39.2,
+  "drawing": 42.8,
+  "pixelsPerSecond": 25967923,
+  "rustLines": 2188,
+  "wasmBytes": 184829
  },
  "rows": {
   "ball-bearing": {
    "faces": 49196,
    "pixels": 1134906,
    "lines": 127,
-   "rust": 60,
-   "drawing": 125.4
+   "rust": 66,
+   "drawing": 76.1
   },
   "chain-rule": {
    "faces": 152,
    "pixels": 1315410,
    "lines": 48,
-   "rust": 18.9,
-   "drawing": 26.7
+   "rust": 20,
+   "drawing": 28.6
   },
   "cpu-transistor": {
    "faces": 252,
    "pixels": 574417,
-   "lines": 50,
-   "rust": 17.7,
-   "drawing": 18.5
+   "lines": 52,
+   "rust": 22.8,
+   "drawing": 23.8
   },
   "cycloidal-drive": {
    "faces": 14020,
    "pixels": 808702,
-   "lines": 152,
-   "rust": 25.4,
-   "drawing": 45.8
+   "lines": 153,
+   "rust": 28.8,
+   "drawing": 32
   },
   "dna": {
    "faces": 24848,
    "pixels": 1040544,
    "lines": 154,
-   "rust": 33.2,
-   "drawing": 62.9
+   "rust": 36.7,
+   "drawing": 39.9
   },
   "espresso-machine": {
-   "faces": 13380,
+   "faces": 6690,
    "pixels": 1356576,
-   "lines": 130,
-   "rust": 44.7,
-   "drawing": 70.3
+   "lines": 133,
+   "rust": 48.1,
+   "drawing": 49.7
   },
   "exploded-wheel": {
    "faces": 38708,
    "pixels": 1398143,
    "lines": 111,
-   "rust": 36.8,
-   "drawing": 79.2
+   "rust": 41.2,
+   "drawing": 42.8
   },
   "gear-reduction": {
    "faces": 5144,
    "pixels": 1424444,
    "lines": 260,
-   "rust": 47.3,
-   "drawing": 60.6
+   "rust": 55.3,
+   "drawing": 62.4
   },
   "google-sign-in": {
    "faces": 10336,
    "pixels": 527304,
    "lines": 720,
-   "rust": 24.6,
-   "drawing": 52.7
+   "rust": 28.3,
+   "drawing": 34.6
   },
   "gradient-descent": {
-   "faces": 13678,
+   "faces": 7679,
    "pixels": 1014522,
    "lines": 32,
-   "rust": 34.2,
-   "drawing": 77.5
+   "rust": 39.2,
+   "drawing": 63.1
   },
   "harmonic-drive": {
    "faces": 83728,
    "pixels": 991402,
    "lines": 263,
-   "rust": 49.9,
-   "drawing": 152.5
+   "rust": 57.5,
+   "drawing": 64.5
   },
   "heart": {
    "faces": 58034,
    "pixels": 1465272,
-   "lines": 248,
-   "rust": 75.7,
-   "drawing": 270.1
+   "lines": 250,
+   "rust": 93.1,
+   "drawing": 173.8
   },
   "https": {
    "faces": 5198,
    "pixels": 582642,
    "lines": 410,
-   "rust": 22.9,
-   "drawing": 38.6
+   "rust": 26.1,
+   "drawing": 29.6
   },
   "jet-engine": {
    "faces": 8972,
    "pixels": 1074372,
-   "lines": 752,
-   "rust": 47.8,
-   "drawing": 73.9
+   "lines": 749,
+   "rust": 53.5,
+   "drawing": 60.4
   },
   "neural-network": {
    "faces": 14248,
    "pixels": 1874244,
    "lines": 366,
-   "rust": 32.8,
-   "drawing": 75.2
+   "rust": 39.2,
+   "drawing": 52.3
   },
   "neuron": {
    "faces": 17600,
    "pixels": 798132,
    "lines": 11,
-   "rust": 10.2,
-   "drawing": 55.7
+   "rust": 11.9,
+   "drawing": 18.6
   },
   "planetary-gearbox": {
    "faces": 7844,
    "pixels": 1326624,
    "lines": 393,
-   "rust": 47.7,
-   "drawing": 64.9
+   "rust": 56.2,
+   "drawing": 66.6
   },
   "quadcopter": {
-   "faces": 26093,
+   "faces": 20644,
    "pixels": 1288304,
-   "lines": 135,
-   "rust": 31.7,
-   "drawing": 70.9
+   "lines": 137,
+   "rust": 53.5,
+   "drawing": 58
   },
   "ray-tracing": {
    "faces": 10824,
    "pixels": 1302561,
    "lines": 30,
-   "rust": 23.5,
-   "drawing": 37
+   "rust": 27.1,
+   "drawing": 28.5
   },
   "robot-arm": {
-   "faces": 5714,
+   "faces": 4592,
    "pixels": 989702,
    "lines": 35,
-   "rust": 16.6,
-   "drawing": 25.3
+   "rust": 19.7,
+   "drawing": 21.1
   },
   "robot-dog": {
-   "faces": 33527,
+   "faces": 26892,
    "pixels": 737489,
-   "lines": 95,
-   "rust": 22.6,
-   "drawing": 70.8
+   "lines": 96,
+   "rust": 28.4,
+   "drawing": 30.5
   },
   "robot-leg": {
-   "faces": 8342,
+   "faces": 6688,
    "pixels": 1086313,
    "lines": 26,
-   "rust": 23.1,
-   "drawing": 38.5
+   "rust": 31.8,
+   "drawing": 37.8
   },
   "saddle": {
    "faces": 3458,
    "pixels": 533169,
    "lines": 4,
-   "rust": 10.9,
-   "drawing": 26.7
+   "rust": 12,
+   "drawing": 23.1
   },
   "stirling-engine": {
    "faces": 11002,
    "pixels": 1183380,
-   "lines": 324,
-   "rust": 45.5,
-   "drawing": 74.2
+   "lines": 323,
+   "rust": 55,
+   "drawing": 59.8
   },
   "tesseract": {
    "faces": 28736,
    "pixels": 876570,
-   "lines": 117,
-   "rust": 26.2,
-   "drawing": 93.7
+   "lines": 115,
+   "rust": 35.6,
+   "drawing": 40
   },
   "turbocharger": {
    "faces": 33036,
    "pixels": 1188583,
-   "lines": 168,
-   "rust": 44.3,
-   "drawing": 83.6
+   "lines": 169,
+   "rust": 50.4,
+   "drawing": 56.8
   },
   "vector-space": {
    "faces": 6776,
    "pixels": 903233,
    "lines": 27,
-   "rust": 17.8,
-   "drawing": 25.4
+   "rust": 27,
+   "drawing": 28.2
   },
   "watch": {
    "faces": 14456,
    "pixels": 1632558,
-   "lines": 386,
-   "rust": 46.1,
-   "drawing": 71.5
+   "lines": 387,
+   "rust": 53.4,
+   "drawing": 59.6
   }
  }
 }

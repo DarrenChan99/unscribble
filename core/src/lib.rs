@@ -80,6 +80,11 @@ pub extern "C" fn label_ptr() -> *const i32 {
     core().lab.as_ptr()
 }
 
+#[no_mangle]
+pub extern "C" fn depth_ptr() -> *const f32 {
+    core().z.as_ptr()
+}
+
 fn hyp(x: f64, y: f64) -> f64 {
     (x * x + y * y).sqrt()
 }

@@ -40,12 +40,10 @@ try {
     b{font-weight:400;display:flex;align-items:center;gap:12px;font-size:25px;margin-bottom:14px}b svg{width:32px;height:32px}img{display:block;width:100%;height:${phone ? 'auto' : '410px'};object-fit:contain}</style>
     <main><h1>One request. Four models.</h1><p>“Draw a hand-crank coffee grinder, cut open, with a slider that pulls it apart.”</p><ul>${models.map(([m, n, l]) => `<li><b>${logo(l)}${n}</b><img src="data:image/png;base64,${pics[m]}"></li>`).join('')}</ul></main>`);
       await pg.evaluate(() => document.fonts.load('20px E'));
-      await pg
-        .locator('main')
-        .screenshot({
-          path: new URL(`../models-${phone ? 'phone-' : ''}${theme}.png`, here).pathname,
-          omitBackground: true,
-        });
+      await pg.locator('main').screenshot({
+        path: new URL(`../models-${phone ? 'phone-' : ''}${theme}.png`, here).pathname,
+        omitBackground: true,
+      });
       await pg.close();
     }
   }

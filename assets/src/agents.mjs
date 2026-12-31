@@ -32,12 +32,10 @@ try {
   body{margin:0;color:${dark ? '#e9ecef' : '#1e1e1e'}}main{padding:${phone ? '6px 0' : '10px 0'}}
   ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(${agents.length},1fr);justify-items:center}svg{display:block;width:${phone ? 34 : 42}px;height:${phone ? 34 : 42}px}</style>
   <main><ul>${agents.map(([i]) => `<li>${logo(i)}</li>`).join('')}</ul></main>`);
-      await pg
-        .locator('main')
-        .screenshot({
-          path: new URL(`../agents-${phone ? 'phone-' : ''}${dark ? 'dark' : 'light'}.png`, here).pathname,
-          omitBackground: true,
-        });
+      await pg.locator('main').screenshot({
+        path: new URL(`../agents-${phone ? 'phone-' : ''}${dark ? 'dark' : 'light'}.png`, here).pathname,
+        omitBackground: true,
+      });
       await pg.close();
     }
 } finally {

@@ -24,17 +24,31 @@ const wrap = (name, note) => {
     return r;
   };
 }; // timed from the JavaScript side, so handing the data over and back counts too
-wrap('pack', ([faces]) => {
-  now.faces += faces.length;
+let faces = 0;
+wrap('load', ([packs]) => {
+  faces = packs.reduce((n, p) => n + p.faces, 0);
 });
 wrap('raster', ([[w, h]]) => {
   now.pixels += w * h;
+  now.faces += faces;
 });
-wrap('regions');
 wrap('edges', (_, r) => {
   now.lines += r.length;
 });
-wrap('spot');
+for (const name of [
+  'solid',
+  'pack',
+  'extent',
+  'points',
+  'reach',
+  'middle',
+  'shade',
+  'regions',
+  'ink',
+  'behind',
+  'spot',
+])
+  wrap(name);
 const rows = {};
 for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.mjs') && f !== 'palette.mjs')) {
   const { fn, vars } = opened(await import(pathToFileURL(path.join(dir, f)))),

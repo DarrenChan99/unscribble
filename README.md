@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-**Unscribble gives your AI the skill to draw.** You get great 3D drawings and diagrams, changes in under a second, short videos, and lessons that ask you questions to help you learn. The drawing engine is small, runs on your own computer and is written in <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tag-rust-dark.svg"><img src="assets/tag-rust-light.svg" alt="Rust" height="22" align="absmiddle"></picture>
+**Unscribble gives your AI the skill to draw.** You get great 3D drawings and diagrams, edits in seconds, short videos, and lessons that ask you questions to help you learn. The drawing engine is small, runs on your own computer and is written in <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tag-rust-dark.svg"><img src="assets/tag-rust-light.svg" alt="Rust" height="22" align="absmiddle"></picture>
 
 ```bash
 npx skills add DarrenChan99/unscribble
@@ -46,7 +46,7 @@ The drawing engine is small, with no image model behind it.
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/light-phone-dark.webp">
     <source media="(max-width: 600px)" srcset="assets/light-phone-light.webp">
     <source media="(prefers-color-scheme: dark)" srcset="assets/light-dark.webp">
-    <img src="assets/light-light.webp" alt="The whole 3D engine is 177 KB: 928 lines, with no libraries inside. A quick picture of a jet engine takes 0.3 seconds. It needs no image model, no graphics card and no extra API key, and quick pictures need no browser." width="100%">
+    <img src="assets/light-light.webp" alt="The whole 3D engine is 185 KB: 2188 lines, with no libraries inside. A quick picture of a jet engine takes 0.3 seconds. It needs no image model, no graphics card and no extra API key, and quick pictures need no browser." width="100%">
   </picture>
 </p>
 
@@ -72,7 +72,7 @@ Even the smallest models create stunning visuals. This one took one request.
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/rust-phone-dark.webp">
     <source media="(max-width: 600px)" srcset="assets/rust-phone-light.webp">
     <source media="(prefers-color-scheme: dark)" srcset="assets/rust-dark.webp">
-    <img src="assets/rust-light.webp" alt="The same jet engine three times. 9,000 surfaces go in as a wire mesh. 1.1 million pixels settle what hides what. 750 pen lines are left, 48 milliseconds later." width="100%">
+    <img src="assets/rust-light.webp" alt="The same jet engine three times. 9,000 surfaces go in as a wire mesh. 1.1 million pixels settle what hides what. 750 pen lines are left, 54 milliseconds later." width="100%">
   </picture>
 </p>
 
@@ -131,11 +131,11 @@ Say what to change. Only that part changes.
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/swap-phone-dark.webp">
     <source media="(max-width: 600px)" srcset="assets/swap-phone-light.webp">
     <source media="(prefers-color-scheme: dark)" srcset="assets/swap-dark.webp">
-    <img src="assets/swap-light.webp" alt="Change one part of a drawing: make the fan red. GPT-6.3 Astra’s image tool took 22 seconds. Unscribble took 0.2 seconds. The AI’s thinking time is left out of both." width="100%">
+    <img src="assets/swap-light.webp" alt="Change one part of a drawing: make the fan red. GPT-6.3 Astra with Unscribble took 8 seconds. GPT-6.3 Astra with its own image tool took 38 seconds. Both times run from asking to the finished picture." width="100%">
   </picture>
 </p>
 
-<p align="center"><sub>Same AI, same edit. Its thinking time is left out of both, and ours is a quick picture. <a href="bench/README.md#changing-one-part">The test</a>.</sub></p>
+<p align="center"><sub>Same AI, same request, timed from asking to the finished picture. Without Unscribble, it used its own image tool. <a href="bench/README.md#changing-one-part">The test</a>.</sub></p>
 
 ## Every drawing is editable
 

@@ -43,8 +43,16 @@ const flat = svg => {
 const BLOOD = process.env.EXCALIDRAW_BLOOD_BROWSER; // path of the blood-browser program
 const FONTS = path.join(RT, 'fonts2-0.18.0.css'),
   VIEW = 1000;
+// On a Mac, a browser started inside Codex's sandbox crashes, and the Mac shows a crash window for each one. A sandbox can't hold another, so that is how to tell.
+const CAGED =
+  'No browser can start inside this sandbox. For a picture, add --quick. For the editable files, run this command outside the sandbox: ask the person to allow it.';
+const caged = () =>
+  process.platform === 'darwin' &&
+  Object.keys(process.env).some(k => k.startsWith('CODEX_')) &&
+  spawnSync('/usr/bin/sandbox-exec', ['-p', '(version 1)(allow default)', '/usr/bin/true']).status !== 0;
 /** Playwright's own Chromium, or any Chromium already on this machine. */
 export async function launch() {
+  if (caged()) throw Error(CAGED);
   if (BLOOD && fs.existsSync(FONTS)) {
     // Blood Browser: small and quick to start, still young, so only when asked for. It stalls on building the font cache, so Chromium makes the first drawing
     const port = await new Promise(ok => {
@@ -89,6 +97,7 @@ export async function launch() {
   try {
     return await chromium.launch();
   } catch (e) {
+    if (/MachPortRendezvous|bootstrap_check_in/.test(e.message)) throw Error(CAGED, { cause: e }); // the next browser would crash too
     const roots = [
         process.env.PLAYWRIGHT_BROWSERS_PATH,
         '/opt/pw-browsers',

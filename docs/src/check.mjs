@@ -148,7 +148,7 @@ try {
             return { cmd: r('#hero .cmd').bottom, line: document.querySelector('h1').innerText, ink: site.ready() };
           });
           ok(s.cmd < height, `${name}: the install command is below the fold`);
-          ok(/draw[^]*teach/.test(s.line), `${name}: the pitch is missing`);
+          ok(/AI responses[^]*draw/.test(s.line), `${name}: the pitch is missing`);
           ok(s.ink, `${name}: no drawing`);
           await p.context().close();
         }

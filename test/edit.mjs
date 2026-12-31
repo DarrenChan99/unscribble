@@ -70,6 +70,20 @@ export default async function (ok, tmp) {
     !r.els.some(e => e.from) && !r.said('Why') && r.said('How') && !r.said('Start'),
   );
   ok('the drawing above the edits is untouched', fs.readFileSync(f, 'utf8').startsWith(FILE));
+  const fast = path.join(tmp, 'fast', 'thing.mjs');
+  fs.mkdirSync(path.dirname(fast));
+  fs.writeFileSync(fast, FILE);
+  const said = spawnSync(
+    process.execPath,
+    [path.join(import.meta.dirname, '../engine/edit.mjs'), fast, 'top', 'lid', 'color=blue', '--quick'],
+    { encoding: 'utf8' },
+  );
+  ok(
+    'a quick edit saves the change and makes only the picture to look at',
+    /color/.test(said.stdout) &&
+      /"blue"/.test(fs.readFileSync(fast, 'utf8')) &&
+      fs.readdirSync(path.dirname(fast)).sort().join() === 'thing.mjs,thing.view.png',
+  );
   r = await run('cut=flip', 'top lid', 'move=0,0,9');
   ok('a flipped cut looks from the other side', r.m.edits.view.flip && r.m.edits['top lid'].move[2] === 9);
   r = await run('reset');

@@ -465,6 +465,7 @@ export async function main(a, only) {
     out = opt('--out'),
     saveOnly = has('--save-only'),
     turn = has('--turn'),
+    look = has('--quick'),
     [file, ...words] = a;
   if (!file) {
     console.error(
@@ -496,6 +497,10 @@ export async function main(a, only) {
     }
     if (saveOnly) return 0;
     const { at, todo, ...last } = lastDraw(file) || {};
+    if (look && !turn) {
+      const Q = await import('./quick.mjs'); // one picture to look at, with no browser to start
+      if (Q.able(RT, [file])) return Q.quick(RT, [file], { ...last, ...(out ? { out } : {}) });
+    }
     return draw([file], { ...last, ...(out ? { out } : {}), ...(turn ? { turn } : {}) });
   };
   try {

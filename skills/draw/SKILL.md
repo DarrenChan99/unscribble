@@ -37,7 +37,7 @@ node <root>/cli.mjs start draw "how a jet engine works"
 
 It says `DONE` and lists the files: reply with them and one sentence, and stop. Otherwise it prints the one page you need to draw it.
 
-**Change a drawing.** Don't rewrite it. `node <root>/engine/edit.mjs my.mjs` lists every name and its line. Then, for example:
+**Change a drawing.** Don't rewrite it. `node <root>/engine/edit.mjs my.mjs` lists every name and its line. Add `--quick` to a change: it redraws `my.view.png` in under a second. Reply then. When they are happy with it, `node <root>/cli.mjs draw my.mjs` makes the editable files. Then, for example:
 `edit.mjs my.mjs fan color=blue` · `fan text="Big fan" side=left` · `"Why it works" hide` · `lid move=0,0,20` · `view yaw=40 pitch=20` · `cut=flip` (from the other side) · `open=60` (a slider) · `fan reset`. It saves the change in `my.mjs` and draws again. People may paste `fan, my.mjs:42` from the page: that is a name and its line.
 
 Something broke: `node <root>/cli.mjs doctor`. It needs Node 22.20 or newer, and npm access the first time.

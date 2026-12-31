@@ -6,16 +6,16 @@ On a Mac doing nothing else, `node bench/run.mjs` draws every example from a col
 
 **Without a browser:** the `quick` column is `draw --quick`, which saves one `.png` and runs the layout check. The middle drawing takes 0.27 s, against 0.62 s for all the files. Mermaid files need a browser, so they have no quick time.
 
-**Inside the engine:** `node bench/engine.mjs` counts what the Rust core does for each 3D example and times it, 21 runs each after a first one that is thrown away. The time includes handing the data over from JavaScript and back. The results are in [`engine.json`](engine.json).
+**Inside the engine:** `node bench/engine.mjs` counts what the Rust core does for each 3D example and times it, 9 runs each after a first one that is thrown away. The time includes handing the data over from JavaScript and back. The results are in [`engine.json`](engine.json).
 
 ## The core in numbers
 
 | | |
 | --- | --- |
-| Size | 928 lines of Rust, no dependencies, 177 KB as WebAssembly |
-| The jet engine | 9,000 surfaces in, 750 pen lines out, 48 ms |
-| A typical drawing | 14,000 surfaces in, 135 pen lines out, 33 ms |
-| The slowest, a human heart | 58,000 surfaces in, 76 ms |
+| Size | 2,183 lines of Rust, no dependencies, 180 KB as WebAssembly |
+| The jet engine | 9,000 surfaces in, 750 pen lines out, 52 ms |
+| A typical drawing | 11,000 surfaces in, 137 pen lines out, 36 ms |
+| The slowest, a human heart | 58,000 surfaces in, 92 ms |
 | File to finished picture | 0.62 s for every file, or 0.27 s with `--quick` |
 
 Middle of 28 3D examples, or all 31 for the last row.
@@ -24,13 +24,15 @@ Middle of 28 3D examples, or all 31 for the last row.
 
 One small test, on 2026-12-30. The same AI, GPT-6.3 Astra, made an exploded jet engine with five labels two ways: with its own image tool, and by writing an Unscribble file. Then it was asked to "make the fan red".
 
-| | Image tool | Unscribble |
+| | With its image tool | With Unscribble |
 | --- | --- | --- |
-| Make the fan red | 23.0 s and 21.1 s | 0.2 s |
+| Make the fan red | 36.8 s, 37.8 s and 41.1 s | 7.1 s, 8.0 s and 9.0 s |
 
-- **What the times cover.** For the edit, tool time only. The AI's thinking is left out of both.
-- **0.2 s is a quick picture.** It is `draw --quick` on the edited file, from a cold start: 0.22 to 0.23 s in six runs. Saving every editable file takes longer. That took 10 s on a busy computer.
-- **What changed.** In one of the two image edits, the housing turned red too. In both, fine lines moved in other places. In ours, comparing the pixels found changes only in the fan.
+- **What the times cover.** Everything, from sending the request to the end of the AI's reply: starting up, reading, thinking and drawing. Codex 0.180.0, low effort, a new session each time, the two ways side by side.
+- **What each one was given.** The image tool got the finished picture. Unscribble got the drawing's file and the paragraph about changing a drawing from `skills/draw/SKILL.md`.
+- **What you have at the end.** One picture from each. With Unscribble the change is also saved in the drawing's file. The editable Excalidraw file is one more command.
+- **The redraw is the small part.** Unscribble takes about 0.25 s of the 8. The rest is the AI.
+- **What changed.** In one of two earlier image edits, the housing turned red too. In both, fine lines moved in other places. In ours, comparing the pixels found changes only in the fan.
 - **Where the image tool wins.** Its picture had more detail, and all its labels were right. It took 27 to 28 s to make. We don't have a fair time for a first Unscribble drawing yet: the AI has to write the file, and that is extra.
 
 ## The same look

@@ -243,25 +243,22 @@ const DRAW = {
       T(0, 0, 'Change one part', z + 8);
       say(phone ? 0 : 290, phone ? 58 : -6, `“${EDIT.ask}”`, z);
       [
+        [`${EDIT.imageModelName} with Unscribble`, EDIT.unscribble],
         [EDIT.imageModelName, EDIT.imageModel],
-        ['Unscribble', EDIT.unscribble],
       ].forEach(([n, s], i) => {
         const y = (phone ? 158 : 92) + i * 112,
           w = Math.max(9, (full * s) / Math.max(EDIT.imageModel, EDIT.unscribble));
-        T(38, y, n, z);
+        T(i ? 0 : 38, y, n, z);
         d.poly(d.h.roundRect(0, y + 40, w, 38, Math.min(7, w / 2.2)), {
-          fill: i ? C.hot : 'gray',
+          fill: i ? 'gray' : C.hot,
           stroke: C.ink,
           width: 1.8,
         });
-        T(w + 16, y + 38, s + ' s', z + 8, { color: i ? C.hot : C.ink });
+        T(w + 16, y + 38, s + ' s', z + 8, { color: i ? C.ink : C.hot });
       });
     },
     {
-      over: (phone, theme) => [
-        ['src/logos/openai.svg', 0, phone ? 161 : 94, 28],
-        [`brand/mark-${theme}.svg`, 3, phone ? 269 : 202, 34],
-      ],
+      over: (phone, theme) => [[`brand/mark-${theme}.svg`, 0, phone ? 157 : 90, 34]],
     },
   ),
   // three ways the drawing is yours
@@ -420,16 +417,16 @@ const DRAW = {
         [theirs, 'Made by GPT-6.3 Astra’s image tool'],
       ].forEach(([[X, V, w, tall], t]) => {
         d.poly(d.h.roundRect(X - 6, V - 6, w + 12, tall + 12, 12), { fill: '#ffffff', stroke: C.line, width: 1.5 });
+        if (t.includes('GPT')) d.logo('openai', X + 14, V + tall + 16 + (z - 3) * 0.625, 27);
         T(X + 36, V + tall + 16, t, z - 3, { color: C.soft });
       });
     },
     {
       over: (phone, theme) => {
         const { ours, theirs } = WORDS(phone),
-          under = ([x, y, , tall]) => [x, y + tall + 15];
+          under = ([x, y, , tall]) => [x, y + tall + 13];
         return [
           [`brand/mark-${theme}.svg`, ...under(ours), 32],
-          ['src/logos/openai.svg', ...under(theirs), 27],
           ...[
             [ours, 'unscribble-4'],
             [theirs, 'astra-64'],
@@ -438,100 +435,92 @@ const DRAW = {
       },
     },
   ),
-  moat: Object.assign(
-    (phone, dark) => d => {
-      const { C, T, head } = kit(d, dark),
-        z = phone ? 27 : 23,
-        W = phone ? 540 : 560;
-      const at = i => (phone ? [0, i * 400] : [(i % 2) * 640, i > 1 ? 390 : 0]),
-        top = (i, h, n) => {
-          const [x, y] = at(i);
-          head(x, y + (phone ? 262 : 242), h, n, z + 4);
-          return [x, y];
-        };
-      let [x, y] = top(0, 'Change one part', 'Only that part changes.');
-      for (const i of [0, 1])
-        d.scene3({ yaw: 26, pitch: 34, fit: [x + i * W * 0.56, y + 20, W * 0.44, 190] }, s => {
-          s.gear('z', [0, 0], 18, 4, 0, 16, { name: 'big', fill: 'gray', bore: 9 });
-          s.mesh('big', 20, 12, 0, 16, { name: 'small', fill: i ? 'red' : 'gray', bore: 7 });
-        });
-      d.freeArrow(
-        [
-          [x + W * 0.455, y + 115],
-          [x + W * 0.545, y + 115],
-        ],
-        { width: 2.6 },
+  moat: Object.assign((phone, dark) => d => {
+    const { C, T, head } = kit(d, dark),
+      z = phone ? 27 : 23,
+      W = phone ? 540 : 560;
+    const at = i => (phone ? [0, i * 400] : [(i % 2) * 640, i > 1 ? 390 : 0]),
+      top = (i, h, n) => {
+        const [x, y] = at(i);
+        head(x, y + (phone ? 262 : 242), h, n, z + 4);
+        return [x, y];
+      };
+    let [x, y] = top(0, 'Change one part', 'Only that part changes.');
+    for (const i of [0, 1])
+      d.scene3({ yaw: 26, pitch: 34, fit: [x + i * W * 0.56, y + 20, W * 0.44, 190] }, s => {
+        s.gear('z', [0, 0], 18, 4, 0, 16, { name: 'big', fill: 'gray', bore: 9 });
+        s.mesh('big', 20, 12, 0, 16, { name: 'small', fill: i ? 'red' : 'gray', bore: 7 });
+      });
+    d.freeArrow(
+      [
+        [x + W * 0.455, y + 115],
+        [x + W * 0.545, y + 115],
+      ],
+      { width: 2.6 },
+    );
+    [x, y] = top(1, 'You can turn it', 'It’s a real 3D model, front and back.');
+    for (const [i, yaw] of [
+      [0, -35],
+      [1, 70],
+    ])
+      only(
+        d,
+        dog,
+        {},
+        { yaw, pitch: 18, ground: undefined, fit: [x + i * W * 0.53, y + 10, W * 0.47, 200] },
+        { paint: { head: 'red' } },
       );
-      [x, y] = top(1, 'You can turn it', 'It’s a real 3D model, front and back.');
-      for (const [i, yaw] of [
-        [0, -35],
-        [1, 70],
-      ])
-        only(
-          d,
-          dog,
-          {},
-          { yaw, pitch: 18, ground: undefined, fit: [x + i * W * 0.53, y + 10, W * 0.47, 200] },
-          { paint: { head: 'red' } },
-        );
-      [x, y] = top(2, 'It teaches too', 'You guess, drag and try. Then it explains.');
-      T(x + 90, y + 40, '?', 150, { align: 'center', color: C.pen });
-      d.freeArrow(
-        [
-          [x + 180, y + 125],
-          [x + 280, y + 125],
-        ],
-        { width: 3 },
-      );
-      BULB(d, C, dark, x + 380, y + 60, 1.5);
-      [x, y] = top(3, 'You can edit it', 'By asking, by hand, or in Excalidraw.');
-      d.poly(
-        [
-          [x + 4, y + 14],
-          [x + 116, y + 14],
-          [x + 146, y + 44],
-          [x + 146, y + 196],
-          [x + 4, y + 196],
-        ],
-        { fill: C.card, width: 2 },
-      );
+    [x, y] = top(2, 'It teaches too', 'You guess, drag and try. Then it explains.');
+    T(x + 90, y + 40, '?', 150, { align: 'center', color: C.pen });
+    d.freeArrow(
+      [
+        [x + 180, y + 125],
+        [x + 280, y + 125],
+      ],
+      { width: 3 },
+    );
+    BULB(d, C, dark, x + 380, y + 60, 1.5);
+    [x, y] = top(3, 'You can edit it', 'By asking, by hand, or in Excalidraw.');
+    d.poly(
+      [
+        [x + 4, y + 14],
+        [x + 116, y + 14],
+        [x + 146, y + 44],
+        [x + 146, y + 196],
+        [x + 4, y + 196],
+      ],
+      { fill: C.card, width: 2 },
+    );
+    d.line(
+      [
+        [x + 116, y + 14],
+        [x + 116, y + 44],
+        [x + 146, y + 44],
+      ],
+      { width: 1.8 },
+    );
+    T(x + 75, y + 60, 'engine.mjs', 21, { align: 'center', color: C.pen });
+    for (const [i, w] of [96, 72, 104, 58].entries())
       d.line(
         [
-          [x + 116, y + 14],
-          [x + 116, y + 44],
-          [x + 146, y + 44],
+          [x + 24, y + 104 + i * 20],
+          [x + 24 + w, y + 104 + i * 20],
         ],
-        { width: 1.8 },
+        { color: 'mute', width: 2.4 },
       );
-      T(x + 75, y + 60, 'engine.mjs', 21, { align: 'center', color: C.pen });
-      for (const [i, w] of [96, 72, 104, 58].entries())
-        d.line(
-          [
-            [x + 24, y + 104 + i * 20],
-            [x + 24 + w, y + 104 + i * 20],
-          ],
-          { color: 'mute', width: 2.4 },
-        );
-      ['Claude Code', 'Codex', 'Cursor and more'].forEach((t, i) => {
-        const V = y + 32 + i * 62;
-        d.freeArrow(
-          [
-            [x + 164, y + 105 + (i - 1) * 20],
-            [x + 262, V + 14],
-          ],
-          { width: 2 },
-        );
-        T(x + 316, V, t, 22);
-      });
-    },
-    {
-      over: phone =>
-        ['claude', 'openai', 'cursor'].map((n, i) => {
-          const [x, y] = phone ? [0, 1200] : [640, 390];
-          return [`src/logos/${n}.svg`, x + 276, y + 31 + i * 62, 28];
-        }),
-    },
-  ),
+    ['Claude Code', 'Codex', 'Cursor and more'].forEach((t, i) => {
+      const V = y + 32 + i * 62;
+      d.freeArrow(
+        [
+          [x + 164, y + 105 + (i - 1) * 20],
+          [x + 262, V + 14],
+        ],
+        { width: 2 },
+      );
+      d.logo(['claude', 'openai', 'cursor'][i], x + 290, V + 14, 28);
+      T(x + 316, V, t, 22);
+    });
+  }),
 };
 
 const pick = process.argv.slice(2),

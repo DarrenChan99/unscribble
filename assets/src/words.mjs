@@ -21,7 +21,7 @@ export const ALT = {
   commands:
     'Two commands. Type /draw how a heart works, and you get a 3D drawing you can turn, cut open and change. Type /explain the phases of the moon, and you get a short lesson that lets you guess first, then shows you why.',
   light: `The whole 3D engine is ${NUM.kb} KB: ${NUM.lines} lines, with no libraries inside. A quick picture of a jet engine takes ${NUM.quick} seconds. It needs no image model, no graphics card and no extra API key, and quick pictures need no browser.`,
-  swap: `Change one part of a drawing: ${EDIT.ask}. ${EDIT.imageModelName}’s image tool took ${EDIT.imageModel} seconds. Unscribble took ${EDIT.unscribble} seconds. The AI’s thinking time is left out of both.`,
+  swap: `Change one part of a drawing: ${EDIT.ask}. ${EDIT.imageModelName} with Unscribble took ${EDIT.unscribble} seconds. ${EDIT.imageModelName} with its own image tool took ${EDIT.imageModel} seconds. Both times run from asking to the finished picture.`,
   'small-model':
     'An electric motor pulled apart along one line: end cap with 6 bolts, bearing, shaft, magnets, copper coils, and housing with 16 fins. Drawn by Claude Haiku 5.5.',
   rust: `The same jet engine three times. ${NUM.surfaces} surfaces go in as a wire mesh. ${NUM.pixels} pixels settle what hides what. ${NUM.strokes} pen lines are left, ${NUM.ms} milliseconds later.`,

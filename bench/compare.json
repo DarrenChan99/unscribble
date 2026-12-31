@@ -1,5 +1,5 @@
 {
  "what": "Times taken by hand. How they were taken: bench/README.md. assets/light-*, assets/swap-* and the words around them are made from this file.",
  "quick": 0.3,
- "edit": { "ask": "make the fan red", "unscribble": 0.2, "imageModel": 22, "imageModelName": "GPT-6.3 Astra" }
+ "edit": { "ask": "make the fan red", "unscribble": 8, "imageModel": 38, "imageModelName": "GPT-6.3 Astra" }
 }

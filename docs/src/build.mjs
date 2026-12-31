@@ -207,22 +207,17 @@ if (process.argv.includes('--demos')) {
     { render } = await import('../../engine/draw.mjs'),
     os = await import('node:os'),
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'site-')),
-    lanes = (list, fn) => {
-      const left = [...list];
-      return Promise.all(
-        [0, 1, 2].map(async () => {
-          while (left.length) await fn(left.shift());
-        }),
-      );
+    each = async (list, fn) => {
+      for (const x of list) await fn(x); // one at a time, so it stays light on the computer
     };
-  await lanes([...names, ...MORE.map(m => m[0])], async n => {
+  await each([...names, ...MORE.map(m => m[0])], async n => {
     await turnPage(path.join(repo, `examples/${n}.mjs`), path.join(docs, 'demos'));
   });
   await render(path.join(repo, 'examples/jet-engine.mjs'), { out: tmp, set: { open: 100 } });
   fs.copyFileSync(path.join(tmp, 'jet-engine.excalidraw'), path.join(docs, 'jet-engine.excalidraw'));
   const lessons = [...html.matchAll(/demos\/explain-([\w-]+)\.html/g)].map(m => m[1]),
     run = (await import('node:util')).promisify((await import('node:child_process')).execFile);
-  await lanes(lessons, async n => {
+  await each(lessons, async n => {
     await run('node', [
       path.join(repo, 'engine/build.mjs'),
       path.join(repo, `examples/explain/${n}.mjs`),
@@ -248,38 +243,36 @@ if (process.argv.includes('--stills')) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir);
   try {
-    await Promise.all(
-      ['light', 'dark'].map(async colorScheme => {
-        const p = await b.newPage({ viewport: { width: 1440, height: 900 }, colorScheme });
-        await p.goto('file://' + path.join(docs, 'index.html'));
-        await p.waitForFunction(() => window.site?.stats().workers);
-        for (const [name, id, u] of moments) {
-          await p.evaluate(
-            ([id, u]) => {
-              const [t, h] = site.at(id);
-              scrollTo(0, t - 0.45 * innerHeight + u * h);
-            },
-            [id, u],
-          );
-          await p.waitForTimeout(600);
-          await p.waitForFunction(() => site.ready());
-          await p.waitForTimeout(100);
-          fs.writeFileSync(
-            path.join(dir, `${name}-${colorScheme}.webp`),
-            Buffer.from(
-              (
-                await p.evaluate(
-                  a => site.still(...a),
-                  [name === 'apart', DRAWINGS.some(d => d.name === name) ? name : ''],
-                )
-              ).split(',')[1],
-              'base64',
-            ),
-          );
-        }
-        await p.close();
-      }),
-    );
+    for (const colorScheme of ['light', 'dark']) {
+      const p = await b.newPage({ viewport: { width: 1440, height: 900 }, colorScheme });
+      await p.goto('file://' + path.join(docs, 'index.html'));
+      await p.waitForFunction(() => window.site?.stats().workers);
+      for (const [name, id, u] of moments) {
+        await p.evaluate(
+          ([id, u]) => {
+            const [t, h] = site.at(id);
+            scrollTo(0, t - 0.45 * innerHeight + u * h);
+          },
+          [id, u],
+        );
+        await p.waitForTimeout(600);
+        await p.waitForFunction(() => site.ready());
+        await p.waitForTimeout(100);
+        fs.writeFileSync(
+          path.join(dir, `${name}-${colorScheme}.webp`),
+          Buffer.from(
+            (
+              await p.evaluate(
+                a => site.still(...a),
+                [name === 'apart', DRAWINGS.some(d => d.name === name) ? name : ''],
+              )
+            ).split(',')[1],
+            'base64',
+          ),
+        );
+      }
+      await p.close();
+    }
   } finally {
     await b.close();
   }
