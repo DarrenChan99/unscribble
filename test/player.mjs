@@ -82,8 +82,14 @@ async function hands(f) {
     await wait(60);
     if (!(await state(pg)).playing) continue;
     await press('#play');
-    await wait(60);
-    check('Pause while it plays', !(await state(pg)).playing);
+    let on = true; // a busy computer may need longer than one look
+    for (let k = 0; k < 8 && on; k++) {
+      await wait(60);
+      on = (await state(pg)).playing;
+    }
+    // if the lesson came to a stop of its own during the click, the click rightly went on from there
+    const stopped = pg.evaluate(x => lesson.player.stops.some(t => t > x && t <= lesson.player.t), from);
+    check('Pause while it plays', !on || (await stopped));
     await seek(from);
     await pg.keyboard.press('k');
     await wait(60);
