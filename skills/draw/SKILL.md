@@ -1,6 +1,6 @@
 ---
 name: draw
-description: Draw one hand-drawn diagram in the real Excalidraw look, and save it as editable .excalidraw, SVG and PNG, or as a page where the reader turns it in 3D. Covers how an app, codebase or full stack fits together (with the real product logos), flowcharts, control loops, state machines, timing, forces, math surfaces, anatomy, molecules, buildings, robots, mechanisms, machines, 3D, exploded and cutaway views, math labels and connectors. Also changes a drawing made this way. Use when asked for an Excalidraw drawing, a hand-drawn or sketch style diagram, or to visualize, map or explain how something works in one picture. For step by step explanations, lessons, quizzes and videos, use `explain`.
+description: Make a hand-drawn diagram that shows how something works, in the Excalidraw look. Saves editable .excalidraw, SVG and PNG files, or a page where the reader turns the drawing in 3D. Use when asked for a hand-drawn, sketch or whiteboard style diagram, an Excalidraw drawing, a 3D diagram, an exploded or cutaway view, or to draw, visualize, map or explain something in one picture. Covers machines, robots, anatomy, molecules, buildings, forces, math, flowcharts, control loops, state machines, timing, and how an app, codebase or full stack fits together (with real product logos). Also changes a drawing made this way. For step by step lessons, quizzes and videos, use `explain`.
 ---
 
 # Draw

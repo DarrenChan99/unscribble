@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://darrenchan99.github.io/unscribble/sitemap.txt

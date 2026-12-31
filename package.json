@@ -3,7 +3,7 @@
   "displayName": "Unscribble",
   "owner": "DarrenChan99",
   "version": "0.1.0",
-  "description": "Stop reading AI responses. Make it draw instead. Unscribble gives your AI the skill to draw: great 3D drawings and diagrams, edits in seconds, short videos, and lessons that ask you questions to help you learn.",
+  "description": "Stop reading AI responses. Make it draw instead. Agent skills that make hand-drawn 3D diagrams in the Excalidraw style, editable and drawn on your computer, and interactive visual lessons that help you learn how things work.",
   "type": "module",
   "bin": {
     "unscribble": "cli.mjs"
@@ -37,9 +37,13 @@
     "cursor",
     "excalidraw",
     "hand-drawn",
-    "3d",
     "diagram",
+    "3d",
+    "exploded-view",
+    "flowchart",
+    "visualization",
     "explainer",
-    "webassembly"
+    "interactive-lesson",
+    "education"
   ]
 }

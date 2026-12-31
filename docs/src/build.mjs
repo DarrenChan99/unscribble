@@ -233,6 +233,11 @@ if (process.argv.includes('--demos')) {
   console.log(`${names.length + MORE.length} drawings and ${lessons.length} lessons in demos/`);
 }
 // every page here is one click from the main page. The engine's own pages don't get this: they belong to whoever made them
+const subject = Object.fromEntries([
+  ['jet-engine', 'a jet engine'],
+  ...DRAWINGS.map(d => [d.name, d.pin || d.ask]),
+  ...MORE,
+]);
 const home = `<!--home-->${fs.readFileSync(path.join(here, 'home.html'), 'utf8')}<!--/home-->`;
 for (const f of fs.readdirSync(path.join(docs, 'demos')).filter(f => f.endsWith('.html'))) {
   const file = path.join(docs, 'demos', f),
@@ -240,9 +245,40 @@ for (const f of fs.readdirSync(path.join(docs, 'demos')).filter(f => f.endsWith(
       .readFileSync(file, 'utf8')
       .replace(/<!--home-->[^]*?<!--\/home-->/, '')
       .replace(/default-src 'none'; (img-src 'self' file:; )?/, "default-src 'none'; img-src 'self' file:; "),
-    end = page.lastIndexOf('</body>');
-  fs.writeFileSync(file, page.slice(0, end) + home + page.slice(end));
+    end = page.lastIndexOf('</body>'),
+    what = subject[f.slice(0, -5)] ?? (f.startsWith('explain-') ? page.match(/<title>([^<|]*?)(?::|<)/)[1] : ''),
+    kind = f.startsWith('explain-') ? 'interactive lesson' : 'hand-drawn diagram';
+  // a search result names the subject. The drawing's own sentence goes under it
+  let whole = page.slice(0, end) + home + page.slice(end);
+  if (what && !whole.includes('| Unscribble</title>'))
+    whole = whole.replace(
+      /<title>([^<]*)<\/title>/,
+      (_, t) =>
+        `<title>${what[0].toUpperCase() + what.slice(1)}: ${kind} | Unscribble</title>${kind[0] === 'h' ? `<meta name="description" content="${t.replaceAll('"', '&quot;')}">` : ''}`,
+    );
+  if (f === 'heart-live.html')
+    whole = whole.replace(
+      /(<meta name="robots" content="noindex">)?<title>/,
+      '<meta name="robots" content="noindex"><title>',
+    );
+  fs.writeFileSync(file, whole);
 }
+fs.writeFileSync(
+  path.join(docs, 'robots.txt'),
+  fs.readFileSync(path.join(here, 'robots.txt'), 'utf8').replaceAll('{{SITE}}', site),
+);
+fs.writeFileSync(
+  path.join(docs, 'sitemap.txt'),
+  [
+    '',
+    ...fs
+      .readdirSync(path.join(docs, 'demos'))
+      .filter(f => f.endsWith('.html') && f !== 'heart-live.html')
+      .map(f => `demos/${f}`),
+  ]
+    .map(f => site + f + '\n')
+    .join(''),
+);
 if (process.argv.includes('--stills')) {
   // drawn by the page itself, so they match it
   const b = await launch(),
