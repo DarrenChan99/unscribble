@@ -1,0 +1,14 @@
+name: Bad drawing or crash
+description: It looks wrong, or it didn't draw
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: "What did you ask for?" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "The drawing file", render: js }
+  - type: textarea
+    attributes: { label: "The picture, or what it printed" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Agent and system", placeholder: "Claude Code, macOS 26, Node 24" }

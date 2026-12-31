@@ -1,0 +1,216 @@
+{
+ "date": "2026-12-30",
+ "machine": "Apple M1 Max, 10 cores",
+ "node": "v24.24.0",
+ "runs": 21,
+ "unit": "rust and drawing in ms, middle of the runs after a first one that is thrown away. middle: the middle drawing",
+ "middle": {
+  "drawings": 28,
+  "faces": 13678,
+  "pixels": 1086313,
+  "lines": 135,
+  "rust": 32.8,
+  "drawing": 70.3,
+  "pixelsPerSecond": 32452938,
+  "rustLines": 457,
+  "wasmBytes": 93568
+ },
+ "rows": {
+  "ball-bearing": {
+   "faces": 49196,
+   "pixels": 1134906,
+   "lines": 127,
+   "rust": 60,
+   "drawing": 125.4
+  },
+  "chain-rule": {
+   "faces": 152,
+   "pixels": 1315410,
+   "lines": 48,
+   "rust": 18.9,
+   "drawing": 26.7
+  },
+  "cpu-transistor": {
+   "faces": 252,
+   "pixels": 574417,
+   "lines": 50,
+   "rust": 17.7,
+   "drawing": 18.5
+  },
+  "cycloidal-drive": {
+   "faces": 14020,
+   "pixels": 808702,
+   "lines": 152,
+   "rust": 25.4,
+   "drawing": 45.8
+  },
+  "dna": {
+   "faces": 24848,
+   "pixels": 1040544,
+   "lines": 154,
+   "rust": 33.2,
+   "drawing": 62.9
+  },
+  "espresso-machine": {
+   "faces": 13380,
+   "pixels": 1356576,
+   "lines": 130,
+   "rust": 44.7,
+   "drawing": 70.3
+  },
+  "exploded-wheel": {
+   "faces": 38708,
+   "pixels": 1398143,
+   "lines": 111,
+   "rust": 36.8,
+   "drawing": 79.2
+  },
+  "gear-reduction": {
+   "faces": 5144,
+   "pixels": 1424444,
+   "lines": 260,
+   "rust": 47.3,
+   "drawing": 60.6
+  },
+  "google-sign-in": {
+   "faces": 10336,
+   "pixels": 527304,
+   "lines": 720,
+   "rust": 24.6,
+   "drawing": 52.7
+  },
+  "gradient-descent": {
+   "faces": 13678,
+   "pixels": 1014522,
+   "lines": 32,
+   "rust": 34.2,
+   "drawing": 77.5
+  },
+  "harmonic-drive": {
+   "faces": 83728,
+   "pixels": 991402,
+   "lines": 263,
+   "rust": 49.9,
+   "drawing": 152.5
+  },
+  "heart": {
+   "faces": 58034,
+   "pixels": 1465272,
+   "lines": 248,
+   "rust": 75.7,
+   "drawing": 270.1
+  },
+  "https": {
+   "faces": 5198,
+   "pixels": 582642,
+   "lines": 410,
+   "rust": 22.9,
+   "drawing": 38.6
+  },
+  "jet-engine": {
+   "faces": 8972,
+   "pixels": 1074372,
+   "lines": 752,
+   "rust": 47.8,
+   "drawing": 73.9
+  },
+  "neural-network": {
+   "faces": 14248,
+   "pixels": 1874244,
+   "lines": 366,
+   "rust": 32.8,
+   "drawing": 75.2
+  },
+  "neuron": {
+   "faces": 17600,
+   "pixels": 798132,
+   "lines": 11,
+   "rust": 10.2,
+   "drawing": 55.7
+  },
+  "planetary-gearbox": {
+   "faces": 7844,
+   "pixels": 1326624,
+   "lines": 393,
+   "rust": 47.7,
+   "drawing": 64.9
+  },
+  "quadcopter": {
+   "faces": 26093,
+   "pixels": 1288304,
+   "lines": 135,
+   "rust": 31.7,
+   "drawing": 70.9
+  },
+  "ray-tracing": {
+   "faces": 10824,
+   "pixels": 1302561,
+   "lines": 30,
+   "rust": 23.5,
+   "drawing": 37
+  },
+  "robot-arm": {
+   "faces": 5714,
+   "pixels": 989702,
+   "lines": 35,
+   "rust": 16.6,
+   "drawing": 25.3
+  },
+  "robot-dog": {
+   "faces": 33527,
+   "pixels": 737489,
+   "lines": 95,
+   "rust": 22.6,
+   "drawing": 70.8
+  },
+  "robot-leg": {
+   "faces": 8342,
+   "pixels": 1086313,
+   "lines": 26,
+   "rust": 23.1,
+   "drawing": 38.5
+  },
+  "saddle": {
+   "faces": 3458,
+   "pixels": 533169,
+   "lines": 4,
+   "rust": 10.9,
+   "drawing": 26.7
+  },
+  "stirling-engine": {
+   "faces": 11002,
+   "pixels": 1183380,
+   "lines": 324,
+   "rust": 45.5,
+   "drawing": 74.2
+  },
+  "tesseract": {
+   "faces": 28736,
+   "pixels": 876570,
+   "lines": 117,
+   "rust": 26.2,
+   "drawing": 93.7
+  },
+  "turbocharger": {
+   "faces": 33036,
+   "pixels": 1188583,
+   "lines": 168,
+   "rust": 44.3,
+   "drawing": 83.6
+  },
+  "vector-space": {
+   "faces": 6776,
+   "pixels": 903233,
+   "lines": 27,
+   "rust": 17.8,
+   "drawing": 25.4
+  },
+  "watch": {
+   "faces": 14456,
+   "pixels": 1632558,
+   "lines": 386,
+   "rust": 46.1,
+   "drawing": 71.5
+  }
+ }
+}

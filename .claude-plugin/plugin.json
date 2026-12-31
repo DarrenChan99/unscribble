@@ -1,0 +1,21 @@
+{
+  "name": "unscribble",
+  "version": "0.1.0",
+  "description": "We taught your agent to draw. Now it can teach you. Hand-drawn 3D pictures you can take apart, and lessons that ask you questions back.",
+  "license": "MIT",
+  "keywords": [
+    "excalidraw",
+    "diagram",
+    "hand-drawn",
+    "3d",
+    "explainer",
+    "teaching",
+    "rust",
+    "wasm"
+  ],
+  "author": {
+    "name": "DarrenChan99",
+    "url": "https://github.com/DarrenChan99"
+  },
+  "repository": "https://github.com/DarrenChan99/unscribble"
+}

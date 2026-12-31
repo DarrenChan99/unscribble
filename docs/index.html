@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unscribble: we taught your agent to draw</title>
+<meta name="description" content="Ask how anything works. Instead of a wall of text, get a hand-drawn picture you can take apart, or a short lesson that asks you questions back.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="We taught your agent to draw. Now it can teach you.">
+<meta property="og:description" content="Ask how anything works. Instead of a wall of text, get a hand-drawn picture you can take apart, or a short lesson that asks you questions back.">
+<meta property="og:url" content="https://DarrenChan99.github.io/unscribble/">
+<meta property="og:image" content="https://DarrenChan99.github.io/unscribble/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Unscribble. A hand-drawn jet engine with its parts pulled apart. We taught your agent to draw. Now it can teach you.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fffaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191b20" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>@font-face { font-family: Excalifont; src: url(excalifont.woff2) format('woff2'); font-display: swap }
+@font-face { font-family: 'STIX Two Text'; src: url(stix-two-text.woff2) format('woff2'); font-weight: 400 700; font-display: swap }
+:root { color-scheme: light dark; --paper: #fffaf0; --rule: #f3ebdb; --ink: #202124; --soft: #5b5a55; --pen: #1864ab; --on-pen: #fff; --me: #d9ecfb; --card: #fffdf8; --line: #ddd3bf; --hand: Excalifont, 'Comic Sans MS', cursive; --read: 'STIX Two Text', 'Times New Roman', serif; --side: clamp(20px, 4.5vw, 72px); --col: clamp(250px, 24vw, 380px) }
+@media (prefers-color-scheme: dark) { :root { --paper: #191b20; --rule: #24272e; --ink: #f1eee4; --soft: #aaaaa6; --pen: #7cc8ff; --on-pen: #0d2230; --me: #1f3a4f; --card: #1f2127; --line: #3a3d45 } }
+* { box-sizing: border-box }
+html { background: var(--paper); -webkit-text-size-adjust: 100% }
+body { margin: 0; color: var(--ink); font: 19px/1.5 var(--read); background: linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 40px 40px var(--paper) }
+h1, h2, .ask, .agents, .pins a { font-family: var(--hand); font-weight: 400 }
+h1, h2, p, ul, ol { margin: 0 } h1, h2, p { text-wrap: pretty }
+h2 { font-size: clamp(29px, 2.5vw, 38px); line-height: 1.12; letter-spacing: -.01em; margin-bottom: 12px; text-wrap: balance }
+a { color: inherit; text-decoration-color: var(--pen); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 4px; border-radius: 4px }
+.skip { position: fixed; z-index: 3; left: 12px; top: -80px; background: var(--ink); color: var(--paper); padding: 10px 16px } .skip:focus { top: 12px }
+header { position: fixed; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; height: 64px; padding: 0 var(--side); pointer-events: none; background: linear-gradient(var(--paper) 62%, transparent) } header a { pointer-events: auto; text-decoration: none; padding: 10px 0 }
+.name { display: flex; align-items: center; gap: 9px } .name img { display: block } header nav { display: flex; gap: clamp(16px, 2.4vw, 34px); font-size: 18px } header nav a:hover { text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 1.5px } .go { color: var(--pen) }
+canvas { display: none }
+section { padding: 0 var(--side) }
+h1 { font-size: clamp(38px, 5vw, 88px); line-height: 1.04; letter-spacing: -.02em } h1 span { display: block; text-wrap: balance } .then { color: var(--pen); margin-top: .1em }
+.pitch { max-width: 43vw } .pitch .cmd { margin: 30px 0 14px; max-width: 540px } .free { font-size: 18px; color: var(--soft) }
+.lead { max-width: 25em; margin-top: 24px; font-size: clamp(20px, 1.55vw, 24px); line-height: 1.42 }
+.ask { display: inline-block; font-size: clamp(21px, 1.75vw, 28px); line-height: 1.2; margin-bottom: 12px; padding: 10px 17px 11px; border-radius: 19px 17px 5px 18px; background: var(--me) } .ask::before { content: '/draw '; color: var(--pen) } #color .ask::before { content: none } .lesson .ask::before { content: '/explain ' }
+/* a chat window, like the one the reader has open right now */
+.chat, .window { border: 2px solid var(--ink); border-radius: 17px 14px 19px 13px / 14px 18px 13px 17px; background: var(--card); overflow: hidden } .bar { display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px; border-bottom: 1.5px solid var(--line); font: 16px var(--hand); color: var(--soft) } .bar i { width: 11px; height: 11px; border-radius: 50%; border: 1.6px solid var(--soft) } .bar span { margin-left: 9px }
+.log { height: min(54vh, 520px); overflow: hidden; padding: 20px 22px 0; font: 18px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif } .log p, .log h4, .log pre { max-width: none !important; margin: 0 0 12px !important; font-size: inherit !important; line-height: 1.5 !important } .log h4 { margin-bottom: 3px !important } .log .me { width: fit-content; max-width: 84% !important; margin: 0 0 20px auto !important; padding: 10px 16px; border-radius: 19px 17px 5px 18px; background: var(--me); font-size: 20px !important } .log pre { font: 16px/1.3 ui-monospace, Menlo, Consolas, monospace !important; padding: 12px 16px; border-radius: 8px; background: var(--rule); overflow: hidden } .bot { color: var(--soft) } .bot .w { visibility: hidden }
+.box { margin: 12px 16px 16px; padding: 11px 16px; border: 1.5px solid var(--line); border-radius: 13px; color: var(--soft); font: 17px var(--hand); position: relative }
+.say p:not(.ask) { max-width: 23em; font-size: clamp(18px, 1.18vw, 24px); line-height: 1.45 } .say p + p { margin-top: 12px }
+.parts { padding-left: 1.3em; margin-top: 14px }
+.picks { display: flex; flex-wrap: wrap; gap: 9px; margin: 16px 0 } button { font: 19px/1.2 var(--hand); color: inherit; cursor: pointer; touch-action: manipulation }
+.picks button { background: var(--paper); border: 1.7px solid var(--ink); border-radius: 14px 11px 15px 10px / 11px 15px 10px 14px; padding: 9px 13px 10px; min-height: 44px; transition: transform .12s ease-out } button:active { transform: scale(.97) }
+.picks button[aria-pressed=true] { border-color: var(--pen); color: var(--pen); box-shadow: inset 0 0 0 1px var(--pen) } 
+.typed::after { content: ''; display: inline-block; width: .09em; height: .95em; margin-left: .06em; background: var(--pen); vertical-align: -.12em; border-radius: 2px } .typed.idle::after { visibility: hidden }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.on { display: none }
+.q { font: clamp(23px, 1.8vw, 28px)/1.2 var(--hand) !important; color: var(--pen); margin-top: 20px !important }
+.wide img { display: block; width: 100%; max-width: 760px; height: auto; margin-top: 22px }
+.say .ask { white-space: nowrap }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px 24px; margin-top: 20px }
+/* without scripts, or with reduced motion: the same words, with finished drawings */
+html:not(.live) .world > section { max-width: 1240px; margin: 0 auto; padding-top: 72px } html:not(.live) #hero { padding-top: 132px; padding-bottom: 8px } html:not(.live) .world picture img { display: block; width: 100%; height: auto; margin-top: 14px; aspect-ratio: 1000 / 640 }
+html:not(.live) .pins div { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 22px; margin-top: 14px }
+/* the scroll world: one sheet of paper that stays put, and words that pass over it */
+.live .on { display: block } .live .off, .live .world picture, .live .parts { display: none } .live .world { position: relative; background: var(--paper) } .live .desk { position: absolute; inset: 0 } .live canvas { display: block; position: sticky; top: 0; width: 100%; height: 100vh; height: 100lvh; touch-action: pan-y; cursor: grab; outline-offset: -6px; user-select: none; -webkit-user-select: none } .live canvas.held { cursor: grabbing }
+.live .world > section { position: relative; height: calc(var(--len) * 1vh); pointer-events: none } .live section :is(a, button) { pointer-events: auto }
+.live #hero { padding-top: clamp(104px, 15vh, 170px) } .live .say { position: sticky; top: 38vh; width: var(--col); margin-bottom: -80vh; will-change: opacity }
+.live #why .say { top: 84px; width: auto; display: grid; grid-template-columns: var(--col) minmax(0, 860px); gap: 6vw } .live #why .say > div:first-child { padding-top: 24vh } .live #learn .say { top: 22vh } .live #sheet .say { top: 78px; width: auto; margin: 0 0 calc(100vh - 128px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px } .live #sheet .say h2 { margin: 0 }
+.live .pins { position: absolute; inset: 0 } .live .pins div { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden } .live .pins a { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: clamp(15px, 1.35vw, 21px); padding: 6px 8px; text-decoration-color: transparent; will-change: transform } .live .pins a:is(:hover, :focus-visible) { text-decoration-color: var(--pen) }
+/* the back of the sheet: heads in the margin, reading text beside them */
+.notes { position: relative; padding: 120px 0 40px } .notes section { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 14px 5vw; padding-top: 40px; padding-bottom: 72px } .notes p { max-width: 33em; font-size: 21px } .notes p + p { margin-top: 14px } .notes .small { font-size: 18px; color: var(--soft) }
+.notes b { font: 1.02em var(--hand) } .agents { list-style: none; padding: 0; margin: 12px 0 26px; display: flex; flex-wrap: wrap; gap: 18px clamp(18px, 2.4vw, 30px); max-width: 760px } .agents svg { width: 30px; height: 30px; flex: none }
+.lessons { list-style: none; padding: 0; margin-top: 20px; font: 24px/1.3 var(--hand) } @media (min-width: 900px) { .lessons { columns: 2; max-width: 34em } } .lessons li { break-inside: avoid; margin-bottom: 6px } .lessons a { display: inline-block; padding: 5px 0 }
+.cmd { display: flex; align-items: center; gap: 18px; border: 2px solid var(--ink); border-radius: 15px 12px 17px 11px / 12px 16px 11px 15px; background: var(--paper); padding: 8px 8px 8px 20px; margin-bottom: 20px; max-width: 640px } .cmd code { flex: 1; font: 17px/1.4 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all } .cmd button { background: var(--pen); color: var(--on-pen); border: 0; border-radius: 9px 8px 11px 7px; min-width: 96px; min-height: 48px; font-size: 20px; transition: transform .12s ease-out }
+/* the second half: the same page after class starts */
+.teach { position: relative; color: var(--ink); background: linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 40px 40px var(--paper); padding: 130px 0 90px } .teach > section { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 14px 6vw; align-items: start; max-width: 1500px; margin: 0 auto 130px } .teach > section:last-child { margin-bottom: 0 }
+.teach .big { display: block; margin-bottom: 110px } .teach .big h2 { font-size: clamp(44px, 7.6vw, 128px); line-height: 1; letter-spacing: -.02em; color: var(--pen); margin: 0 } .teach .big .lead { font-size: clamp(21px, 2vw, 30px); max-width: 24em } .teach p { max-width: 33em; font-size: 21px } .teach p + p { margin-top: 14px } .teach .small { font-size: 18px; color: var(--soft) } .teach b { font: 1.02em var(--hand) }
+.stuck { align-items: center !important } .stuck .chat { max-width: 860px } .stuck .log { height: 408px } .teach .lesson { display: block } .same { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; margin-bottom: 22px } .same h2 { margin: 0 } .same .ask { margin: 0; font-size: clamp(21px, 1.75vw, 28px) }
+.window { width: min(100%, calc((100vh - 270px) * 1.26)); min-width: min(100%, 620px); margin: 0 auto } .window :is(iframe, img) { display: block; width: 100%; aspect-ratio: 960 / 760; height: auto; border: 0; background: var(--card) }
+.four { list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 34px } .four h3 { font: 27px/1.15 var(--hand); margin: 0 0 8px; color: var(--pen) } .four p { font-size: 18px }
+#install h2 { color: var(--pen); font-size: clamp(36px, 3.6vw, 52px) } footer { padding: 24px var(--side) 56px; font-size: 17px; color: var(--soft) } footer p { max-width: 46em } section[id] { scroll-margin-top: 64px }
+@media (max-width: 819px), (max-aspect-ratio: 1/1) {
+  .live .say { top: 66vh; width: auto; max-width: 560px } .live #learn .say { top: min(50vh, calc(100vh - 410px)) } .pitch { max-width: 620px } .pitch .cmd { margin: 18px 0 10px } .lead { margin-top: 14px } .free { font-size: 16px } .live #hero { padding-top: 84px } .live #why .say { top: 96px; grid-template-columns: minmax(0, 1fr); gap: 22px } .live #why .say > div:first-child { padding: 0 } .live #sheet .say { top: 68px } .live #sheet .say p { display: none }
+  html:not(.live) #why .say, .notes section, .teach > section { grid-template-columns: minmax(0, 1fr) } .notes { padding-top: 72px } .picks { gap: 8px } .picks { margin: 10px 0 } .picks button { font-size: 17px } body { font-size: 18px } .notes p { font-size: 19px } .live #learn .say p { font-size: 17px; line-height: 1.4 }
+}
+@media (max-width: 819px) { .teach { padding: 84px 0 60px } .teach > section { margin-bottom: 84px } .teach .big { margin-bottom: 64px } .teach p { font-size: 19px } .four { grid-template-columns: 1fr 1fr; gap: 24px 20px } .four p { font-size: 17px } .log { font-size: 16px; padding: 16px 15px 0 } .live #why .log { height: 46vh } .log .me { font-size: 17px !important } .log pre { font-size: 13px !important } .stuck .log { height: 400px } }
+@media (max-width: 480px) { header nav a:nth-child(3) { display: none } .cmd { flex-direction: column; align-items: stretch; padding: 14px 12px 12px } .cmd code { font-size: 15px; padding: 0 4px } }
+@media print { .live canvas { display: none } }
+.two { display: grid; gap: 6px; margin: 16px 0 24px } .two div { display: grid; grid-template-columns: 5.2em 1fr; align-items: baseline } .two dt { font-family: var(--hand); font-size: clamp(22px, 1.7vw, 28px); line-height: 1.2; color: var(--pen) } .two dd { margin: 0; font-size: clamp(17px, 1.15vw, 21px); line-height: 1.4 }
+#install h3 { margin: 26px 0 10px; font-size: clamp(19px, 1.3vw, 23px); font-weight: 600 } #install h3:first-child { margin-top: 0 } #install h3 i { margin-right: .45em; font: 400 1.25em/1 var(--hand); color: var(--pen) }
+.asks { display: flex; flex-wrap: wrap; gap: 10px 12px } .asks .ask { margin: 0 } .asks .ask::before { content: none } .asks b { font-weight: 400; color: var(--pen) }
+
+.reels { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 22px } .reels img { width: calc(50% - 10px); max-width: 380px; height: auto; border-radius: 10px } @media (max-width: 600px) { .reels img { width: 100% } }
+</style>
+<script>if (window.Worker && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'live'</script>
+
+<a class="skip" href="#install">Skip to install</a>
+<header><a class="name" href="#top"><picture><source media="(prefers-color-scheme: dark)" srcset="mark-dark.svg"><img class="mark" src="mark-light.svg" width="28" height="38" alt=""></picture><picture><source media="(prefers-color-scheme: dark)" srcset="wordmark-dark.svg"><img src="wordmark-light.svg" width="118" height="26" alt="Unscribble"></picture></a><nav aria-label="Main"><a href="#why">Draw</a><a href="#teach">Teach</a><a href="https://github.com/DarrenChan99/unscribble">GitHub</a><a class="go" href="#install">Install</a></nav></header>
+
+<main id="top">
+<div class="world">
+<div class="desk"><canvas tabindex="0" role="img" aria-label="A hand-drawn jet engine. Drag it, or press the left and right arrow keys, to turn it."></canvas></div>
+
+<section id="hero" style="--len:125"><div class="pitch">
+  <h1><span id="line">We taught your agent to draw.</span> <span class="then">Now it can teach you.</span></h1>
+  <p class="lead">Ask how anything works. Instead of a wall of text, you get something to look at.</p>
+  <dl class="two"><div><dt>/draw</dt><dd>a 3D picture you can take apart</dd></div><div><dt>/explain</dt><dd>a short lesson that asks you first</dd></div></dl>
+  <div class="cmd"><code>npx skills add DarrenChan99/unscribble</code><button data-copy="npx skills add DarrenChan99/unscribble"><span aria-live="polite">Copy</span></button></div>
+  <p class="free">Free and open source. Works in Claude Code, Codex and other agents.</p>
+</div></section>
+
+<section id="why" style="--len:170"><div class="say">
+  <div><h2>You ask. You get an essay.</h2>
+  <p>It's all true. Most of it is gone by lunch.</p></div>
+  <div class="chat" role="img" aria-label="A chat. Someone asks how a jet engine works, and the agent answers with a long wall of text."><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>your agent</span></div><div class="log" aria-hidden="true"><div class="roll"><p class="me">explain how a jet engine works</p><div class="bot"><p>Great question! A jet engine (more specifically, a turbofan) is a type of air-breathing engine that generates thrust by accelerating a mass of air rearward. Let's break it down:</p><h4>1. Intake and fan</h4><p>The fan, driven by the low-pressure turbine, draws air into the inlet, where the flow divides into a bypass stream and a core stream.</p><h4>2. Compressor</h4><p>Multiple stages of rotating blades and stationary vanes incrementally raise the pressure of the core flow.</p><h4>3. Combustor</h4><p>The compressed air is mixed with fuel and ignited in a continuous process, significantly increasing its temperature and volume.</p><h4>4. Turbine</h4><p>The expanding gas passes through the high-pressure turbine, which drives the compressor, and then the low-pressure turbine, which drives the fan via a concentric shaft.</p><h4>5. Nozzle</h4><p>The remaining gas is accelerated through the nozzle. In a high-bypass configuration, most of the thrust comes from the bypass stream rather than the core.</p><p>In summary, a jet engine draws in air, compresses it, burns fuel and expels the exhaust to generate thrust. Would you like me to go deeper into any of these stages?</p></div></div></div><div class="box" aria-hidden="true">Ask anything</div></div>
+</div></section>
+
+<section id="sketch" style="--len:130"><div class="say">
+  <h2>Now it can draw</h2>
+  <p class="ask" data-type>how a jet engine works</p>
+  <p class="on">Your scroll is moving the pen.</p>
+</div><picture><source media="(prefers-color-scheme: dark)" srcset="stills/jet-dark.webp"><img src="stills/jet-light.webp" width="1000" height="640" loading="lazy" alt="The engine from outside: a round pod with the fan at the front."></picture></section>
+
+<section id="turn" style="--len:130"><div class="say">
+  <h2>Walk around it</h2>
+  <p>It is a solid model under the ink, so there is a back, a front and everything between.</p>
+</div></section>
+
+<section id="cut" style="--len:100"><div class="say">
+  <h2>Cut it open</h2>
+  <p>The casing comes away. The parts that spin stay whole.</p>
+</div><picture><source media="(prefers-color-scheme: dark)" srcset="stills/cut-dark.webp"><img src="stills/cut-light.webp" width="1000" height="640" loading="lazy" alt="The same engine with the near half of its casing cut away."></picture></section>
+
+<section id="apart" style="--len:105"><div class="say">
+  <h2>Take it apart</h2>
+  <p>Everything slides along the shaft it came from.</p>
+</div></section>
+
+<section id="names" style="--len:220"><div class="say">
+  <h2>Ask what each part does</h2>
+  <p>The words hold on to their parts, whichever way you turn it.</p>
+  <ol class="parts"><li>Fan: pushes air back</li><li>Compressor: squeezes the air</li><li>Combustor: burns fuel</li><li>First turbine: turns the compressor</li><li>Last turbines: turn the fan</li><li>Nozzle: speeds up the jet</li></ol>
+</div><picture><source media="(prefers-color-scheme: dark)" srcset="stills/apart-dark.webp"><img src="stills/apart-light.webp" width="1000" height="640" loading="lazy" alt="The engine pulled apart, with six numbered parts."></picture></section>
+
+<section id="together" style="--len:120"><div class="say">
+  <h2>So that is how</h2>
+  <p>A small fire spins the turbines. The turbines spin the fan. The fan throws cold air backward, and that push is most of the thrust.</p>
+</div></section>
+
+<section id="you" style="--len:110"><div class="say">
+  <h2>Now you</h2>
+  <p class="on">Grab the engine and throw it. Keep scrolling when you are done. It picks up from wherever you left it.</p>
+  <p class="off"><a href="demos/jet-engine.html">Turn the engine yourself</a></p>
+</div></section>
+
+<section id="color" style="--len:130"><div class="say">
+  <h2>Change it by asking</h2>
+  <p class="ask" data-type>make the fan green</p>
+  <p>Only the fan changes. The rest keeps every wobble it had.</p>
+</div><picture><source media="(prefers-color-scheme: dark)" srcset="stills/green-dark.webp"><img src="stills/green-light.webp" width="1000" height="640" loading="lazy" alt="The engine with a green fan. Nothing else has changed."></picture></section>
+
+<section id="learn" style="--len:190"><div class="say">
+  <h2>Quick check. Did it stick?</h2>
+  <p class="q" id="q">What turns the big fan at the front?</p>
+  <div class="picks" role="group" aria-labelledby="q"><button data-part="compressor">Compressor</button><button data-part="combustor">Combustor</button><button data-part="high turbine">First turbine</button><button data-part="low turbine">Last turbines</button><button data-part="nozzle">Nozzle</button></div>
+  <p class="answer" role="status"></p>
+</div><picture><source media="(prefers-color-scheme: dark)" srcset="stills/apart-dark.webp"><img src="stills/apart-light.webp" width="1000" height="640" loading="lazy" alt="The engine pulled apart, with six numbered parts."></picture></section>
+
+<section id="sheet" style="--len:200"><div class="say">
+  <h2>Ask it anything</h2>
+  <p>Each of these started as a question. Pick one and turn it.</p>
+</div><div class="off gallery"><a href="demos/robot-dog.html"><picture><source media="(prefers-color-scheme: dark)" srcset="stills/robot-dog-dark.webp"><img src="stills/robot-dog-light.webp" width="1000" height="640" loading="lazy" alt="A robot dog, mid-step, drawn by hand."></picture></a><a href="demos/heart.html"><picture><source media="(prefers-color-scheme: dark)" srcset="stills/heart-dark.webp"><img src="stills/heart-light.webp" width="1000" height="640" loading="lazy" alt="A human heart, cut open, drawn by hand."></picture></a><a href="demos/stirling-engine.html"><picture><source media="(prefers-color-scheme: dark)" srcset="stills/stirling-engine-dark.webp"><img src="stills/stirling-engine-light.webp" width="1000" height="640" loading="lazy" alt="An engine that runs on hot air, drawn by hand."></picture></a><a href="demos/neural-network.html"><picture><source media="(prefers-color-scheme: dark)" srcset="stills/neural-network-dark.webp"><img src="stills/neural-network-light.webp" width="1000" height="640" loading="lazy" alt="A neural network reading a digit, drawn by hand."></picture></a><a href="demos/planetary-gearbox.html"><picture><source media="(prefers-color-scheme: dark)" srcset="stills/planetary-gearbox-dark.webp"><img src="stills/planetary-gearbox-light.webp" width="1000" height="640" loading="lazy" alt="How a planetary gearbox slows a motor down, drawn by hand."></picture></a><a href="demos/watch.html"><picture><source media="(prefers-color-scheme: dark)" srcset="stills/watch-dark.webp"><img src="stills/watch-light.webp" width="1000" height="640" loading="lazy" alt="A mechanical watch, layer by layer, drawn by hand."></picture></a><a href="demos/tesseract.html"><picture><source media="(prefers-color-scheme: dark)" srcset="stills/tesseract-dark.webp"><img src="stills/tesseract-light.webp" width="1000" height="640" loading="lazy" alt="The shadow of a 4D cube, drawn by hand."></picture></a><a href="demos/gradient-descent.html"><picture><source media="(prefers-color-scheme: dark)" srcset="stills/gradient-descent-dark.webp"><img src="stills/gradient-descent-light.webp" width="1000" height="640" loading="lazy" alt="How gradient descent picks a valley, drawn by hand."></picture></a></div><nav class="pins" aria-label="Drawings"><div><a data-name="jet-engine" href="demos/jet-engine.html">a jet engine</a><a data-name="robot-dog" href="demos/robot-dog.html">a robot dog</a><a data-name="heart" href="demos/heart.html">a human heart</a><a data-name="stirling-engine" href="demos/stirling-engine.html">a Stirling engine</a><a data-name="neural-network" href="demos/neural-network.html">a neural network</a><a data-name="planetary-gearbox" href="demos/planetary-gearbox.html">a planetary gearbox</a><a data-name="watch" href="demos/watch.html">a mechanical watch</a><a data-name="tesseract" href="demos/tesseract.html">a 4D cube</a><a data-name="gradient-descent" href="demos/gradient-descent.html">gradient descent</a></div></nav></section>
+</div>
+
+<div class="teach" id="teach">
+<section class="big"><h2>And it can teach&nbsp;you.</h2>
+  <p class="lead">Think of the last thing you asked an AI to explain. You read the whole answer. Did you get it?</p></section>
+
+<section class="stuck">
+  <div><h2>“Hope this helps!”</h2><p>A definition you can't use, and a diagram made of slashes. So you nod, and move on.</p></div>
+  <div class="chat" role="img" aria-label="A chat. Someone asks for help with gradient descent and gets a definition and a broken diagram made of slashes."><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>your agent</span></div><div class="log" aria-hidden="true"><div class="roll"><p class="me">explain gradient descent to me, I don't get it</p><div class="bot"><p>Sure! Gradient descent is a first-order iterative optimization algorithm for finding a local minimum of a differentiable function. Here's a diagram to help you visualize it:</p><pre>loss
+ |*
+ | \          /
+ |  *--.    _/
+ |      \*_/ &lt;-- minimum (?)
+ +--------------&gt; weights</pre><p>As you can see, the parameters are updated in the direction of the negative gradient. Hope this helps!</p></div></div></div><div class="box" aria-hidden="true">Ask anything</div></div>
+</section>
+
+<section class="lesson">
+  <div class="same"><h2>Same question. Now it teaches.</h2><p class="ask">gradient descent</p></div>
+  <div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>a real lesson, made with /explain. Try it here</span></div><a href="demos/explain-gradient-descent.html"><picture><source media="(prefers-color-scheme: dark)" srcset="lesson-dark.webp"><img src="lesson-light.webp" width="960" height="760" loading="lazy" alt="A gradient descent lesson in 3D: a question, a guess, and a reason for the answer"></picture></a></div>
+  <ol class="four">
+    <li><h3>It asks first</h3><p>You guess before it tells you. Being a little wrong is what makes you want the answer.</p></li>
+    <li><h3>It shows you</h3><p>The picture moves, in 3D. You see why the rule is true before you see the formula.</p></li>
+    <li><h3>You take over</h3><p>Turn it, zoom in, drag the sliders. Break it and see what happens.</p></li>
+    <li><h3>It quizzes you</h3><p>One new case at the end. A wrong answer gets a reason, not a red cross.</p></li>
+  </ol>
+</section>
+
+<section class="like"><h2>Like the best math videos, but about your question</h2><div>
+  <p>The teaching style is inspired by 3Blue1Brown and Veritasium. Start with a puzzle. Let you be wrong. Build the picture before the formula. The difference is that nobody has to make the video first, and you can reach in and touch it.</p>
+  <p class="small">We're fans. We aren't connected to either of them.</p></div></section>
+
+<section id="lessons"><h2>Go on, pick one</h2><div>
+  <ul class="lessons">
+    <li><a href="demos/explain-gradient-descent.html">How does a machine learn from its mistakes?</a></li>
+    <li><a href="demos/explain-chain-rule.html">Why do rates multiply?</a></li>
+    <li><a href="demos/explain-neuron.html">What does one neuron actually do?</a></li>
+    <li><a href="demos/explain-attention.html">How does a chatbot know what “it” means?</a></li>
+    <li><a href="demos/explain-determinant.html">What is a determinant, really?</a></li>
+    <li><a href="demos/explain-pin-tumbler-lock.html">How does a lock know the right key?</a></li>
+    <li><a href="demos/explain-differential.html">How does a car turn a corner without skidding?</a></li>
+    <li><a href="demos/explain-four-stroke-engine.html">How do explosions turn a wheel?</a></li>
+    <li><a href="demos/explain-moon.html">Why does the moon change shape?</a></li>
+  </ul>
+  <p>Or bring your own: the lecture you missed, the chapter you read twice, the thing everyone else seems to get.</p></div></section>
+
+<section id="reels"><h2>And it makes the video</h2><div>
+  <p>Ask for a 30-second Reel and you get one, drawn on paper. The little network is real: it trains when the file loads, and the red lines are its real mistakes going backward.</p>
+  <div class="reels"><img src="reel-ai.webp" width="440" height="570" loading="lazy" alt="Red pen lines run back through a small neural network, then its answer rises into a mountain under the gold dots"><img src="reel-rocks.webp" width="440" height="570" loading="lazy" alt="A pebble hits the air above Earth and bursts into hand-drawn flames"></div>
+</div></section>
+<section><h2>Why it sticks</h2><div>
+  <p><b>Pictures beat paragraphs.</b> A <a href="https://par.nsf.gov/biblio/10637927">review of 181 studies</a> found large, consistent gains when text came with diagrams, both for remembering facts and for using them somewhere new.</p>
+  <p><b>Questions beat rereading.</b> In a <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">well-known experiment</a>, students who were tested on a passage remembered far more of it a week later than students who read it again.</p>
+  <p class="small">That is research on learning, not on this tool. It is why the tool does both.</p></div></section>
+</div>
+
+<div class="notes">
+<section><h2>More to turn</h2><div><ul class="lessons"><li><a href="demos/cycloidal-drive.html">a cycloidal drive</a></li><li><a href="demos/harmonic-drive.html">a harmonic drive</a></li><li><a href="demos/turbocharger.html">a turbocharger</a></li><li><a href="demos/ball-bearing.html">a ball bearing</a></li><li><a href="demos/quadcopter.html">how a drone turns on the spot</a></li><li><a href="demos/espresso-machine.html">an espresso machine</a></li><li><a href="demos/gear-reduction.html">a gear reduction</a></li><li><a href="demos/robot-arm.html">a robot arm</a></li><li><a href="demos/cpu-transistor.html">one transistor in a chip</a></li><li><a href="demos/neuron.html">one artificial neuron</a></li><li><a href="demos/dna.html">DNA, copying itself</a></li><li><a href="demos/chain-rule.html">the chain rule</a></li><li><a href="demos/vector-space.html">words as arrows</a></li><li><a href="demos/ray-tracing.html">how a picture is ray traced</a></li><li><a href="demos/saddle.html">a saddle surface</a></li></ul></div></section>
+
+<section><h2>Bring your own agent</h2><div>
+  <ul class="agents"><li role="img" aria-label="Claude Code" title="Claude Code"><svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg></li><li role="img" aria-label="Codex" title="Codex"><svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></li><li role="img" aria-label="Gemini CLI" title="Gemini CLI"><svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gemini-lobe-icons-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gemini-lobe-icons-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gemini-lobe-icons-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="gemini-lobe-icons-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="gemini-lobe-icons-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="gemini-lobe-icons-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg></li><li role="img" aria-label="Cursor" title="Cursor"><svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z"></path></svg></li><li role="img" aria-label="GitHub Copilot" title="GitHub Copilot"><svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M19.245 5.364c1.322 1.36 1.877 3.216 2.11 5.817.622 0 1.2.135 1.592.654l.73.964c.21.278.323.61.323.955v2.62c0 .339-.173.669-.453.868C20.239 19.602 16.157 21.5 12 21.5c-4.6 0-9.205-2.583-11.547-4.258-.28-.2-.452-.53-.453-.868v-2.62c0-.345.113-.679.321-.956l.73-.963c.392-.517.974-.654 1.593-.654l.029-.297c.25-2.446.81-4.213 2.082-5.52 2.461-2.54 5.71-2.851 7.146-2.864h.198c1.436.013 4.685.323 7.146 2.864zm-7.244 4.328c-.284 0-.613.016-.962.05-.123.447-.305.85-.57 1.108-1.05 1.023-2.316 1.18-2.994 1.18-.638 0-1.306-.13-1.851-.464-.516.165-1.012.403-1.044.996a65.882 65.882 0 00-.063 2.884l-.002.48c-.002.563-.005 1.126-.013 1.69.002.326.204.63.51.765 2.482 1.102 4.83 1.657 6.99 1.657 2.156 0 4.504-.555 6.985-1.657a.854.854 0 00.51-.766c.03-1.682.006-3.372-.076-5.053-.031-.596-.528-.83-1.046-.996-.546.333-1.212.464-1.85.464-.677 0-1.942-.157-2.993-1.18-.266-.258-.447-.661-.57-1.108-.32-.032-.64-.049-.96-.05zm-2.525 4.013c.539 0 .976.426.976.95v1.753c0 .525-.437.95-.976.95a.964.964 0 01-.976-.95v-1.752c0-.525.437-.951.976-.951zm5 0c.539 0 .976.426.976.95v1.753c0 .525-.437.95-.976.95a.964.964 0 01-.976-.95v-1.752c0-.525.437-.951.976-.951zM7.635 5.087c-1.05.102-1.935.438-2.385.906-.975 1.037-.765 3.668-.21 4.224.405.394 1.17.657 1.995.657h.09c.649-.013 1.785-.176 2.73-1.11.435-.41.705-1.433.675-2.47-.03-.834-.27-1.52-.63-1.813-.39-.336-1.275-.482-2.265-.394zm6.465.394c-.36.292-.6.98-.63 1.813-.03 1.037.24 2.06.675 2.47.968.957 2.136 1.104 2.776 1.11h.044c.825 0 1.59-.263 1.995-.657.555-.556.765-3.187-.21-4.224-.45-.468-1.335-.804-2.385-.906-.99-.088-1.875.058-2.265.394zM12 7.615c-.24 0-.525.015-.84.044.03.16.045.336.06.526l-.001.159a2.94 2.94 0 01-.014.25c.225-.022.425-.027.612-.028h.366c.187 0 .387.006.612.028-.015-.146-.015-.277-.015-.409.015-.19.03-.365.06-.526a9.29 9.29 0 00-.84-.044z"></path></svg></li><li role="img" aria-label="Grok" title="Grok"><svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></svg></li><li role="img" aria-label="OpenCode" title="OpenCode"><svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M16 6H8v12h8V6zm4 16H4V2h16v20z"></path></svg></li><li role="img" aria-label="Windsurf" title="Windsurf"><svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M23.78 5.004h-.228a2.187 2.187 0 00-2.18 2.196v4.912c0 .98-.804 1.775-1.76 1.775a1.818 1.818 0 01-1.472-.773L13.168 5.95a2.197 2.197 0 00-1.81-.95c-1.134 0-2.154.972-2.154 2.173v4.94c0 .98-.797 1.775-1.76 1.775-.57 0-1.136-.289-1.472-.773L.408 5.098C.282 4.918 0 5.007 0 5.228v4.284c0 .216.066.426.188.604l5.475 7.889c.324.466.8.812 1.351.938 1.377.316 2.645-.754 2.645-2.117V11.89c0-.98.787-1.775 1.76-1.775h.002c.586 0 1.135.288 1.472.773l4.972 7.163a2.15 2.15 0 001.81.95c1.158 0 2.151-.973 2.151-2.173v-4.939c0-.98.787-1.775 1.76-1.775h.194c.122 0 .22-.1.22-.222V5.225a.221.221 0 00-.22-.222z"></path></svg></li><li role="img" aria-label="Kimi Code" title="Kimi Code"><svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M21.846 0a1.923 1.923 0 110 3.846H20.15a.226.226 0 01-.227-.226V1.923C19.923.861 20.784 0 21.846 0z" fill="#1783FF"></path><path d="M11.065 11.199l7.257-7.2c.137-.136.06-.41-.116-.41H14.3a.164.164 0 00-.117.051l-7.82 7.756c-.122.12-.302.013-.302-.179V3.82c0-.127-.083-.23-.185-.23H3.186c-.103 0-.186.103-.186.23V19.77c0 .128.083.23.186.23h2.69c.103 0 .186-.102.186-.23v-3.25c0-.069.025-.135.069-.178l2.424-2.406a.158.158 0 01.205-.023l6.484 4.772a7.677 7.677 0 003.453 1.283c.108.012.2-.095.2-.23v-3.06c0-.117-.07-.212-.164-.227a5.028 5.028 0 01-2.027-.807l-5.613-4.064c-.117-.078-.132-.279-.028-.381z" fill="currentColor"></path></svg></li><li role="img" aria-label="Qwen Code" title="Qwen Code"><svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M19.713 2.825h-5.907c0-.251-.066-.503-.196-.728L12.819.728A1.46 1.46 0 0 0 11.559 0h-1.58c-.52 0-1 .275-1.26.728l-2.42 4.19a1.45 1.45 0 0 0 0 1.453l.791 1.37c.26.448.74.727 1.26.727h11.36c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451l-.79-1.37a1.46 1.46 0 0 0-1.26-.728zM.195 9.905l2.951 5.115a1.46 1.46 0 0 0-.531.531l-.791 1.37a1.45 1.45 0 0 0 0 1.452l.79 1.37c.26.448.74.727 1.26.727h4.84c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451L5.086 7.083a1.46 1.46 0 0 0-1.26-.728h-1.58c-.52 0-1 .276-1.26.728l-.79 1.37a1.45 1.45 0 0 0 0 1.452m15.888 13.367 2.951-5.115c.217.125.469.196.728.196h1.582c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451l-2.42-4.191a1.46 1.46 0 0 0-1.259-.728h-1.582c-.52 0-1 .276-1.259.728l-5.678 9.838a1.45 1.45 0 0 0 0 1.452l.79 1.37c.26.448.74.727 1.26.727h1.582c.52 0 1-.275 1.26-.728z" fill="#082dff"></path></svg></li><li role="img" aria-label="Mistral Vibe" title="Mistral Vibe"><svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M3.428 3.4h3.429v3.428H3.428V3.4zm13.714 0h3.43v3.428h-3.43V3.4z" fill="gold"></path><path d="M3.428 6.828h6.857v3.429H3.429V6.828zm10.286 0h6.857v3.429h-6.857V6.828z" fill="#FFAF00"></path><path d="M3.428 10.258h17.144v3.428H3.428v-3.428z" fill="#FF8205"></path><path d="M3.428 13.686h3.429v3.428H3.428v-3.428zm6.858 0h3.429v3.428h-3.429v-3.428zm6.856 0h3.43v3.428h-3.43v-3.428z" fill="#FA500F"></path><path d="M0 17.114h10.286v3.429H0v-3.429zm13.714 0H24v3.429H13.714v-3.429z" fill="#E10500"></path></svg></li><li role="img" aria-label="Cline" title="Cline"><svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M17.035 3.991c2.75 0 4.98 2.24 4.98 5.003v1.667l1.45 2.896a1.01 1.01 0 01-.002.909l-1.448 2.864v1.668c0 2.762-2.23 5.002-4.98 5.002H7.074c-2.751 0-4.98-2.24-4.98-5.002V17.33l-1.48-2.855a1.01 1.01 0 01-.003-.927l1.482-2.887V8.994c0-2.763 2.23-5.003 4.98-5.003h9.962zM8.265 9.6a2.274 2.274 0 00-2.274 2.274v4.042a2.274 2.274 0 004.547 0v-4.042A2.274 2.274 0 008.265 9.6zm7.326 0a2.274 2.274 0 00-2.274 2.274v4.042a2.274 2.274 0 104.548 0v-4.042A2.274 2.274 0 0015.59 9.6z"></path><path d="M12.054 5.558a2.779 2.779 0 100-5.558 2.779 2.779 0 000 5.558z"></path></svg></li></ul>
+  <p>It installs in all of these. So far we have tested drawings in Claude Code and Codex.</p></div></section>
+
+<section><h2>Keep the drawing</h2><div>
+  <p>Each one is also a normal Excalidraw file. Open it, then move, recolor or retype anything. <a href="jet-engine.excalidraw" download>Download the jet engine</a> and drop it on excalidraw.com.</p></div></section>
+
+<section><h2>Under a second</h2><div>
+  <p>We timed 31 examples on an Apple M1 Max. Each went from file to finished picture in less than one second. Your agent also needs time to write the file. <a href="https://github.com/DarrenChan99/unscribble/blob/main/bench/README.md">How we measured it</a>.</p>
+  <p>The 3D core is written in Rust. It runs on your computer and, as WebAssembly, in this page: it is drawing what you turn right now.</p></div></section>
+
+<section id="install"><h2>Give yours a pen</h2><div>
+  <h3><i>1</i> Install it once</h3>
+  <div class="cmd"><code>npx skills add DarrenChan99/unscribble</code><button data-copy="npx skills add DarrenChan99/unscribble"><span aria-live="polite">Copy</span></button></div>
+  <h3><i>2</i> Ask</h3>
+  <p class="asks"><span class="ask"><b>/draw</b> how a zipper works</span> <span class="ask"><b>/explain</b> gradient descent</span></p>
+  <h3><i>3</i> Turn it, or say what to change</h3>
+  <p class="asks"><span class="ask">make the slider red</span></p>
+  <p class="small">You need Node 22.20 or newer. The first drawing downloads Excalidraw, and Chromium if you don't have it.</p></div></section>
+</div>
+</main>
+
+<footer><p>Free and open source, MIT. <a href="https://github.com/DarrenChan99/unscribble">Code on GitHub</a>. Uses Excalidraw to render and export. Not made by or affiliated with Excalidraw, Anthropic or the other companies named here.</p></footer>
+<script src="site.js" defer></script>
+</html>

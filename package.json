@@ -1,0 +1,45 @@
+{
+  "name": "unscribble",
+  "displayName": "Unscribble",
+  "owner": "DarrenChan99",
+  "version": "0.1.0",
+  "description": "We taught your agent to draw. Now it can teach you. Hand-drawn 3D pictures you can take apart, and lessons that ask you questions back.",
+  "type": "module",
+  "bin": {
+    "unscribble": "cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "engine",
+    "!engine/test*.mjs",
+    "examples",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/install.mjs && node engine/test.mjs && node engine/test-explain.mjs && node engine/test-reel.mjs",
+    "test:pages": "node engine/test-player.mjs docs/demos/explain-*.html",
+    "bench": "node bench/run.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DarrenChan99/unscribble.git"
+  },
+  "homepage": "https://darrenchan99.github.io/unscribble/",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "claude-skills",
+    "codex",
+    "cursor",
+    "excalidraw",
+    "hand-drawn",
+    "3d",
+    "diagram",
+    "explainer",
+    "webassembly"
+  ]
+}

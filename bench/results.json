@@ -1,0 +1,195 @@
+{
+ "date": "2026-12-30",
+ "machine": "Apple M1 Max, 10 cores",
+ "system": "darwin arm64",
+ "node": "v24.24.0",
+ "runs": 5,
+ "unit": "ms, command to finished .excalidraw, .svg and .png. quick: ms with --quick, to one .png",
+ "rows": {
+  "palette": {
+   "median": 539,
+   "min": 534,
+   "max": 557,
+   "quick": 110
+  },
+  "control-loop": {
+   "median": 554,
+   "min": 534,
+   "max": 576,
+   "quick": 100
+  },
+  "debug-flow": {
+   "median": 561,
+   "min": 540,
+   "max": 579
+  },
+  "robot-arm": {
+   "median": 562,
+   "min": 559,
+   "max": 592,
+   "quick": 192
+  },
+  "ray-tracing": {
+   "median": 563,
+   "min": 555,
+   "max": 577,
+   "quick": 203
+  },
+  "saddle": {
+   "median": 563,
+   "min": 556,
+   "max": 578,
+   "quick": 165
+  },
+  "cpu-transistor": {
+   "median": 564,
+   "min": 549,
+   "max": 577,
+   "quick": 176
+  },
+  "vector-space": {
+   "median": 566,
+   "min": 559,
+   "max": 596,
+   "quick": 181
+  },
+  "chain-rule": {
+   "median": 576,
+   "min": 566,
+   "max": 585,
+   "quick": 155
+  },
+  "robot-dog": {
+   "median": 600,
+   "min": 582,
+   "max": 608,
+   "quick": 274
+  },
+  "exploded-wheel": {
+   "median": 606,
+   "min": 597,
+   "max": 626,
+   "quick": 290
+  },
+  "neuron": {
+   "median": 613,
+   "min": 595,
+   "max": 623,
+   "quick": 224
+  },
+  "gradient-descent": {
+   "median": 616,
+   "min": 603,
+   "max": 629,
+   "quick": 272
+  },
+  "espresso-machine": {
+   "median": 618,
+   "min": 609,
+   "max": 625,
+   "quick": 271
+  },
+  "robot-leg": {
+   "median": 618,
+   "min": 596,
+   "max": 636,
+   "quick": 215
+  },
+  "turbocharger": {
+   "median": 621,
+   "min": 606,
+   "max": 633,
+   "quick": 294
+  },
+  "tesseract": {
+   "median": 636,
+   "min": 607,
+   "max": 642,
+   "quick": 287
+  },
+  "quadcopter": {
+   "median": 637,
+   "min": 615,
+   "max": 646,
+   "quick": 279
+  },
+  "gear-reduction": {
+   "median": 642,
+   "min": 616,
+   "max": 653,
+   "quick": 255
+  },
+  "cycloidal-drive": {
+   "median": 646,
+   "min": 637,
+   "max": 655,
+   "quick": 237
+  },
+  "dna": {
+   "median": 675,
+   "min": 671,
+   "max": 686,
+   "quick": 284
+  },
+  "ball-bearing": {
+   "median": 678,
+   "min": 672,
+   "max": 694,
+   "quick": 355
+  },
+  "jet-engine": {
+   "median": 716,
+   "min": 703,
+   "max": 750,
+   "quick": 315
+  },
+  "https": {
+   "median": 718,
+   "min": 710,
+   "max": 727,
+   "quick": 251
+  },
+  "harmonic-drive": {
+   "median": 728,
+   "min": 721,
+   "max": 738,
+   "quick": 395
+  },
+  "stirling-engine": {
+   "median": 735,
+   "min": 715,
+   "max": 762,
+   "quick": 321
+  },
+  "watch": {
+   "median": 736,
+   "min": 721,
+   "max": 770,
+   "quick": 316
+  },
+  "planetary-gearbox": {
+   "median": 743,
+   "min": 731,
+   "max": 747,
+   "quick": 293
+  },
+  "neural-network": {
+   "median": 763,
+   "min": 741,
+   "max": 782,
+   "quick": 369
+  },
+  "heart": {
+   "median": 829,
+   "min": 823,
+   "max": 832,
+   "quick": 565
+  },
+  "google-sign-in": {
+   "median": 842,
+   "min": 830,
+   "max": 856,
+   "quick": 385
+  }
+ }
+}
