@@ -1,0 +1,17 @@
+# For GitHub's language bar. Hand-written engine code always counts. Leave it out of this file.
+
+# made by a build, not by hand
+engine/core.wasm.mjs   linguist-generated
+docs/index.html        linguist-generated
+docs/site.js           linguist-generated
+docs/engine.js         linguist-generated
+docs/demos/**          linguist-generated
+docs/*.excalidraw      linguist-generated
+
+# explains, shows or checks the engine, but isn't part of it
+docs/**                linguist-documentation
+examples/**            linguist-documentation
+bench/**               linguist-documentation
+test/**                linguist-documentation
+engine/test*.mjs       linguist-documentation
+assets/**              linguist-documentation
