@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { fileUrls } from './setup.mjs';
 import { ready, RT, launch } from './draw.mjs';
 import { compileTex } from './build.mjs';
 import { TEX, tex } from './stage.mjs';
@@ -55,6 +56,7 @@ export async function bundle(code) {
     minify: true,
     format: 'iife',
     write: false,
+    plugins: [fileUrls],
     nodePaths: [path.join(RT, 'node_modules')],
     logLevel: 'silent',
   });

@@ -29,6 +29,7 @@ await Promise.all(
 );
 for (const [f, r] of done) {
   ok(`${f} passes`, !r.problems.length);
+  if (r.problems.length) console.log(JSON.stringify(r.problems).slice(0, 1500));
   if (f.endsWith('.mmd'))
     ok(
       'mermaid gives real shapes, not one picture',

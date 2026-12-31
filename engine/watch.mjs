@@ -13,7 +13,7 @@ import { Worker, isMainThread, parentPort, workerData } from 'node:worker_thread
 import { ready, RT, lastDraw, whatWent } from './draw.mjs';
 import { facts, bundle, shell, data } from './turn.mjs';
 import { TEX } from './stage.mjs';
-import { owned } from './setup.mjs';
+import { fileUrls, local, owned } from './setup.mjs';
 import { plain, where } from './plain.mjs';
 const me = fileURLToPath(import.meta.url),
   here = path.dirname(me),
@@ -87,7 +87,9 @@ async function script(file, n) {
     name: 'kit',
     setup(b) {
       b.onResolve({ filter: /kit\.mjs$/ }, a =>
-        path.resolve(a.resolveDir, a.path) === path.join(here, 'kit.mjs') ? { path: 'kit', namespace: 'page' } : null,
+        path.resolve(a.resolveDir, local(a.path)) === path.join(here, 'kit.mjs')
+          ? { path: 'kit', namespace: 'page' }
+          : null,
       );
       b.onLoad({ filter: /.*/, namespace: 'page' }, () => ({ contents: 'module.exports = window.KIT' }));
     },
@@ -101,7 +103,7 @@ async function script(file, n) {
     format: 'iife',
     write: false,
     metafile: true,
-    plugins: [kit],
+    plugins: [kit, fileUrls],
     nodePaths: [path.join(RT, 'node_modules')],
     logLevel: 'silent',
   });

@@ -190,7 +190,8 @@ export default (d, v) => { d.setup({ message: 'm' }); d.title('Two things'); d.s
       scaleFactor: 2.5,
       gestureSourceType: 'touch',
     });
-    ok('two fingers zoom the page', (await p.evaluate(() => visualViewport.scale)) > 1.5 && !p.bad.length);
+    const zoomed = await p.waitForFunction(() => visualViewport.scale > 1.5, null, { timeout: 5000 }).catch(() => 0);
+    ok('two fingers zoom the page', zoomed && !p.bad.length);
     await p.close();
     const wide = await see(br, pair),
       w = await box(wide).catch(() => null),

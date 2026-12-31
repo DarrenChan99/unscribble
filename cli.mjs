@@ -49,11 +49,11 @@ const about = e => {
       s.match(/(?:\.title\(|^(?:  |export default \{ )(?:kind: '\w+', )?title: )(['"`])(.+?)\1/m)?.slice(1))?.[1];
   return (t || s.split('\n')[0].replace(/^(\/\/|%%)\s*/, '')).replace(/\s+·\s+/, ': ');
 };
-/** An example as it reads from this folder: it finds the engine, and any drawing it borrows, where they are. */
+/** An example as it reads from this folder: it finds the engine where it is. A drawing it borrows is copied beside it. */
 const moved = file =>
-  fs.readFileSync(file, 'utf8').replace(/from '((?:\.\.?\/)+[\w./-]+)'/g, (m, f) => {
-    const to = path.resolve(path.dirname(file), f);
-    return `from ${JSON.stringify(process.platform === 'win32' ? path.relative(process.cwd(), to).replace(/\\/g, '/') : to)}`;
+  fs.readFileSync(file, 'utf8').replace(/from '((?:\.\.\/)+[\w./-]+)'/g, (m, f) => {
+    const to = path.resolve(path.dirname(file), f); // Windows can't import C:\..., so a file: address there
+    return `from ${JSON.stringify(process.platform === 'win32' ? pathToFileURL(to).href : to)}`;
   });
 async function examples([want, ...more]) {
   const E = all();

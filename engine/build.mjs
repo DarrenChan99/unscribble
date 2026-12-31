@@ -11,6 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { fileUrls } from './setup.mjs';
 import { spawn, execFileSync } from 'node:child_process';
 import { render, mathSvg, ready, RT, launch } from './draw.mjs';
 import { TEX, tex } from './stage.mjs';
@@ -142,6 +143,7 @@ async function page(file, out) {
     minify: true,
     format: 'iife',
     write: false,
+    plugins: [fileUrls],
     nodePaths: [path.join(RT, 'node_modules')],
     logLevel: 'error',
   });

@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 const BROWSER = { playwright: '^1.49.0' },
   DEPS = {
     ...BROWSER,
@@ -25,6 +26,12 @@ const SMALL = {
 const has = (RT, p) => fs.existsSync(path.join(RT, 'node_modules', p, 'package.json')),
   lock = RT => path.join(RT, 'installing'),
   wait = ms => new Promise(ok => setTimeout(ok, ms));
+/** A copied example on Windows imports the engine by its file: address, which esbuild can't read by itself. */
+export const local = p => (p.startsWith('file:') ? fileURLToPath(p) : p);
+export const fileUrls = {
+  name: 'file-urls',
+  setup: b => b.onResolve({ filter: /^file:/ }, a => ({ path: local(a.path) })),
+};
 /** Everything npm brings is there, and no install stopped halfway. */
 export const installed = RT =>
   !fs.existsSync(lock(RT)) && has(RT, '@excalidraw/excalidraw') && has(RT, '@excalidraw/mermaid-to-excalidraw');
