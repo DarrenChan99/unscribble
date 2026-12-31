@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // draw.mjs <drawing.mjs | chart.mmd> [--out dir] [--theme light|dark|both] [--compare ref.png] [--crop x,y,w,h] [--set name=number,...] [--quick] [--turn]   Writes .excalidraw, .svg, .png and a small .view.png, and checks the layout. --quick makes only the small picture, with no browser, in about a third of a second. --turn adds a page where the reader turns the 3D. Exit 1 if a check fails.
-import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import http from 'node:http'; import module, { createRequire } from 'node:module'; import { pathToFileURL, fileURLToPath } from 'node:url'; import { spawn } from 'node:child_process'; import { install, installed, owned, claim } from './setup.mjs';
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import http from 'node:http'; import module, { createRequire } from 'node:module'; import { pathToFileURL, fileURLToPath } from 'node:url'; import { spawn, spawnSync } from 'node:child_process'; import { install, installed, installedSmall, owned, claim } from './setup.mjs';
 import { Kit, FONT } from './kit.mjs'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { check } from './check.mjs'; import { valuesOf } from './live.mjs'; import { opened } from './edits.mjs'; import { plain, where } from './plain.mjs'; import { put } from './put.mjs'; import { linkPoints } from './links.mjs';
 export { elbow } from './links.mjs';
 export const RT = path.resolve(process.env.EXCALIDRAW_RUNTIME || path.join(os.homedir(), '.cache/excalidraw-skill')), req = createRequire(path.join(RT, 'x.js'));
@@ -111,7 +111,11 @@ const LAST = path.join(RT, 'last.json'), lasts = () => { try { return JSON.parse
 export const lastDraw = file => lasts()[path.resolve(file)];
 const remember = (file, how) => { try { const L = lasts(), k = path.resolve(file); delete L[k]; L[k] = how; fs.writeFileSync(LAST, JSON.stringify(Object.fromEntries(Object.entries(L).slice(-200)))); } catch {} };
 /** An error as { line, msg }. Node doesn't say where a typing mistake is, so the bundler is asked. */
-export function whatWent(e, file) { if (/^SyntaxError/.test(e.stack || '')) try { req('esbuild').transformSync(fs.readFileSync(file, 'utf8'), { format: 'esm', logLevel: 'silent' }); } catch (x) { return plain(x, file); } return plain(e, file); }
+export function whatWent(e, file) {
+  if (/^SyntaxError/.test(e.stack || '')) if (installed(RT)) try { req('esbuild').transformSync(fs.readFileSync(file, 'utf8'), { format: 'esm', logLevel: 'silent' }); } catch (x) { return plain(x, file); }
+    else { const s = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' }).stderr.split(/\r?\n/), line = +s[0].match(/:(\d+)$/)?.[1]; if (line) return { line, msg: `${e.message}, near: ${s[1].trim().slice(0, 80)}` }; } // --quick alone has no bundler, but Node can say where when asked
+  return plain(e, file);
+}
 const near = p => { const r = path.relative(process.cwd(), path.resolve(p)); return r.length < path.resolve(p).length && !r.startsWith('../..') ? r : p; };
 /** Draw files, write them, and print what to fix. Returns 0 if all is well. The page to turn and the picture are made at the same time, in one browser. */
 export async function draw(files, { out, theme, turn, compare, crop, set, checkOnly } = {}) {
@@ -133,7 +137,8 @@ export async function draw(files, { out, theme, turn, compare, crop, set, checkO
 }
 if (isMainThread && process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2), has = k => a.includes(k) && !!a.splice(a.indexOf(k), 1), turn = has('--turn'), paper = has('--paper'), look = has('--quick') || paper, checkOnly = has('--check-only'), watch = has('--watch'), opt = k => { const i = a.indexOf(k); return i < 0 ? undefined : a.splice(i, 2)[1]; }, out = opt('--out'), compare = opt('--compare'), theme = opt('--theme'), crop = opt('--crop')?.split(',').map(Number), sets = opt('--set'), set = sets && Object.fromEntries(sets.split(',').filter(Boolean).map(q => q.split('=')).map(([k, n]) => [k, +n]));
+  const finish = c => { process.exit(c); };
   if (watch) import('./watch.mjs').then(w => w.main(a)).then(c => { if (c !== null) process.exit(c); }); else if (!a.length) { console.error('Usage: node draw.mjs <drawing.mjs | chart.mmd> [--out dir] [--quick] [--turn] [--watch] [--theme light|dark|both] [--compare ref.png] [--crop x,y,w,h] [--set name=number,...]'); process.exit(2); }
-  else if (look) import('./quick.mjs').then(async Q => { claim(RT); if (!installed(RT)) await install(RT); if (Q.able(RT, a)) return Q.quick(RT, a, { out, theme, set, paper }); console.log('  TIP --quick needs Node 22.15 and a fresh setup (doctor --fix), so this was drawn the usual way.'); return draw(a, { out, theme, set }); }).then(c => process.exit(c), e => { const p = whatWent(e, a[0]); console.log(`ERROR ${where(a[0], p.line)}  ${p.msg}`); if (process.env.DEBUG) console.error(e); process.exit(1); });
-  else draw(a, { out, theme, turn, compare, crop, set, checkOnly }).then(c => process.exit(c)); // not awaited here: build.mjs needs this file to have finished loading
+  else if (look) import('./quick.mjs').then(async Q => { claim(RT); const small = Q.can(a); if (!installed(RT) && !(small && installedSmall(RT))) await install(RT, small); if (Q.able(RT, a)) return Q.quick(RT, a, { out, theme, set, paper }); console.log('  TIP --quick needs Node 22.15 and a fresh setup (doctor --fix), so this was drawn the usual way.'); return draw(a, { out, theme, set }); }).then(finish, e => { const p = whatWent(e, a[0]); console.log(`ERROR ${where(a[0], p.line)}  ${p.msg}`); if (process.env.DEBUG) console.error(e); process.exit(1); });
+  else draw(a, { out, theme, turn, compare, crop, set, checkOnly }).then(finish); // not awaited here: build.mjs needs this file to have finished loading
 }

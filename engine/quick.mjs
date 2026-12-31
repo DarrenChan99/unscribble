@@ -1,12 +1,12 @@
 // draw --quick: a look at a drawing without starting a browser. The engine's own painter makes the picture and resvg, a renderer in Rust, turns it into a PNG.
 // It writes only the small .view.png, and runs the layout check. The .excalidraw, .svg and full PNG still come from `draw`.
-import fs from 'node:fs'; import path from 'node:path'; import module, { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
+import fs from 'node:fs'; import path from 'node:path'; import module, { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { put } from './put.mjs'; import { measure, wrap } from './kit.mjs'; import { check } from './check.mjs';
 const VIEW = 800, PAD = 24, NAMES = { 5: 'Excalifont', 6: 'Nunito', 8: 'ComicShanns' };
-/** The fonts, unpacked once: resvg reads .ttf and Excalidraw ships .woff2. */
+/** Excalidraw's fonts, unpacked once: resvg reads .ttf and these are .woff2. They come with this package, so --quick doesn't download all of Excalidraw for them. */
 export async function fonts(RT, req) {
   const dir = path.join(RT, 'ttf'); if (fs.existsSync(dir)) return dir;
-  const from = path.join(RT, 'node_modules/@excalidraw/excalidraw/dist/prod/fonts'), tmp = `${dir}-${process.pid}`, { decompress } = req('wawoff2'); fs.mkdirSync(tmp);
+  const from = fileURLToPath(new URL('fonts', import.meta.url)), tmp = `${dir}-${process.pid}`, { decompress } = req('wawoff2'); fs.mkdirSync(tmp);
   for (const n of Object.values(NAMES)) for (const f of fs.readdirSync(path.join(from, n))) if (f.endsWith('.woff2')) fs.writeFileSync(path.join(tmp, `${n}-${f.slice(0, -6)}.ttf`), await decompress(fs.readFileSync(path.join(from, n, f))));
   try { fs.renameSync(tmp, dir); } catch { fs.rmSync(tmp, { recursive: true, force: true }); } return dir; // another drawing may have got there first
 }
@@ -31,7 +31,7 @@ function finished(els) {
   } return out;
 }
 /** Can this computer do it? If not, the caller draws the usual way. */
-export const able = (RT, files) => !!module.registerHooks && ['@resvg/resvg-js', 'wawoff2'].every(p => fs.existsSync(path.join(RT, 'node_modules', p, 'package.json'))) && files.every(f => !f.endsWith('.mmd'));
+export const can = files => !!module.registerHooks && files.every(f => !f.endsWith('.mmd')), able = (RT, files) => can(files) && ['@resvg/resvg-js', 'wawoff2'].every(p => fs.existsSync(path.join(RT, 'node_modules', p, 'package.json')));
 export async function quick(RT, files, { out, theme, set, paper } = {}) {
   const base = path.join(RT, 'x.js'), req = createRequire(base), near = p => path.relative(process.cwd(), p) || p;
   module.registerHooks({ resolve(s, c, next) { try { return next(s, c); } catch (e) { if (/^[./]|:/.test(s)) throw e; return next(s, { ...c, parentURL: pathToFileURL(base).href }); } } }); // the painter's one package lives with the other downloads

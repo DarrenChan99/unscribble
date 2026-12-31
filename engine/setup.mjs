@@ -1,9 +1,12 @@
 // The first run: get Excalidraw and a small browser, once, and say how it is going. Also `doctor`, which says what is missing and how to fix it.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn, spawnSync } from 'node:child_process'; import { createRequire } from 'node:module';
 const BROWSER = { playwright: '^1.49.0' }, DEPS = { ...BROWSER, '@excalidraw/excalidraw': '0.18.0', '@excalidraw/mermaid-to-excalidraw': '3.6.0', '@resvg/resvg-js': '2.6.2', esbuild: '^0.25.0', 'mathjax-full': '3.2.2', react: '18.3.1', 'react-dom': '18.3.1', wawoff2: '2.0.1' };
+const SMALL = { '@resvg/resvg-js': DEPS['@resvg/resvg-js'], 'mathjax-full': DEPS['mathjax-full'], roughjs: '4.6.4', wawoff2: DEPS.wawoff2 }; // all that --quick needs
 const has = (RT, p) => fs.existsSync(path.join(RT, 'node_modules', p, 'package.json')), lock = RT => path.join(RT, 'installing'), wait = ms => new Promise(ok => setTimeout(ok, ms));
 /** Everything npm brings is there, and no install stopped halfway. */
 export const installed = RT => !fs.existsSync(lock(RT)) && has(RT, '@excalidraw/excalidraw') && has(RT, '@excalidraw/mermaid-to-excalidraw');
+/** Enough for --quick, with or without the rest. */
+export const installedSmall = RT => !fs.existsSync(lock(RT)) && Object.keys(SMALL).every(p => has(RT, p));
 const OURS = 'OURS.txt', named = RT => { try { return JSON.parse(fs.readFileSync(path.join(RT, 'package.json'), 'utf8')).name === 'excalidraw-skill-runtime'; } catch { return false; } };
 /** We made this folder, so its files are ours to replace and delete. */
 export const owned = RT => fs.existsSync(path.join(RT, OURS)) || named(RT);
@@ -24,16 +27,18 @@ export function npmTrouble(text, RT) {
   if (/EACCES|EPERM|EROFS/.test(text)) return `${RT} can't be written to. Set EXCALIDRAW_RUNTIME to a folder that can, then draw again.`;
   return `npm could not install Excalidraw into ${RT}:\n${text.split('\n').filter(l => /npm (error|ERR)/.test(l)).slice(0, 4).join('\n') || text.slice(-300)}`;
 }
-export async function install(RT) {
+/** small: only what --quick needs, so no Excalidraw and no browser. */
+export async function install(RT, small) {
   for (let told; ;) try { fs.writeFileSync(lock(RT), String(process.pid), { flag: 'wx' }); break; } catch (e) { // two drawings at once on a first run: the second waits for the first
     if (e.code !== 'EEXIST') throw Error(npmTrouble(e.code, RT)); let pid; try { pid = +fs.readFileSync(lock(RT), 'utf8'); } catch { continue; }
-    if (pid && !alive(pid)) { fs.rmSync(lock(RT), { force: true }); continue; } if (!told) console.error('Another drawing is doing the first-run setup. Waiting for it.'); told = true; await wait(500); if (installed(RT)) return;
+    if (pid && !alive(pid)) { fs.rmSync(lock(RT), { force: true }); continue; } if (!told) console.error('Another drawing is doing the first-run setup. Waiting for it.'); told = true; await wait(500); if (installed(RT) || small && installedSmall(RT)) return;
   }
   const t0 = Date.now(), tty = process.stderr.isTTY, state = { Excalidraw: 'starting', Browser: 'waiting' }; let last = '';
-  const show = () => { if (!tty) return; const s = `  Excalidraw: ${state.Excalidraw}   Small browser: ${state.Browser}   ${Math.round((Date.now() - t0) / 1000)} s`; process.stderr.write('\r' + s.padEnd(last.length)); last = s; }, tick = setInterval(show, 250), drop = () => fs.rmSync(lock(RT), { force: true }), end = () => process.exit(1); process.once('exit', drop); process.once('SIGINT', end); process.once('SIGTERM', end);
-  console.error(`First drawing on this computer: getting Excalidraw and a small browser (about 450 MB on disk, usually under a minute).\n  They go in ${RT} and Playwright's browser folder. Later drawings skip this.`);
+  const show = () => { if (!tty) return; const s = `  ${small ? '' : `Excalidraw: ${state.Excalidraw}   Small browser: ${state.Browser}   `}${Math.round((Date.now() - t0) / 1000)} s`; process.stderr.write('\r' + s.padEnd(last.length)); last = s; }, tick = setInterval(show, 250), drop = () => fs.rmSync(lock(RT), { force: true }), end = () => process.exit(1); process.once('exit', drop); process.once('SIGINT', end); process.once('SIGTERM', end);
+  if (small) console.error('First quick picture on this computer: downloading about 15 MB. Later ones skip this.'); else console.error(`First drawing on this computer: getting Excalidraw and a small browser (about 450 MB on disk, usually under a minute).\n  They go in ${RT} and Playwright's browser folder. Later drawings skip this.`);
   const npm = async deps => { fs.writeFileSync(path.join(RT, 'package.json'), JSON.stringify({ name: 'excalidraw-skill-runtime', private: true, dependencies: deps })); const r = await run('npm install --no-audit --no-fund', RT); if (r.code) throw Error(npmTrouble(r.text, RT)); };
   try {
+    if (small) return await npm(SMALL);
     state.Excalidraw = 'installing'; if (!has(RT, 'playwright')) await npm(BROWSER); // the browser's downloader first, so both downloads can run side by side
     let half = 0; const get = run(`"${process.execPath}" "${path.join(RT, 'node_modules/playwright/cli.js')}" install --only-shell chromium`, RT, s => { const p = s.match(/(\d+)% of/g)?.at(-1); if (p) { const n = parseInt(p); state.Browser = `${n}%`; if (!tty && n >= 50 && !half++) console.error('  Browser half downloaded.'); } }).then(r => { state.Browser = r.code ? 'not downloaded' : 'ready'; if (!tty) console.error(`  Browser ${r.code ? 'could not be downloaded, so one that is already here will be used' : 'ready'}.`); return r.code ? r : run(`"${process.execPath}" -e "require('playwright').chromium.launch().then(b => b.close())"`, RT); }); // its very first start takes 2 s while the computer checks it, so do that while npm works
     state.Browser = 'downloading'; await npm(DEPS); state.Excalidraw = 'ready'; if (!tty) console.error('  Excalidraw ready.');
@@ -52,6 +57,7 @@ export async function doctor({ name, version, root, fix }) {
   let at = RT; while (!fs.existsSync(at)) at = path.dirname(at); let can = true; try { fs.accessSync(at, fs.constants.W_OK); } catch { can = false; } line(can, `Downloads folder ${RT}`, can ? '' : 'It can\'t be written to. Set EXCALIDRAW_RUNTIME to a folder that can.');
   if (fs.existsSync(RT) && !owned(RT) && fs.readdirSync(RT).some(f => f !== '.DS_Store')) { if (!bad) line(false, `${RT} has files in it that are not ours`, 'Set EXCALIDRAW_RUNTIME to a new folder of its own, or unset it.'); }
   else if (!fs.existsSync(path.join(RT, 'node_modules')) && !fs.existsSync(lock(RT))) line(null, 'Excalidraw and its browser are not here yet', 'The first drawing gets them (about 450 MB, once). To get them now: add --fix');
+  else if (installedSmall(RT) && !has(RT, 'playwright')) line(null, 'Ready for --quick pictures. Excalidraw and its browser are not here yet', 'The first full drawing gets them (about 450 MB, once). To get them now: add --fix');
   else if (!installed(RT)) line(false, 'The first-run setup did not finish', 'Run doctor again with --fix');
   else {
     line(true, `Excalidraw ${createRequire(path.join(RT, 'x.js'))('./node_modules/@excalidraw/excalidraw/package.json').version}, ${Math.round(size(RT) / 1e6)} MB`);
