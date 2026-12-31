@@ -12,8 +12,8 @@
   "rust": 32.8,
   "drawing": 70.3,
   "pixelsPerSecond": 32452938,
-  "rustLines": 457,
-  "wasmBytes": 93568
+  "rustLines": 928,
+  "wasmBytes": 176714
  },
  "rows": {
   "ball-bearing": {

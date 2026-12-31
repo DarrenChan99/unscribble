@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+// Every measured number, and the words that describe each README picture. The site uses them too.
+// Numbers come from bench/engine.json (node bench/engine.mjs) and bench/compare.json (timed by hand). Nothing else repeats them.
+// node assets/src/words.mjs   puts the words below into README.md as alt text
+import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
+const json = f => JSON.parse(fs.readFileSync(new URL(`../../bench/${f}.json`, import.meta.url))), { middle, rows } = json('engine'), jet = rows['jet-engine'];
+export const EDIT = json('compare').edit;
+export const NUM = { quick: json('compare').quick, kb: Math.round(middle.wasmBytes / 1000), lines: middle.rustLines, ms: Math.round(jet.rust), surfaces: Math.round(jet.faces / 1000) + ',000', pixels: (jet.pixels / 1e6).toFixed(1) + ' million', strokes: Math.round(jet.lines / 10) * 10 };
+export const ALT = {
+  commands: 'Two commands. Type /draw how a heart works, and you get a 3D drawing you can turn, cut open and change. Type /explain the phases of the moon, and you get a short lesson that lets you guess first, then shows you why.',
+  light: `Built on Rust. The whole 3D core is ${NUM.kb} KB: ${NUM.lines} lines, with no libraries inside. A quick picture of a jet engine takes ${NUM.quick} seconds. It needs no image model, no graphics card and no extra API key, and quick pictures need no browser.`,
+  swap: `Change one part of a drawing: ${EDIT.ask}. ${EDIT.imageModelName} took ${EDIT.imageModel} seconds. Unscribble took ${EDIT.unscribble} seconds. The AI’s thinking time is left out of both.`,
+  'small-model': 'An electric motor pulled apart along one line: end cap with 6 bolts, bearing, shaft, magnets, copper coils, and housing with 16 fins. Drawn by Claude Haiku 5.5.',
+  rust: `The same jet engine three times. ${NUM.surfaces} surfaces go in as a wire mesh. ${NUM.pixels} pixels settle what hides what. ${NUM.strokes} pen lines are left, ${NUM.ms} milliseconds later.`,
+  heart: 'A hand-drawn heart, cut open to show the blood flow, turning all the way around. From behind you see the outside of the heart and the big artery running down its back.',
+  yours: 'An espresso machine, three times. Every part has a name: boiler, piston, lever. Change it by asking: make the boiler green, and one line changes while the rest stays put. Or change it by hand: the file opens in Excalidraw.',
+  'instead-teach': 'The same question asked twice. First, a definition of gradient descent and a diagram made of slashes. Then a lesson that shows two balls on a 3D hill and asks where they will end up.',
+  words: 'The same look, from 4 words or 64. With Unscribble you type /draw a jet engine, and get one cut open, with a title and labels. GPT Astra’s image tool gets close to that look with a 64-word prompt that spells out the outlines, colors, shading, labels and spacing.',
+  moat: 'Four improvements. Change one part and only that part changes. You can turn it, because it is a real 3D model. It teaches too: you guess, drag and try, then it explains. The file is yours: small, plain text, and it works in Claude Code, Codex, Cursor and more.',
+};
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const f = new URL('../../README.md', import.meta.url), was = fs.readFileSync(f, 'utf8'); let now = was;
+  for (const [n, words] of Object.entries(ALT)) { const at = new RegExp(`(<img src="assets/${n}-light\\.webp" alt=")[^"]*`), next = now.replace(at, (_, a) => a + words); if (!at.test(now)) console.log(`README.md has no picture called ${n}`); now = next; }
+  fs.writeFileSync(f, now); console.log(now === was ? 'README.md was up to date' : 'README.md has the new words');
+}
