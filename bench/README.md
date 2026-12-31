@@ -8,6 +8,27 @@ On a Mac doing nothing else, `node bench/run.mjs` draws every example from a col
 
 **Inside the engine:** `node bench/engine.mjs` counts what the Rust core does for each 3D example and times it, 21 runs each after a first one that is thrown away. The time includes handing the data over from JavaScript and back. The results are in [`engine.json`](engine.json).
 
+## The core in numbers
+
+| | |
+| --- | --- |
+| Size | 457 lines of Rust, no dependencies, 94 KB as WebAssembly |
+| The jet engine | 9,000 surfaces in, 750 pen lines out, 48 ms |
+| A typical drawing | 14,000 surfaces in, 135 pen lines out, 33 ms |
+| The slowest, a human heart | 58,000 surfaces in, 76 ms |
+| File to finished picture | 0.62 s for every file, or 0.27 s with `--quick` |
+
+Middle of 28 3D examples, or all 31 for the last row.
+
+## On a slow computer
+
+We haven't timed a cheap laptop yet. The closest we have is the same Mac held to its slow efficiency cores, with `taskpolicy -b`. Both columns are `draw --quick`, one picture from a cold start.
+
+| Drawing | Full speed | Slow cores only |
+| --- | --- | --- |
+| Jet engine | 0.34 s | 2.2 s |
+| Heart | 0.61 s | 4.1 s |
+
 ## When another tool is faster
 
 For a plain flowchart, use what suits you. Measured on the same Mac (Apple M1 Max, 2026-12-30, middle of 5 runs, saving a PNG):
