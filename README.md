@@ -1,11 +1,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
-    <img src="assets/banner-light.webp" alt="Unscribble. Your AI can now draw. It can teach you, too. A hand-drawn jet engine, pulled apart." width="100%">
+    <img src="assets/banner-light.webp" alt="Unscribble. Stop reading AI responses. Make it draw instead. A hand-drawn jet engine, pulled apart." width="100%">
   </picture>
 </p>
 
-**Unscribble lets your AI agent draw 3D pictures and teach short lessons.** The drawing engine is small, runs on your own computer and is written in <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tag-rust-dark.svg"><img src="assets/tag-rust-light.svg" alt="Rust" height="22" align="absmiddle"></picture>
+**Unscribble gives your AI the skill to draw.** You get great 3D drawings and diagrams, changes in under a second, short videos, and lessons that ask you questions to help you learn. The drawing engine is small, runs on your own computer and is written in <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tag-rust-dark.svg"><img src="assets/tag-rust-light.svg" alt="Rust" height="22" align="absmiddle"></picture>
 
 ```bash
 npx skills add DarrenChan99/unscribble

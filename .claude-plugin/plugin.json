@@ -1,7 +1,7 @@
 {
   "name": "unscribble",
   "version": "0.1.0",
-  "description": "Your AI can now draw. It can teach you, too. Hand-drawn 3D pictures you can take apart, and lessons that ask you questions back.",
+  "description": "Stop reading AI responses. Make it draw instead. Unscribble gives your AI the skill to draw: great 3D drawings and diagrams, changes in under a second, short videos, and lessons that ask you questions to help you learn.",
   "license": "MIT",
   "keywords": [
     "excalidraw",
