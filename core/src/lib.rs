@@ -204,7 +204,7 @@ fn smooth_chain(p: &[P2], closed: bool) -> Vec<P3> {
     let mut turn = vec![0f32; n as usize];
     for i in 0..n {
         if !closed && (i < 4 || i > n - 5) { continue; }
-        let q = p[i as usize];
+        let q = soft[i as usize];
         let big = angle(soft[ix(i - 14)], q, soft[ix(i + 14)]);
         if big <= 26.0 { continue; }
         let small = angle(soft[ix(i - 7)], q, soft[ix(i + 7)]);
@@ -217,8 +217,8 @@ fn smooth_chain(p: &[P2], closed: bool) -> Vec<P3> {
         corner[i as usize] = (-9..=9).all(|k| { let j = if closed { (i + k + n) % n } else { i + k }; !(j >= 0 && j < n && (turn[j as usize] > t || (turn[j as usize] == t && j < i))) });
     }
     (0..n).map(|i| {
-        let mut r = 4;
-        for k in 0..=4 { if (closed || i - k >= 0) && corner[((i - k + n) % n) as usize] || (closed || i + k < n) && corner[((i + k) % n) as usize] { r = k; break; } }
+        let mut r = 6;
+        for k in 0..=6 { if (closed || i - k >= 0) && corner[((i - k + n) % n) as usize] || (closed || i + k < n) && corner[((i + k) % n) as usize] { r = k; break; } }
         if !closed { r = r.min(i).min(n - 1 - i); }
         let q = p[i as usize];
         if r == 0 { return [q[0], q[1], corner[i as usize] as u8 as f64]; }
@@ -418,7 +418,7 @@ pub extern "C" fn edges(s: f64) -> usize {
         let k = chains[i].k.min(2);
         if p.len() <= if k == 1 { 12 } else { 9 } { continue; }
         let q = if p[0] == p[p.len() - 1] { let mut q = smooth_chain(&p[..p.len() - 1], true); q.push(q[0]); q } else { smooth_chain(&p, false) };
-        let q = simplify(&q, 0.4);
+        let q = simplify(&q, 0.1);
         lines.push(Line { k, part: chains[i].part, p: q });
     } }
     c.lines = strokes::tidy(lines, s);

@@ -93,27 +93,41 @@ fn steer(p: &[P3], step: f64) -> Vec<usize> {
     out.push(n - 1);
     out
 }
-/// A smooth curve swings wide where a long step meets a short one. One more point of the line, just before the bend, holds it.
-fn settle(at: &[usize], p: &[P3]) -> Vec<P2> {
-    let l: Vec<f64> = at.windows(2).map(|w| far(&p[w[1]], &p[w[0]])).collect();
-    let step = |i: Option<usize>| i.and_then(|i| l.get(i)).copied().unwrap_or(1e9);
-    let mut out = vec![two(&p[0])];
-    for (i, &d) in l.iter().enumerate() {
-        let (from, to) = (at[i], at[i + 1]);
-        let (a, b) = (&p[from], &p[to]);
-        if d > 40.0 {
-            let near = |want: f64| -> P2 {
-                let mut m = from + 1;
-                while m + 1 < to && far(&p[m], a) < want { m += 1; }
-                if m < to && (far(&p[m], a) - want).abs() < 9.0 { two(&p[m]) } else { [a[0] + (b[0] - a[0]) * want / d, a[1] + (b[1] - a[1]) * want / d] }
-            };
-            let (was, next) = (step(i.checked_sub(1)), step(Some(i + 1)));
-            if d > 2.0 * was { out.push(near((was * 0.6).min(d / 3.0).max(8.0))); }
-            if d > 2.0 * next { out.push(near(d - (next * 0.6).min(d / 3.0).max(8.0))); }
+/// The curve Excalidraw's pen draws between points b and c, coming from a and going on to d.
+fn pen(a: P2, b: P2, c: P2, d: P2) -> [P2; 9] {
+    let (u, v) = ([b[0] + (c[0] - a[0]) / 6.0, b[1] + (c[1] - a[1]) / 6.0], [c[0] - (d[0] - b[0]) / 6.0, c[1] - (d[1] - b[1]) / 6.0]);
+    std::array::from_fn(|i| { let t = i as f64 / 8.0; let m = 1.0 - t; [0, 1].map(|j| m * m * m * b[j] + 3.0 * m * m * t * u[j] + 3.0 * m * t * t * v[j] + t * t * t * c[j]) })
+}
+/// How far a point is from a chain of short lines.
+fn off(p: P2, l: &[P2]) -> f64 {
+    l.windows(2).map(|w| { let (x, y) = (w[1][0] - w[0][0], w[1][1] - w[0][1]); let t = (((p[0] - w[0][0]) * x + (p[1] - w[0][1]) * y) / or1(x * x + y * y)).clamp(0.0, 1.0); hyp(p[0] - w[0][0] - t * x, p[1] - w[0][1] - t * y) }).fold(1e9, f64::min)
+}
+/// The fewest points that keep the pen's own curve on the line. A straight line keeps two.
+fn fit(p: &[P3], tol: f64) -> Vec<P2> {
+    let mut q = vec![two(&p[0])];
+    for w in p.windows(2) { let m = (far(&w[1], &w[0]) / 3.0).ceil().max(1.0); for i in 1..=m as usize { let t = i as f64 / m; q.push([0, 1].map(|j| w[0][j] + (w[1][j] - w[0][j]) * t)); } }
+    let n = q.len();
+    if n < 3 || q.iter().all(|&x| off(x, &[q[0], q[n - 1]]) < tol) { return vec![q[0], q[n - 1]]; }
+    let mut len = vec![0.0; n];
+    for i in 1..n { len[i] = len[i - 1] + hyp(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]); }
+    let mut at = vec![0, n - 1];
+    let near = |b: usize, c: usize, want: f64| (b + 1..c).min_by(|&x, &y| (len[x] - want).abs().total_cmp(&(len[y] - want).abs()));
+    for _ in 0..12 {
+        let mut more: Vec<usize> = Vec::new();
+        for i in 1..at.len() {
+            let (a, b, c, d) = (at[i.saturating_sub(2)], at[i - 1], at[i], at[(i + 1).min(at.len() - 1)]);
+            let (l, was, next) = (len[c] - len[b], len[b] - len[a], len[d] - len[c]);
+            let curve = pen(q[a], q[b], q[c], q[d]);
+            if l > 7.0 && (b + 1..c).any(|k| off(q[k], &curve) > tol) { more.extend(near(b, c, (len[b] + len[c]) / 2.0)); }
+            else if curve.iter().any(|&x| off(x, &q[b..=c]) > tol / 2.0) { // it swings wide, because a long step meets this short one: hold the line just before the bend
+                if was > 2.0 * l { more.extend(near(a, b, len[b] - 1.5 * l)); }
+                if next > 2.0 * l { more.extend(near(c, d, len[c] + 1.5 * l)); }
+            }
         }
-        out.push(two(b));
+        if more.is_empty() { break; }
+        at.extend(more); at.sort_unstable(); at.dedup();
     }
-    out
+    at.iter().map(|&i| q[i]).collect()
 }
 /// Cut a line into straight-edged runs and curves. Neighboring straight edges stay one stroke.
 fn runs(p: &[P3]) -> Vec<(bool, Vec<P2>)> {
@@ -131,9 +145,8 @@ fn runs(p: &[P3]) -> Vec<(bool, Vec<P2>)> {
         if !last && p[i][2] == 0.0 && angle(two(&p[i - 1]), two(&p[i]), two(&p[i + 1])) <= 60.0 { continue; }
         let r = &p[from..=i.min(p.len() - 1)];
         from = i;
-        let s = steer(r, 55.0);
-        let curved = s.len() > 2;
-        let q = if curved { settle(&s, r) } else { s.iter().map(|&i| two(&r[i])).collect() };
+        let q = fit(r, 0.5);
+        let curved = q.len() > 2;
         match out.last_mut() { Some((false, l)) if !curved => l.extend(&q[1..]), _ => out.push((curved, q)) }
     }
     out

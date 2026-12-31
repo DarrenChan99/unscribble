@@ -3,7 +3,7 @@
 This page is enough. Don't read the engine or other examples first.
 
 1. **Message first.** One sentence: what should a reader know after looking? Work real sizes and positions out. For a machine, list what touches, seals, holds or drives what, and make those surfaces meet.
-2. **Write `my.mjs`** in the user's folder, whole. Draw it as the real thing is built: real proportions, wall thickness, seals, bolts, the parts a person who knows it would miss. Let it fill the page.
+2. **Write `my.mjs`** in the user's folder, whole. Draw it as the real thing is built: real proportions, wall thickness, seals, bolts, the parts a person who knows it would miss. Let it fill the page. **Pictures beside words, always:** every thing you name gets its logo, icon or a small drawing (a server looks like a server), and never a page of boxes with only words. The checker rejects that. **Except control, math and physics:** draw those as an engineer would, in symbols, with no icons unless the user asks. Read `recipes.md` first, and never simplify away something that makes it wrong.
 3. `node <root>/engine/draw.mjs my.mjs --out out --turn` (no `--turn` for flat drawings). Fix every printed line together, with an edit, not a rewrite.
 4. **Look** at `out/my.view.png`. Is the main thing seen first? Do labels point at the right spot? Are directions and numbers true? A pass means tidy, not right. Is it as good as a textbook's? Fix all you saw in one go (several edits in one message, or one script), draw, and look again until it is. For 3D, look at `my.turns.png` at the end: nothing floats, nothing cuts through.
 5. Hand over the `.html` (3D), `.excalidraw` and `.png`. Keep `my.mjs`. To post it somewhere, `node <root>/cli.mjs draw my.mjs --paper` puts the picture on grainy paper.
@@ -49,7 +49,7 @@ export default (d, v) => {
 | `s.arrow(p, q)` `s.line(points)` `s.path(points)` `s.tag(p, 'β')` | force, line, dashed helper, short words at a point |
 | `s.vec(p, q, { label })` `s.dots(points)` `s.axes(5)` | vectors, a cloud of points, axes |
 
-**2D.** Pixels, x right, y down, under 1100 wide. `d.box('id', x, y, w, h, 'words', { fill })`, also `d.ellipse`, `d.diamond`. `d.arrow('a', 'b', { label, sides: ['right', 'left'], route: 'elbow', via: [[x, y]] })`. `d.text(x, y, words)`, `d.math(x, y, tex)`, `d.freeArrow(points)`, `d.callout(words, from, to)`, `d.icon('server', x, y, 80)`. A flowchart is quickest as a Mermaid `.mmd` file.
+**2D.** Pixels, x right, y down, under 1100 wide. `d.box('id', x, y, w, h, 'words', { fill })`, also `d.ellipse`, `d.diamond`. `d.arrow('a', 'b', { label, sides: ['right', 'left'], route: 'elbow', via: [[x, y]] })`. `d.text(x, y, words)`, `d.math(x, y, tex)`, `d.freeArrow(points)`, `d.callout(words, from, to)`, `d.icon('server', x, y, 80)`. Apps and systems: `d.card('db', x, y, 320, 76, 'Neon', 'keeps the data', { logo: 'neon' })` is a box with a picture, its name and its job. It finds the logo or icon from the name; say `icon: 'server'` to choose, and arrows attach to its id; `d.zone('host', x, y, w, h, 'Runs on Vercel')` goes around several. Copy the layout of `<root>/examples/web-app.mjs`. A Mermaid `.mmd` file lays itself out but holds only words: use it when they ask for Mermaid.
 
 **Look.**
 - Colors by name: `blue red green yellow violet gray ink mute`. One color per idea: the part, its arrow and its words match. Two to four colors.

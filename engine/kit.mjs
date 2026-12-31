@@ -1,5 +1,6 @@
 // The drawing kit. A drawing file is `export default d => { ... }`; every method adds real Excalidraw shapes.
 // Canvas: x right, y down, in pixels. Later calls draw on top.
+import { rig } from './parts.mjs'; import { LOGOS } from './logos.mjs';
 import { Scene3, linkOutline, roundRect, spokes } from './scene.mjs'; import { icon } from './props.mjs'; import { options } from './names.mjs';
 export { linkOutline, roundRect, spokes };
 export const THEMES = {
@@ -8,6 +9,9 @@ export const THEMES = {
 };
 /** Excalidraw's own colors: [line, fill]. Lines are its darker shades, so words in them stay readable. */
 const named = o => new Proxy(o, { get(t, k) { if (typeof k === 'string' && !(k in t) && k !== 'toJSON' && k !== 'then') throw Error(`There is no color called \"${k}\". There is: ${Object.keys(t).join(', ')}.`); return t[k]; } });
+const logoKey = n => String(n).toLowerCase().replace(/\.(?=js\b)|[\s_-]|\.(com|dev|io|sh)$/g, '');
+/** What a word looks like. The first that fits wins. */
+const MEANS = Object.entries({ person: 'you|user|customer|person|people|admin|visitor|client|team|human|developer', lock: 'auth|login|log in|sign.?in|password|permission|security|firewall|encrypt\\w*', key: 'api keys?|keys?|token|secrets?', phone: 'mobile|phone|ios|android', database: 'database|db|sql|storage|store|cache|warehouse|table|vector|memory|bucket', envelope: 'e?-?mails?|inbox|message|notification|newsletter', clock: 'cron|schedule\\w*|timer|time|clock|deadline|wait', warning: 'errors?|alert|warning|fail\\w*|incident', check: 'tests?|checks?|review|approve\\w*|validate|valid|done', chip: 'cpu|gpu|chip|model|llm|ai|inference|embedding\\w*', globe: 'internet|dns|domain|network|cdn', browser: 'browser|front.?end|website|page|ui|dashboard|site|app', gear: 'workers?|jobs?|queue|build|process\\w*|pipeline|service|engine|run|deploy\\w*', server: 'servers?|back.?end|api|host|rack|router|switch|load balancer|proxy|gateway|machine|computer|node', cloud: 'cloud|s3|cluster', page: 'files?|docs?|documents?|code|logs?|report|config|prompt|text|pdf|invoice|receipt', book: 'read|guide|manual|knowledge|library|wiki|docs', bulb: 'idea|plan|think\\w*|answer', certificate: 'certificate|license|contract' }).map(([k, r]) => [k, new RegExp(`\\b(${r})s?\\b`, 'i')]);
 export const PEN = named({ blue: ['#1864ab', '#a5d8ff'], yellow: ['#a35200', '#ffec99'], green: ['#2b7a3d', '#b2f2bb'], red: ['#c92a2a', '#ffc9c9'], violet: ['#6741d9', '#d0bfff'], gray: ['#5c636a', '#ced4da'] });
 // ---- a light fill to its twin for a dark page. Not the same color dimmed: dim yellow is brown, dim red is mud.
 // In OKLCH, where equal steps look equal, the hue stays, the color gets strong, and yellow is kept brighter than the rest.
@@ -105,7 +109,11 @@ export class Kit {
   text(x, y, text, { size = 20, color = this.inkAt(x, y + size / 2), font = 'hand', align = 'left', along, wrap: room, ...o } = {}) { if (room) text = wrap(text, room, size); if (along) { let [p, q] = along; if (q[0] < p[0]) [p, q] = [q, p]; const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, n = [(q[1] - p[1]) / L, -(q[0] - p[0]) / L], h = size * 1.25 * String(text).split('\n').length, k = h / 2 + 4; [x, y, align, o.angle] = [(p[0] + q[0]) / 2 + n[0] * k, (p[1] + q[1]) / 2 + n[1] * k - h / 2, 'center', Math.atan2(q[1] - p[1], q[0] - p[0])]; } return this.add({ type: 'text', x, y, text, fontSize: size, strokeColor: color, fontFamily: FONT[font], textAlign: align, _align: align, ...o }); }
   title(text, x = 40, y = 20, o = {}) { if (this.live?.phone) (this.words ??= { titles: [], labels: [], notes: [] }).titles.push(text); const e = this.text(x, y, text, { size: 32, ...o }); if (this.live?.phone) this.by[e?.id ?? e].page = true; return e; }
   /** Real math from LaTeX. x is the center unless center:false. */
-  math(x, y, tex, { size = 24, color = this.c.ink, center = true, ...o } = {}) { return this.add({ type: 'math', x, y, tex, size, color, center, ...o }); }
+  /** An equation at x, y (y is its top). d.math('box id', tex) puts it exactly in the middle of that shape. */
+  math(x, y, tex, o = {}) {
+    if (typeof x === 'string') { const s = this.by[x], q = tex || {}, size = q.size ?? 24; if (!s) throw Error(`d.math: no shape called "${x}". Draw the shape first.`); return this.math(s.x + s.width / 2, s.y + s.height / 2 - (this.texSize?.(y, size).h ?? size * 1.2) / 2, y, { on: [x], ...q }); }
+    const { size = 24, color = this.c.ink, center = true, ...r } = o; return this.add({ type: 'math', x, y, tex, size, color, center, ...r });
+  }
   /** Open line through points. smooth:true curves it. */
   line(pts, { smooth, ...o } = {}) { return this.add({ type: 'line', points: pts, art: true, backgroundColor: 'transparent', ...(smooth ? { roundness: { type: 2 } } : {}), ...o }); }
   /** Filled freeform shape. stroke:null means no outline. */
@@ -139,6 +147,22 @@ export class Kit {
   }
 
   /** A small picture of a thing: key, lock, server, page... Centered on x, y. */
+  /** The picture a name asks for: the product's logo, or the icon of what it is. */
+  pictureOf(name) { const w = String(name), key = logoKey(w); if (LOGOS[key]) return { logo: key }; for (const [icon, r] of MEANS) if (r.test(w)) return { icon }; const part = w.split(/[^\w.]+/).map(logoKey).find(k => LOGOS[k] && k.length > 3); return part ? { logo: part } : {}; }
+  /** A product's own logo, centered on x, y. */
+  logo(name, x, y, size = 40, { color } = {}) {
+    const key = logoKey(name), L = LOGOS[key]; if (!L) throw Error(`There is no logo for "${name}". Use d.icon(...) or a card without one. There is: ${Object.keys(LOGOS).join(', ')}.`);
+    const v = c => '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'.indexOf(c), num = (s, i) => (v(s[i]) * 64 + v(s[i + 1])) / 4000 - .5;
+    return this.group(`${key} logo`, () => { for (const [c, s] of L) this.poly(Array.from({ length: s.length / 4 }, (_, i) => [x + num(s, i * 4) * size, y + num(s, i * 4 + 2) * size]), { fill: color || c || this.c.ink, stroke: 'none', strokeColor: 'transparent', roughness: 0 }); });
+  }
+  /** A service or a part of a system: a box with its logo or icon, its name, and what it does. Arrows attach to it by id. */
+  card(id, x, y, w, h, name, note, { logo, icon, fill = this.c.bg, size = 22, ...o } = {}) {
+    if (logo === undefined && icon === undefined) ({ logo, icon } = this.pictureOf(name)); // none on purpose: icon: null
+    const s = Math.min(44, h - 24), left = logo || icon ? x + s + 28 : x + 16, room = x + w - left - 10, rows = note ? wrap(note, room, 18).split('\n').length : 0, all = size * 1.25 + rows * 22.5, top = y + (h - all) / 2;
+    const plain = fill === this.c.bg, dark = this.meta.theme === 'dark', pen = !plain && fill in this.pen && this.pen[fill], soft = dark ? this.c.soft : plain ? fill : mix(this.c.bg, pen ? pen[1] : fill, .5); // a dark tint turns muddy, so on a dark page the color goes in the outline
+    this.box(id, x, y, w, h, '', { fill: soft, ...(dark ? { strokeColor: pen ? pen[0] : this.c.mute } : {}), ...o }); if (logo) this.logo(logo, x + 16 + s / 2, y + h / 2, s); else if (icon) this.icon(icon, x + 16 + s / 2, y + h / 2, s * 1.15);
+    this.text(left, top, name, { size, on: [id] }); if (note) this.text(left, top + size * 1.25, note, { size: 18, color: plain || dark ? this.c.mute : this.c.ink, wrap: room, on: [id] });
+  }
   icon(name, x, y, size, o) { const q = this.ed(name); if (this.log) this.note('icon', name, { fill: q?.color ?? o?.fill ?? 'yellow' }); if (q) { if (q.hide) return null; x += q.dx || 0; y += q.dy || 0; o = { ...o, ...(q.fill || q.color ? { fill: q.fill || q.color } : {}) }; } return icon(this, name, x, y, size, o); }
   /** Who sends what, when. who: ['Browser', { name, fill }]. steps, top to bottom: [from, to, words, { color, dash, icon }], { phase, note, color } a new stage, { at, text, color } something one of them does. */
   sequence(who, steps, { x = 40, y = 110, w = 1020, step = 52, size = 20 } = {}) {
@@ -158,6 +182,8 @@ export class Kit {
 
   // ---- 3D
   /** x right, y away from you, z up. See scene.mjs. Returns the camera: s.p(x,y,z) is a page point. */
+  /** A machine from a list of ready-made parts, one per line. See parts.mjs. */
+  machine(text) { rig(this, text); }
   scene3(o, fn) { if (typeof o === 'function') [o, fn] = [{}, o]; o = options('scene3', o, this.meta) || {}; const L = this.live, i = this.scenes = (this.scenes ?? -1) + 1, old = L?.kept?.[i], flush = s => { const n = this.els.length; s.flush(); if (L?.phone) for (const e of this.els.slice(n)) e.in = i; /* what belongs to this 3D picture */ }, q = this.edits?.[i ? `view${i + 1}` : 'view']; if (q) { const { flip, ...r } = q; o = { ...o, ...r }; if (flip) o = { ...o, flip, yaw: (o.yaw ?? 35) + 180 }; } if (this.log) this.note('view', i ? `view${i + 1}` : 'view', { yaw: o?.yaw ?? 35, pitch: o?.pitch ?? 25, cut: o?.cut, flip: o?.flip }); if (old) { (this.spaces ??= []).push(old); if (old.legend) (this.words ??= { titles: [], labels: [], notes: [] }).labels.push(...old.legend); old.view(this, o); flush(old); return old; } const s = new Scene3(this, o); (this.spaces ??= []).push(s); fn(s); if (L?.kept) L.kept[i] = s; flush(s); return s; }
 
   // ---- words under a picture

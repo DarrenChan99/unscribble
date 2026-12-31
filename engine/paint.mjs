@@ -48,10 +48,16 @@ const glyph = (g, x, y, size, color, pen, u) => { // LaTeX writes on the way Man
 };
 const mathBox = e => { const m = tex(e.tex); return { m, x: e.center ? e.x - m.w * e.size / 2 : e.x, y: e.y }; };
 
+/** The color right behind the middle of some words: of the last filled shape under them, or null for the bare page. */
+function behind(e, before) {
+  const x = e._align === 'center' ? e.x : e.x + (e._align === 'right' ? -.5 : .5) * Math.max(...e.text.split('\n').map(l => wide(l, e.fontSize))), y = e.y + e.text.split('\n').length * e.fontSize * .625;
+  return before.findLast(s => { if (s.fillStyle !== 'solid' || !/^#[0-9a-f]{6}$/i.test(s.backgroundColor || '') || (s.opacity ?? 100) < 60) return false; if (!s.points) return x > s.x && x < s.x + s.width && y > s.y && y < s.y + s.height;
+    let hit = false; for (let i = 0, j = s.points.length - 1; i < s.points.length; j = i++) { const [a, b] = s.points[i], [c, d] = s.points[j]; if (b > y !== d > y && x < (c - a) * (y - b) / (d - b) + a) hit = !hit; } return hit; })?.backgroundColor ?? null;
+}
 /** Each element as jobs with a weight, so a group is drawn one stroke after another. */
-function jobs(e, by, pal) {
+function jobs(e, by, pal, before = []) {
   const { c, pen } = pal, sw = e.strokeWidth, J = [], op = (e.opacity ?? 100) / 100, add = (w, draw, under) => J.push({ w, under, draw: u => op < 1 ? `<g opacity="${op}">${draw(u)}</g>` : draw(u) });
-  if (e.type === 'text') { const say = u => words(e.text, e.x, e.y, e.fontSize, e.strokeColor, e._align, e.plain || e.strokeColor === '#111111' ? '' : c.bg, u); if (!e.angle) { add(e.text.length * 9, say); return J; } // turned about its middle, as Excalidraw does
+  if (e.type === 'text') { const back = behind(e, before) ?? c.bg, say = u => /* an outline in the color behind keeps words clear of lines that cross them, and is not seen itself */ words(e.text, e.x, e.y, e.fontSize, e.strokeColor, e._align, e.plain || e.strokeColor === '#111111' ? '' : back, u); if (!e.angle) { add(e.text.length * 9, say); return J; } // turned about its middle, as Excalidraw does
     const L = e.text.split('\n'), w = Math.max(...L.map(l => wide(l, e.fontSize))), x = e._align === 'center' ? e.x : e._align === 'right' ? e.x - w / 2 : e.x + w / 2; add(e.text.length * 9, u => `<g transform="rotate(${f(e.angle * 180 / Math.PI)} ${f(x)} ${f(e.y + L.length * e.fontSize * .625)})">${say(u)}</g>`); return J; }
   if (e.type === 'math') { const { m, x, y } = mathBox(e), n = m.g.length; add(40 + n * 14, u => m.g.map((g, i) => glyph(g, x, y, e.size, e.color, pen, clamp((u * (1 + .5) - i / n * .5) / 1))).join('')); return J; }
   if (e.from) e = { ...e, points: linkPoints(e, by) };
@@ -79,7 +85,7 @@ function jobs(e, by, pal) {
   return J;
 }
 function run(els, u, pal) {
-  const by = Object.fromEntries(els.map(e => [e.id, e])), all = els.map(e => { const J = jobs(e, by, pal); if (e.pen !== undefined) J.forEach(j => { j.pen = e.pen; }); return J; }), total = all.flat().reduce((s, j) => s + j.w, 0) || 1; let at = 0;
+  const by = Object.fromEntries(els.map(e => [e.id, e])), all = els.map((e, i) => { const J = jobs(e, by, pal, els.slice(0, i)); if (e.pen !== undefined) J.forEach(j => { j.pen = e.pen; }); return J; }), total = all.flat().reduce((s, j) => s + j.w, 0) || 1; let at = 0;
   // the outline is penned first, but the fill lies under it
   return all.map(J => J.map(j => { const s = at / total * .75; at += j.w; return [j.under ? 0 : 1, j.pen !== undefined ? j.draw(clamp(j.under ? j.pen * 1.6 - .6 : j.pen * 1.3)) : j.draw(u >= 1 ? 1 : clamp((u - s) / (.25 + j.w / total * .75)))]; }).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('')).join('');
 }

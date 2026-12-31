@@ -15,6 +15,7 @@ const HELP = `${name} ${version}   hand-drawn pictures and lessons you can turn 
   ${name} reel ai-learns.mjs          a vertical video for Reels, Shorts or TikTok
   ${name} doctor                      what is installed, what is missing, how to fix it
   ${name} start draw "a jet engine"    for agents: the finished picture, or how to draw it
+  ${name} build hub < parts.txt       a machine from a list of parts, one per line
   ${name} root                        where the engine and the examples are
 
 A command with no file says how to use it. With an AI agent you don't type any of this: ask "/draw how a jet engine works".`;
@@ -34,7 +35,7 @@ async function examples([want, ...more]) {
 }
 /** Other words people use for an example. A request matches only if nothing but filler is left over, so "a jet engine for my robot" is a new drawing. */
 const ALSO = {
-  'ball-bearing': 'bearing', 'control-loop': 'feedback loop', dna: 'double helix,dna double helix', 'google-sign-in': 'oauth,google login,sign in with google', 'harmonic-drive': 'strain wave gear', heart: 'human heart', https: 'tls,tls handshake,https handshake', 'neural-network': 'neural net', 'planetary-gearbox': 'planetary gear,planetary gear set,epicyclic gear', quadcopter: 'drone,quadrotor,quadcopter drone', saddle: 'saddle surface,saddle point', 'stirling-engine': 'stirling motor', tesseract: 'hypercube,4d cube', turbocharger: 'turbo', watch: 'mechanical watch,watch movement', 'espresso-machine': 'espresso maker',
+  'web-app': 'full stack web app,web app architecture,full stack app', 'agent-loop': 'coding agent,ai coding agent,agentic loop', 'ball-bearing': 'bearing', 'control-loop': 'feedback loop', dna: 'double helix,dna double helix', 'google-sign-in': 'oauth,google login,sign in with google', 'harmonic-drive': 'strain wave gear', heart: 'human heart', https: 'tls,tls handshake,https handshake', 'neural-network': 'neural net', 'planetary-gearbox': 'planetary gear,planetary gear set,epicyclic gear', quadcopter: 'drone,quadrotor,quadcopter drone', saddle: 'saddle surface,saddle point', 'stirling-engine': 'stirling motor', tesseract: 'hypercube,4d cube', turbocharger: 'turbo', watch: 'mechanical watch,watch movement', 'espresso-machine': 'espresso maker',
   'explain/attention': 'self attention,transformer attention', 'explain/differential': 'car differential', 'explain/four-stroke-engine': 'car engine,petrol engine,gas engine,combustion engine,internal combustion engine', 'explain/moon': 'moon phases', 'explain/neuron': 'artificial neuron', 'explain/pin-tumbler-lock': 'pin lock,door lock,lock',
 };
 const FILLER = new Set('a an the how does do did is are was of in to for with me my i you it its and why what which has have dont get understand help teach learn visualize work working draw drawing sketch show explain diagram picture image illustration illustrate make create please can could simple hand drawn handdrawn excalidraw style 3d inside look like'.split(' '));
@@ -57,6 +58,13 @@ async function start([kind, ...more]) {
   const page = f => fs.readFileSync(path.join(root, 'skills', kind, 'references', f), 'utf8'), guide = page('guide.md') + (lesson ? page('3d.md').split('\n## In a lesson scene')[0] + '\n\n## A worked example\n\n```js\n' + fs.readFileSync(path.join(root, 'examples/explain/moon.mjs'), 'utf8') + '```' : '');
   console.log(guide.replaceAll('<root>', root).trimEnd() + (near.length ? `\n\nRelated example, if it helps: ${near.join(' ')}` : '')); return 0;
 }
+/** A machine from a list of parts on stdin: writes <name>.mjs, which can be edited like any drawing, and shows the picture. */
+async function build([to]) {
+  if (!to || process.stdin.isTTY) { console.error(`Use: ${name} build hub < parts.txt   (a title, then one part per line)`); return 2; }
+  const file = to.replace(/\.mjs$/, '') + '.mjs', text = fs.readFileSync(0, 'utf8').trim(), { parse } = await load('parts.mjs'); try { parse(text); } catch (e) { console.log(`ERROR ${e.message}`); return 1; }
+  if (fs.existsSync(file) && !fs.readFileSync(file, 'utf8').includes('d.machine(`')) { console.log(`ERROR ${file} is already here and is another kind of drawing. Pick another name.`); return 1; }
+  fs.writeFileSync(file, `export default d => d.machine(\`\n${text.replace(/[\\`$]/g, '\\$&')}\n\`);\n`); await as('draw.mjs', [file, '--quick', '--out', 'out']); return null;
+}
 const [cmd, ...rest] = process.argv.slice(2), done = c => { if (c !== null) process.exitCode = c; };
 if (+process.versions.node.split('.')[0] < 20) { console.error(`${name} needs Node 20 or newer, and this is ${process.versions.node}. Get it at https://nodejs.org`); process.exit(1); }
 if (!cmd || /^(-h|--help|help)$/.test(cmd)) console.log(HELP);
@@ -71,5 +79,6 @@ else if (cmd === 'edit') await as('edit.mjs', rest);
 else if (cmd === 'parts') process.exit(await (await load('edit.mjs')).main(rest, true));
 else if (cmd === 'examples') done(await examples(rest));
 else if (cmd === 'start') done(await start(rest));
+else if (cmd === 'build') done(await build(rest));
 else if (cmd === 'doctor') process.exit(await (await load('setup.mjs')).doctor({ name, version, root, fix: rest.includes('--fix') }));
-else { const { like } = await load('plain.mjs'), n = like(cmd, ['draw', 'watch', 'explain', 'reel', 'edit', 'parts', 'examples', 'doctor', 'root', 'start'], 1)[0]; console.error(`There is no command "${cmd}".${n ? ` Did you mean ${n}?` : ''} ${name} --help lists them.`); process.exit(2); }
+else { const { like } = await load('plain.mjs'), n = like(cmd, ['draw', 'watch', 'explain', 'reel', 'edit', 'parts', 'examples', 'doctor', 'root', 'start', 'build'], 1)[0]; console.error(`There is no command "${cmd}".${n ? ` Did you mean ${n}?` : ''} ${name} --help lists them.`); process.exit(2); }
