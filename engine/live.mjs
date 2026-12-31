@@ -32,27 +32,27 @@ export function hold(fn, vars, theme, more) {
   for (const q of all) sketch(fn, theme, q, { ...more, keep, low, probe: true });
   return { keep, low };
 }
-/** Draws views quickly: while only the view changes, the solids are kept. That is tried first, and dropped if it draws anything differently. */
-export function artist(fn, vars) {
-  let held,
-    kept,
-    was,
-    same = null;
+/** May the solids be kept while only the view changes? Draws a turned view both ways and compares. */
+export function keeps(fn, theme, v, view, held) {
   const plain = e => JSON.stringify(e.els);
+  try {
+    const kept = [],
+      turned = { ...view, yaw: (view.yaw || 0) + 40 },
+      go = q => sketch(fn, theme, v, { ...held, ...q, kept });
+    go(view);
+    return held.keep.length > 0 && plain(go(turned)) === plain(sketch(fn, theme, v, { ...held, ...turned }));
+  } catch {
+    return false;
+  }
+}
+/** Draws views quickly: while only the view changes, the solids are kept, if that draws nothing differently. same: the answer of keeps(), when it is known already. */
+export function artist(fn, vars, same = null) {
+  let held, kept, was;
   return (theme, v, view) => {
     held ??= hold(fn, vars, theme, { phone: view.phone });
     const key = theme + JSON.stringify(v),
       run = kept => sketch(fn, theme, v, { ...held, ...view, kept });
-    if (same === null)
-      try {
-        const K = [],
-          turned = { ...view, yaw: (view.yaw || 0) + 40 },
-          go = q => sketch(fn, theme, v, { ...held, ...q, kept: K });
-        go(view);
-        same = held.keep.length > 0 && plain(go(turned)) === plain(sketch(fn, theme, v, { ...held, ...turned }));
-      } catch {
-        same = false;
-      }
+    same ??= keeps(fn, theme, v, view, held);
     if (!same) return run();
     if (key !== was) {
       kept = [];

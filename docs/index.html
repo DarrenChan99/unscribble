@@ -443,7 +443,7 @@ html:not(.live) #hero {
   padding-top: 132px;
   padding-bottom: 8px;
 }
-html:not(.live) .world picture img {
+html:not(.live) .world picture img:not(.tag) {
   display: block;
   width: 100%;
   height: auto;
@@ -1223,7 +1223,18 @@ canvas.opens {
 
   </style>
   <script>
-    if (window.Worker && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'live'
+    if (window.Worker && window.WebAssembly && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const root = document.documentElement
+      root.className = 'live'
+      // the engine starts to load now, and site.js uses it
+      window.ENGINE = new Promise((ok, no) => {
+        const s = document.createElement('script')
+        Object.assign(s, { src: 'engine.js', onload: ok, onerror: no, fetchPriority: 'low' })
+        document.head.append(s)
+      })
+      // site.js didn't load or can't run here: show the finished pictures
+      addEventListener('DOMContentLoaded', () => window.site || (root.className = ''))
+    }
   </script>
 
   <a class="skip" href="#install">Skip to install</a>

@@ -64,6 +64,9 @@ body > svg {
       transform: translateX(9px);
     }
   }
+  #cue.away svg {
+    animation-play-state: paused;
+  }
   #cue.gone svg {
     animation: none;
   }

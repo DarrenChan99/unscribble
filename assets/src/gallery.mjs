@@ -28,7 +28,7 @@ function panel(draw, flat) {
   };
 }
 export async function picture(file) {
-  const f = await facts(file);
+  const f = await facts(file, null, true);
   const js = await bundle(`import * as M from ${JSON.stringify(path.resolve(file))};
     import { start } from './view.mjs';
     start({...M, default:(${panel})(M.default, ${/neural-network|chain-rule/.test(file)})});`);

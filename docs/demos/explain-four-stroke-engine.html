@@ -1172,6 +1172,26 @@ opens the valves isn\u2019t shown.`,{size:18,align:"center",color:C.c.mute})},st
   html:not([data-theme='dark']) #home .dark {
     display: none;
   }
+  #plain {
+    display: none;
+    position: fixed;
+    z-index: 8;
+    inset: 64px 16px auto;
+    text-align: center;
+    font: 20px/1.4 Excalifont, sans-serif;
+  }
+  .flat #plain {
+    display: block;
+  }
+  .flat :is(#play, #hint, #theme) {
+    display: none;
+  }
+  #plain img {
+    display: block;
+    width: min(100%, 860px);
+    height: auto;
+    margin: 0 auto 12px;
+  }
   html.phone body {
     padding-top: 48px;
   }
@@ -1203,7 +1223,21 @@ opens the valves isn\u2019t shown.`,{size:18,align:"center",color:C.c.mute})},st
     height="26"
     alt=""
 /></a>
+<div id="plain">This page needs a browser with scripts and WebAssembly.</div>
+<noscript
+  ><style>
+    #plain {
+      display: block !important;
+    }
+    #play,
+    #hint,
+    #theme {
+      display: none !important;
+    }
+  </style></noscript
+>
 <script>
+  if (!window.WebAssembly) document.documentElement.classList.add('flat');
   // back to where they were on the main page, if that is where they came from
   {
     const home = document.getElementById('home'),
