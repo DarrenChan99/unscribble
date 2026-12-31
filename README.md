@@ -167,6 +167,22 @@ Then ask your agent to `/draw how a jet engine works`, which is ready-made and c
 
 You need Node 22.20 or newer. The first drawing downloads Excalidraw and a small copy of Chromium. Together they take about 450 MB of disk space. Videos also need `ffmpeg` (on a Mac, `brew install ffmpeg`).
 
+## No agent? Still works
+
+Copy an example, change a word, and draw it:
+
+```bash
+npx unscribble examples jet-engine
+```
+
+Open `jet-engine.mjs` in any text editor. Change the first `'blue'` to `'green'` and save. Then:
+
+```bash
+npx unscribble draw jet-engine.mjs --quick
+```
+
+Open `jet-engine.view.png`. The fan is green now. The first time, this downloads about 16 MB and needs no browser and no AI. Without `--quick` you also get the files you can edit, and that first download is about 300 MB. (Measured on a Mac. You need Node 22.15 or newer.)
+
 ## More
 
 <details>
@@ -233,6 +249,8 @@ Each model got one sentence and the `/draw` skill, with a fresh agent and one se
 </details>
 
 The easiest way to help is to [add a drawing](CONTRIBUTING.md) of something you know well.
+
+Like it? [A star on GitHub](https://github.com/DarrenChan99/unscribble) helps other people find it.
 
 ## License
 
