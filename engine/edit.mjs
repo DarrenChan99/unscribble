@@ -437,7 +437,8 @@ async function turnAt(file, job) {
       fs.writeFileSync(at, String(process.pid), { flag: 'wx' });
       break;
     } catch (e) {
-      if (e.code !== 'EEXIST') throw e;
+      // Windows says EPERM for a moment while another edit's lock is being removed
+      if (e.code !== 'EEXIST' && !(process.platform === 'win32' && e.code === 'EPERM' && i < 100)) throw e;
     }
     if (i > 5 && !alive()) fs.rmSync(at, { force: true });
     else if (i > 1200)

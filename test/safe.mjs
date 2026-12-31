@@ -1,7 +1,7 @@
 // Nothing a person made is ever lost: the drawing file, a folder that isn't ours, a file changed by hand.
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync, spawn } from 'node:child_process';
 import { edit } from '../engine/edit.mjs';
 import { draw } from '../engine/draw.mjs';
@@ -145,7 +145,7 @@ export default async function (ok, tmp) {
   );
   // ---- three edits started at the same moment all arrive
   const g = path.join(tmp, 'race.mjs'),
-    cmd = new URL('../engine/edit.mjs', import.meta.url).pathname;
+    cmd = fileURLToPath(new URL('../engine/edit.mjs', import.meta.url));
   fs.writeFileSync(
     g,
     BODY.replace('d.box(', "d.box('two', 200, 0, 100, 60, 'Two'); d.box('three', 400, 0, 100, 60, 'Three'); d.box("),

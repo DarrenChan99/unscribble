@@ -68,9 +68,12 @@ async function hands(f) {
       await seek(some(i));
       await wait(30);
       await act();
-      await wait(130);
-      const s = await state(pg);
-      check(what, s.t > some(i) + 0.03);
+      let went = false; // a busy computer may need longer than one look
+      for (let k = 0; k < 12 && !went; k++) {
+        await wait(130);
+        went = (await state(pg)).t > some(i) + 0.03;
+      }
+      check(what, went);
     }
   for (let i = 0; i < N; i++) {
     const from = await pg.evaluate(u => lesson.player.dur * u + 0.05, i / N);
