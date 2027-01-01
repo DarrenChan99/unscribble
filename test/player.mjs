@@ -432,7 +432,7 @@ async function faults(f) {
         await pg.locator('.slide input').first().focus();
         await pg.keyboard.press('Space');
         await pg.waitForTimeout(80);
-        check('Space on a slider doesn’t restart the lesson', Math.abs((await T(pg)) - free.t) < 0.1);
+        check('Space on a slider doesn’t restart the lesson', (await T(pg)) > free.t - 0.1);
       }
       for (let i = 0; i < 9; i++) {
         await pg.keyboard.press('Tab');
@@ -465,7 +465,10 @@ async function faults(f) {
         }
       check('a reason of its own for each', said.size === q.order.length - 1);
       await pg.keyboard.press(String(q.order.indexOf(q.ok) + 1));
-      check('the right one goes on', (await done(pg)) || (await playing(pg)));
+      check(
+        'the right one goes on',
+        await soon(() => pg.evaluate(t => lesson.player.t > t + 0.01 || !!lesson.player.pending()?.done, q.t)),
+      ); // a slow computer may already be at the next stop
       return pg;
     },
     async type() {

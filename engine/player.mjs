@@ -550,7 +550,7 @@ export async function start(lesson) {
     PX = 11.3,
     room = () =>
       upright.matches
-        ? [innerWidth - 8, innerHeight - 84 - 46 - (lesson.explain ? Math.min(284, innerHeight * 0.38) : 300)]
+        ? [innerWidth - 8, innerHeight - 84 - 46 - (lesson.explain ? Math.min(304, innerHeight * 0.39) : 320)]
         : [stage.clientWidth, stage.clientHeight];
   const fit = i => {
     if (film || (!upright.matches && !sideways.matches)) return null;
@@ -943,6 +943,7 @@ export async function start(lesson) {
   const say = (kind, text) => {
     desk.note.className = `note ${kind}`;
     desk.note.innerHTML = rich(text);
+    if (text) requestAnimationFrame(() => (desk.scrollTop = desk.scrollHeight)); // on a short screen the reason would be below the answers
   };
   function tell(q, right, value) {
     const [i] = p.where(),

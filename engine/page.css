@@ -956,8 +956,8 @@ footer {
     padding: 6px 14px;
     margin-left: auto;
   }
-  #desk > .q,
-  #desk > .body {
+  #desk .q,
+  #desk .body {
     flex: none;
   }
   .foot {
@@ -1078,8 +1078,8 @@ footer {
     min-height: 40px;
     padding: 4px 10px;
   }
-  #desk > .q,
-  #desk > .body {
+  #desk .q,
+  #desk .body {
     flex: none;
   }
   .go {
@@ -1107,6 +1107,30 @@ footer {
   }
   [data-explain] .say {
     font-size: 22px;
+  }
+}
+@media (max-width: 640px) and (max-height: 700px) and (orientation: portrait) {
+  /* a small phone: the question, three answers and the button, without scrolling */
+  #desk {
+    gap: 6px;
+  }
+  #desk .ask {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  #desk .q {
+    gap: 6px;
+    margin-top: 0;
+  }
+  #desk .cards {
+    gap: 4px 10px;
+  }
+  #desk .foot {
+    min-height: 42px;
+  }
+  #desk .card {
+    min-height: 42px;
+    padding-block: 4px;
   }
 }
 @media (max-width: 374px) {
