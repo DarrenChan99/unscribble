@@ -19,5 +19,9 @@
     "name": "DarrenChan99",
     "url": "https://github.com/DarrenChan99"
   },
-  "repository": "https://github.com/DarrenChan99/unscribble"
+  "repository": "https://github.com/DarrenChan99/unscribble",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/DarrenChan99/unscribble/blob/plugin/README.md",
+  "supportUrl": "https://github.com/DarrenChan99/unscribble/issues",
+  "privacyPolicyUrl": "https://github.com/DarrenChan99/unscribble/blob/plugin/PRIVACY.md"
 }

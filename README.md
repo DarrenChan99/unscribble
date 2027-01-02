@@ -34,6 +34,10 @@ Plain words work too: "draw me a flowchart of how a refund is approved".
 - **Sends:** the program sends nothing about you or your drawings. There is no account, API key or tracking.
 - **The Ask button on a lesson page:** works only when Claude Code opened the page. Your question goes to your own Claude Code session and nowhere else.
 
+## Privacy
+
+Nothing is collected. The full policy is in [PRIVACY.md](PRIVACY.md).
+
 ## Help
 
 Questions, bugs and security reports: https://github.com/DarrenChan99/unscribble/issues
