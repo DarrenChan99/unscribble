@@ -1,15 +1,29 @@
-import jet from '../../examples/jet-engine.mjs';
-import { bare } from '../../engine/bare.mjs';
+import network from '../../examples/neural-network.mjs';
 import { paper, ink, chalk, slate, svg } from './marks.mjs';
 
-export function engine(theme) {
+/** The neural network example, signal all the way through, without its title, notes and layer names. */
+export function picture(theme) {
   return d => {
-    d.setup({ theme, bg: theme === 'dark' ? slate : paper, pad: 8, message: 'A jet engine pulled apart.' });
-    bare(d, jet, { open: 100 }, { fit: [0, 0, 760, 640], yaw: 38, pitch: 16 });
+    d.setup({ theme, bg: theme === 'dark' ? slate : paper, pad: 8, message: 'A neural network reading a 3.' });
+    const over = (o, own) =>
+      new Proxy(o, { get: (t, k) => own[k] ?? (typeof t[k] === 'function' ? t[k].bind(t) : t[k]) });
+    const skip = () => {};
+    network(
+      over(d, {
+        setup: skip,
+        title: skip,
+        notes: skip,
+        scene3: (o, f) =>
+          d.scene3({ ...o, fit: [0, 0, 760, 640], yaw: 53, pitch: 13 }, s =>
+            f(over(s, { tag: (at, words, o) => / /.test(words) || s.tag(at, words, o) })),
+          ),
+      }),
+      { signal: 3, digit: 3 },
+    );
   };
 }
 
-export function banner(theme, jetSvg, word, social = false) {
+export function banner(theme, artSvg, word, social = false) {
   const dark = theme === 'dark',
     color = dark ? chalk : ink,
     blue = dark ? '#81c7ff' : '#1967ac';
@@ -24,12 +38,13 @@ export function banner(theme, jetSvg, word, social = false) {
     ${lines.map((line, i) => `<text x="0" y="${228 + i * 70 + (i > 1 ? 14 : 0)}" font-size="66" fill="${i > 1 ? blue : color}">${line}</text>`).join('')}
     <path d="M3 469C42 464 105 463 148 466" fill="none" stroke="${dark ? '#ff9d5c' : '#e8590c'}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>`;
-  const jetWidth = social ? 615 : 590;
+  const artWidth = social ? 660 : 640;
   return svg(
     w,
     h,
-    `<rect width="100%" height="100%" fill="${dark ? slate : paper}"/>${title}
-    <image x="${w - jetWidth - (social ? 52 : 32)}" y="${y}" width="${jetWidth}" height="512" href="data:image/svg+xml;base64,${jetSvg}"/>`,
+    `<rect width="100%" height="100%" fill="${dark ? slate : paper}"/>
+    <image x="${w - artWidth - (social ? 52 : 32)}" y="${y}" width="${artWidth}" height="512" href="data:image/svg+xml;base64,${artSvg}"/>
+    ${title}`,
     social ? w : w * 2,
     social ? h : h * 2,
   );

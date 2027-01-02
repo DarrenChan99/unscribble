@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
-    <img src="assets/banner-light.webp" alt="Unscribble. Stop reading AI responses. Make it draw instead. A hand-drawn jet engine, pulled apart." width="100%">
+    <img src="assets/banner-light.webp" alt="Unscribble. Stop reading AI responses. Make it draw instead. A hand-drawn neural network reading a handwritten 3, its active neurons lit up." width="100%">
   </picture>
 </p>
 

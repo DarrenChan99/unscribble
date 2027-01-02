@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import path from 'node:path';
-import { banner, engine } from './banner.mjs';
+import { banner, picture as art } from './banner.mjs';
 import { launch, render } from '../../engine/draw.mjs';
 import { paper, ink, chalk, svg, stack } from './marks.mjs';
 
@@ -69,7 +69,7 @@ try {
       await document.fonts.ready;
       if (document.fonts.values().next().value.status === 'error') throw Error('Excalifont did not load');
       for (const label of document.querySelectorAll('text')) {
-        if (label.getComputedTextLength() > 520) throw Error('Pitch runs into the engine');
+        if (label.getComputedTextLength() > 520) throw Error('Pitch runs into the drawing');
       }
     });
     const png = name.startsWith('brand/') ? file(name + '.png') : path.join(tmp, 'x.png');
@@ -105,8 +105,8 @@ try {
   );
 
   for (const theme of ['light', 'dark']) {
-    const { file: jet } = await render(engine(theme), { theme, browser, out: tmp, name: theme });
-    const data = fs.readFileSync(jet + '.svg').toString('base64');
+    const { file: drawing } = await render(art(theme), { theme, browser, out: tmp, name: theme });
+    const data = fs.readFileSync(drawing + '.svg').toString('base64');
     const word = {
       svg: wordmark(theme === 'dark'),
       width: letters.w,
