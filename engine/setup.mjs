@@ -5,13 +5,13 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-const BROWSER = { playwright: '^1.49.0' },
+const BROWSER = { playwright: '1.66.1' },
   DEPS = {
     ...BROWSER,
     '@excalidraw/excalidraw': '0.18.0',
     '@excalidraw/mermaid-to-excalidraw': '3.6.0',
     '@resvg/resvg-js': '2.6.2',
-    esbuild: '^0.25.0',
+    esbuild: '0.25.12',
     'mathjax-full': '3.2.2',
     react: '18.3.1',
     'react-dom': '18.3.1',
