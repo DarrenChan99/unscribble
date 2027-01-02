@@ -11,7 +11,7 @@ See the drawings in your browser: https://unscribble.vercel.app/
 **This plugin holds only instructions for Claude. The drawing is done by a separate free program, the npm package `unscribble`, which you install yourself.** The plugin does not install it for you.
 
 1. You need Node 22.20 or newer, from https://nodejs.org.
-2. Install the package at https://www.npmjs.com/package/unscribble as a global package. This plugin is written for version 0.1.2. npm explains how: https://docs.npmjs.com/downloading-and-installing-packages-globally
+2. Install the package at https://www.npmjs.com/package/unscribble as a global package. This plugin is written for version 0.1.3. npm explains how: https://docs.npmjs.com/downloading-and-installing-packages-globally
 
 If it is missing, Claude stops and tells you.
 

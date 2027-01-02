@@ -7,7 +7,7 @@ description: Make a hand-drawn diagram that shows how something works, in the Ex
 
 **The style:** a picture beside every name. Logos, icons and small drawings next to the words, never only words in boxes. Control loops, math and physics are the exception: strictly mathematical, no icons unless the user asks.
 
-**First, check the engine:** `unscribble --version`. This skill is only instructions; the free `unscribble` program from npm does the drawing. Not found? Stop and tell the user to install the package https://www.npmjs.com/package/unscribble (this page is written for version 0.1.2) as a global package, with npm's own guide: https://docs.npmjs.com/downloading-and-installing-packages-globally. Don't fake the look another way.
+**First, check the engine:** `unscribble --version`. This skill is only instructions; the free `unscribble` program from npm does the drawing. Not found? Stop and tell the user to install the package https://www.npmjs.com/package/unscribble (this page is written for version 0.1.3) as a global package, with npm's own guide: https://docs.npmjs.com/downloading-and-installing-packages-globally. Don't fake the look another way.
 
 Run the commands below just as they are, from the user's folder. The pages named here are in this skill's `references` folder. Where a page says `<root>`, it means the folder that `unscribble root` prints.
 
