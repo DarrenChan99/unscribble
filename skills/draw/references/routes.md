@@ -12,8 +12,6 @@ The same two-loop controller drawn each way, in one headless browser on one Appl
 
 The kit's time was measured later, on a 4-core Linux container on December 30, 2026 (the version before took 1.5 to 1.75 s there). It covers starting a browser, loading fonts and writing four files. It is a one-time cost when you make the drawing.
 
-**Blood Browser (optional).** Set `EXCALIDRAW_BLOOD_BROWSER` to the path of the `blood-browser` program (26 MB, `npm i @context-dot-dev/blood-browser`) and it draws in place of Chromium: 0.55 s against 0.97 s for a 2D drawing, 1.06 s against 1.42 s for a robot leg, but 2.16 s against 1.97 s for the watch. Tested with version 0.1.12, which is early software. The first drawing on a computer still needs Chromium, to build the font cache.
-
 ## What that means
 
 - **On a page, ship the SVG.** It costs no JavaScript.

@@ -4,11 +4,11 @@ This page is enough. Don't read the engine or other examples first.
 
 1. **Message first.** One sentence: what should a reader know after looking? Work real sizes and positions out. For a machine, list what touches, seals, holds or drives what, and make those surfaces meet.
 2. **Write `my.mjs`** in the user's folder, whole. Draw it as the real thing is built: real proportions, wall thickness, seals, bolts, the parts a person who knows it would miss. Let it fill the page. **Pictures beside words, always:** every thing you name gets its logo, icon or a small drawing (a server looks like a server), and never a page of boxes with only words. The checker rejects that. **Except control, math and physics:** draw those as an engineer would, in symbols, with no icons unless the user asks. Read `recipes.md` first, and never simplify away something that makes it wrong.
-3. `node <root>/engine/draw.mjs my.mjs --out out --turn` (no `--turn` for flat drawings). Fix every printed line together, with an edit, not a rewrite.
+3. `unscribble draw my.mjs --out out --turn` (no `--turn` for flat drawings). Fix every printed line together, with an edit, not a rewrite.
 4. **Look** at `out/my.view.png`. Is the main thing seen first? Do labels point at the right spot? Are directions and numbers true? A pass means tidy, not right. Is it as good as a textbook's? Fix all you saw in one go (several edits in one message, or one script), draw, and look again until it is. For 3D, look at `my.turns.png` at the end: nothing floats, nothing cuts through.
-5. Hand over the `.html` (3D), `.excalidraw` and `.png`. Keep `my.mjs`. To post it somewhere, `node <root>/cli.mjs draw my.mjs --paper` puts the picture on grainy paper.
+5. Hand over the `.html` (3D), `.excalidraw` and `.png`. Keep `my.mjs`. To post it somewhere, `unscribble draw my.mjs --paper` puts the picture on grainy paper.
 
-Someone is watching live? First start `node <root>/engine/draw.mjs my.mjs --watch`, then save in stages: body, other parts, labels.
+Someone is watching live? First start `unscribble draw my.mjs --watch`, then save in stages: body, other parts, labels.
 
 ```js
 export const vars = { open: { min: 0, max: 40, value: 15, label: 'Pull apart', unit: ' mm' } };   // a slider, if it helps
@@ -58,4 +58,4 @@ export default (d, v) => {
 - Show the face that matters: yaw 20 to 40 either way, pitch 15 to 35.
 - Something changes step by step? Draw each state, same places, only the change is new.
 
-**Only when you need it,** in `<root>/skills/draw/references/`: every 3D option, sliders, exploded and cut views `3d.md`; every 2D call, icons, sequences `2d.md`; control loops, timing, forces `recipes.md`; a fresh reader for drawings that matter `review.md`. Copy an example: `node <root>/cli.mjs examples`. No browser on this computer: `draw.mjs my.mjs --quick` gives the picture alone. Never fake the look another way.
+**Only when you need it,** in `references/`: every 3D option, sliders, exploded and cut views `3d.md`; every 2D call, icons, sequences `2d.md`; control loops, timing, forces `recipes.md`; a fresh reader for drawings that matter `review.md`. Copy an example: `unscribble examples`. No browser on this computer: `unscribble draw my.mjs --quick` gives the picture alone. Never fake the look another way.

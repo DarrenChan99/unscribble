@@ -1,8 +1,0 @@
-%% title: The robot won't move. Where do you look?
-%% message: Check power first, then the config name, then the code. Each check rules out one cause.
-flowchart LR
-  A([Robot won't move]) --> B{Lights on<br/>the hub?}
-  B -->|no| C[Battery, switch<br/>and fuse]
-  B -->|yes| D{Motor turns in<br/>a test OpMode?}
-  D -->|no| E[Cable or<br/>config name]
-  D -->|yes| F[The bug is in<br/>your code]

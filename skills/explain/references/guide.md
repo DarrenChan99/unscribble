@@ -1,12 +1,12 @@
 # Explaining something new
 
-This page is enough for an explainer, the default: 3 to 6 steps with a guess before the surprise, a slider, then one or two quick check questions. They asked to be taught or quizzed, or for a lesson or practice? Read `<root>/skills/explain/references/lesson.md` as well. Don't read the engine or other examples.
+This page is enough for an explainer, the default: 3 to 6 steps with a guess before the surprise, a slider, then one or two quick check questions. They asked to be taught or quizzed, or for a lesson or practice? Read `references/lesson.md` as well. Don't read the engine or other examples.
 
 **Don't ask the person anything first.** Pick the angle, example and numbers, build it, and say in one line what you assumed.
 
 1. **Settle three lines:** the idea in one sentence (that is `keep`), the wrong guess most people make, the one picture that shows *why*.
-2. **Write `my-idea.mjs`,** whole, like the worked example below. Work positions out from the real formula, so the slider can't lie. Not to scale? Say so on the picture.
-3. `node <root>/engine/build.mjs my-idea.mjs --look`. The page is `my-idea/my-idea.html`.
+2. **Write `my-idea.mjs`,** whole, like the worked example that `unscribble examples explain/moon` copies here (read it first). Work positions out from the real formula, so the slider can't lie. Not to scale? Say so on the picture.
+3. `unscribble explain my-idea.mjs --look`. The page is `my-idea/my-idea.html`.
 4. **Look** at `my-idea/look/sheet-light-00.png`. Hidden main part? Words on top of each other? Tiny figure? Fix those and every `CHECK` line in one go (several edits in one message, not a rewrite), then build and look again until it is clean. Expect two or three rounds.
 5. **Give them the page** and one or two sentences: the idea, and what to drag.
 
@@ -47,5 +47,5 @@ Inspired by Veritasium (1 to 3) and 3Blue1Brown (4 to 6). Take the principles on
 | `--theme dark`, `--out dir` | Dark stills and film, another folder |
 
 
-Flat drawing, moving, the camera and equations: `<root>/skills/explain/references/scenes.md`. A machine cut open: `<root>/examples/explain/four-stroke-engine.mjs`.
+Flat drawing, moving, the camera and equations: `references/scenes.md`. A machine cut open: `<root>/examples/explain/four-stroke-engine.mjs`.
 

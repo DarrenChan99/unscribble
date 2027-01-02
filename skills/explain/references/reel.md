@@ -3,9 +3,9 @@
 For Reels, Shorts and TikTok: 28 to 40 seconds, 1080 x 1920, drawn on paper. It needs ffmpeg.
 
 ```
-node <root>/cli.mjs examples reels/ai-learns     copies a finished one here. Read it first
-node <root>/cli.mjs reel my.mjs --look           one sheet with the end of every step, and what to fix
-node <root>/cli.mjs reel my.mjs                  the video, cover and caption in out/my/
+unscribble examples reels/ai-learns     copies a finished one here. Read it first
+unscribble reel my.mjs --look           one sheet with the end of every step, and what to fix
+unscribble reel my.mjs                  the video, cover and caption in out/my/
 ```
 
 `examples reels/sunday-rocks` is the other model: fire, a painted sky, people. Copy whichever is closer.
